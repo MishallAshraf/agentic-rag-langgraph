@@ -13,9 +13,8 @@ import sys
 from collections import Counter
 from types import SimpleNamespace
 
-from common import EVALS_DIR, cost_usd  # also loads .env and puts the project on sys.path
-
 import yaml  # noqa: E402
+from common import EVALS_DIR, cost_usd  # also loads .env and puts the project on sys.path
 from langchain_core.callbacks import UsageMetadataCallbackHandler  # noqa: E402
 
 from engine.guardrails import make_input_check  # noqa: E402

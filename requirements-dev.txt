@@ -1,0 +1,3 @@
+# Tools for checking the code, not needed to run it. Pinned like requirements.txt (ADR 0004).
+ruff==0.17.6
+coverage==7.17.5

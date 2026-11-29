@@ -13,15 +13,26 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import tests._env  # noqa: E402, F401  (before api.py reads its settings)
-
 from fastapi.testclient import TestClient  # noqa: E402
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage  # noqa: E402
 
-from engine import analysis  # noqa: E402
-from engine import api  # noqa: E402
-from engine.analysis import (Assignment, Mode, TaxonomyDraft, Workspace, assign_splits, clean_taxonomy,  # noqa: E402
-                      corrected_rate, rates, sample_profiles, trace_steps)
+import tests._env  # noqa: E402, F401  (before api.py reads its settings)
+from engine import (
+    analysis,  # noqa: E402
+    api,  # noqa: E402
+)
+from engine.analysis import (  # noqa: E402
+    Assignment,
+    Mode,
+    TaxonomyDraft,
+    Workspace,
+    assign_splits,
+    clean_taxonomy,
+    corrected_rate,
+    rates,
+    sample_profiles,
+    trace_steps,
+)
 from engine.auth import AuthStore  # noqa: E402
 from engine.bot_config import ROOT  # noqa: E402
 

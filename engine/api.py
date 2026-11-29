@@ -71,25 +71,20 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
-from starlette.datastructures import UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, ToolMessage
 from langgraph.types import Command
 from pydantic import BaseModel, Field
 from sse_starlette import EventSourceResponse, ServerSentEvent
+from starlette.datastructures import UploadFile
 
-from engine import analysis
-from engine import step9_agent
-from engine import step14_research
+from engine import analysis, shared, step9_agent, step14_research, webhooks
 from engine.auth import SESSION_TTL_S, AuthStore, User
-from engine import shared
-from engine import webhooks
-from engine.idempotency import IdempotencyStore, KeyInUse, KeyReused, request_hash
-from engine.db import postgres_checkpointer
-from engine.builds import (MAX_FILE_BYTES, MAX_FILES, MAX_TOTAL_BYTES, BuildManager, BuildStore, UploadProblem,
-                           detail)
 from engine.bot_config import BotConfig, Theme, load_bot
+from engine.builds import MAX_FILE_BYTES, MAX_FILES, MAX_TOTAL_BYTES, BuildManager, BuildStore, UploadProblem, detail
+from engine.db import postgres_checkpointer
+from engine.idempotency import IdempotencyStore, KeyInUse, KeyReused, request_hash
 from engine.step7_agent import SOURCE_TOOLS, current_turn
 from engine.tool_registry import load_tools, uses_user_data
 

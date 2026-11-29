@@ -31,15 +31,22 @@ from langgraph.prebuilt import ToolNode
 from langgraph.types import Command
 
 from engine import step7_agent
-from engine.db import postgres_checkpointer
 from engine.bot_config import BotConfig, load_bot
-from engine.guardrails import (CRISIS_REPLY, amark_as_data, injection_reply, leaks, make_input_check,
-                        mark_as_data, new_canary, with_canary)
+from engine.db import postgres_checkpointer
+from engine.guardrails import (
+    CRISIS_REPLY,
+    amark_as_data,
+    injection_reply,
+    leaks,
+    make_input_check,
+    mark_as_data,
+    new_canary,
+    with_canary,
+)
 from engine.step4_agent import ask_human, print_update
 from engine.step5_agent import list_threads, thread_config
 from engine.step7_agent import DEFAULT_BOT, print_answer
 from engine.tool_registry import load_tools
-
 
 # Graph steps per turn. A normal turn takes 6-15; the limit stops a runaway
 # loop (the model calling tools over and over) before it burns money.
@@ -100,7 +107,7 @@ async def drive(graph, graph_input, config):
     while True:
         interrupted = None
         # subgraphs=True also streams the updates from inside the assistant subgraph.
-        async for namespace, update in graph.astream(graph_input, config, stream_mode="updates",
+        async for _namespace, update in graph.astream(graph_input, config, stream_mode="updates",
                                                      subgraphs=True):
             for node, data in update.items():
                 if node == "__interrupt__":

@@ -205,8 +205,8 @@ class BotRunner:
     async def __call__(self, bot: BotConfig, turns: list[str]) -> dict:
         """-> {answer, replies (one per turn), sources, guard, models, error}"""
         from engine import step9_agent
-        from engine.tool_registry import load_tools
         from engine.step7_agent import SOURCE_TOOLS
+        from engine.tool_registry import load_tools
 
         key = (bot.id, tuple(bot.learned_rules))
         if key not in self.graphs:

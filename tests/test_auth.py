@@ -15,11 +15,10 @@ from pathlib import Path
 
 # Settings are read when the modules load, so set them first.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import tests._env  # noqa: E402, F401
-
 import psycopg  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+import tests._env  # noqa: E402, F401
 from engine import api  # noqa: E402
 from engine.auth import AuthStore, today  # noqa: E402
 

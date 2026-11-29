@@ -321,7 +321,7 @@ def sample_profiles(dimensions: dict[str, list[str]], n: int, seed: int = 0) -> 
             columns[name][i], columns[name][j] = columns[name][j], columns[name][i]
         else:
             best = now
-    return [dict(zip(names, row)) for row in rows()]
+    return [dict(zip(names, row, strict=True)) for row in rows()]
 
 
 QUERIES_PROMPT = """Write the first message a real user would send to this chatbot, one for each numbered profile.
@@ -505,7 +505,7 @@ def assign_splits(groups: dict[str, str], seed: int = 0) -> dict[str, str]:
     for tid, group in sorted(groups.items()):
         by_group.setdefault(group, []).append(tid)
     splits = {}
-    for group, ids in sorted(by_group.items()):
+    for _group, ids in sorted(by_group.items()):
         rng.shuffle(ids)
         n_train = max(1, round(len(ids) * SPLIT["train"])) if len(ids) >= 3 else 0
         n_dev = round((len(ids) - n_train) / 2)
@@ -589,7 +589,7 @@ async def build_judges(ws: Workspace, bot: BotConfig, llm, seed: int = 0) -> dic
         system = JUDGE_PROMPT.format(bot=bot_text(bot), name=mode["name"], definition=mode["definition"],
                                      examples=shown)
 
-        async def decide(tid):
+        async def decide(tid, system=system):
             async with sem:
                 v = await judge.ainvoke([SystemMessage(system), HumanMessage(render(traces[tid]))])
                 return tid, v.failure
@@ -645,7 +645,7 @@ def write_report(ws: Workspace) -> str:
         lines += ["", f"## Judges ({judges['model']}; splits {judges['splits']})", "",
                   "| Mode | Dev TPR | Dev TNR | Test TPR | Test TNR | Test: expert rate | judge rate | corrected |",
                   "|---|---|---|---|---|---|---|---|"]
-        for mode_id, j in judges["modes"].items():
+        for j in judges["modes"].values():
             r = j.get("test_rates", {})
             lines.append(f"| {j['name']} | {j['dev']['tpr']} | {j['dev']['tnr']} | {j['test']['tpr']} | "
                          f"{j['test']['tnr']} | {r.get('expert')} | {r.get('judge')} | {r.get('corrected')} |")

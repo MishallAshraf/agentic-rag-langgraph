@@ -156,7 +156,7 @@ def main():
         record("whole table: exact", [1.0] * len(qs), times, False)
         for ef in EF_VALUES:
             recs, times, used = [], [], set()
-            for q, truth in zip(qs, truths):
+            for q, truth in zip(qs, truths, strict=True):
                 ids, t, u = run(conn, whole, (q,), {**use_hnsw, "hnsw.ef_search": ef})
                 recs.append(recall(ids, truth))
                 times.append(t)
@@ -166,7 +166,7 @@ def main():
         # One bot (each question asked of a different bot)
         bot_of = [i % args.bots for i in range(len(qs))]
         truths, times = [], []
-        for q, bot in zip(qs, bot_of):
+        for q, bot in zip(qs, bot_of, strict=True):
             ids, t, _ = run(conn, one_bot, (bot, q), no_hnsw)
             truths.append(ids)
             times.append(t)
@@ -177,7 +177,7 @@ def main():
         for name, extra in variants:
             for ef in (40, 160):
                 recs, times, returned, used = [], [], [], set()
-                for q, bot, truth in zip(qs, bot_of, truths):
+                for q, bot, truth in zip(qs, bot_of, truths, strict=True):
                     ids, t, u = run(conn, one_bot, (bot, q), {**use_hnsw, **extra, "hnsw.ef_search": ef})
                     recs.append(recall(ids, truth))
                     times.append(t)

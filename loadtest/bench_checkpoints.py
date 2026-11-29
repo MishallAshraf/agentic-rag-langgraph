@@ -27,10 +27,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-import engine.db  # noqa: E402,F401  (before any event loop: switches Windows to the Selector loop)
-
 from langchain_core.messages import AIMessage, HumanMessage  # noqa: E402
 from langgraph.checkpoint.base import empty_checkpoint  # noqa: E402
+
+import engine.db  # noqa: E402,F401  (before any event loop: switches Windows to the Selector loop)
 
 RESULTS = Path(__file__).parent / "results.jsonl"
 TURNS = 10

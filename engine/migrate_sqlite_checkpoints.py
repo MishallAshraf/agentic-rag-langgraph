@@ -49,7 +49,7 @@ async def migrate(sqlite_path: Path):
 
         # Check: every copied conversation's latest state has the same messages as before.
         mismatches = 0
-        for (thread, ns), tuples in by_thread.items():
+        for thread, ns in by_thread:
             cfg = {"configurable": {"thread_id": thread, "checkpoint_ns": ns}}
             before, after = await src.aget_tuple(cfg), await dst.aget_tuple(cfg)
             if after is None or summary(before) != summary(after) or before.checkpoint["id"] != after.checkpoint["id"]:

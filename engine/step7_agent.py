@@ -37,13 +37,13 @@ from langgraph.prebuilt import ToolNode
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field
 
-from engine.db import postgres_checkpointer
 from engine.bot_config import BotConfig, load_bot
+from engine.db import postgres_checkpointer
+from engine.llm import STRUCTURED_METHOD
 from engine.search_graph import build_search_graph
 from engine.step4_agent import ask_human, print_update
 from engine.step5_agent import list_threads, make_compact, thread_config
 from engine.tool_registry import load_tools
-from engine.llm import STRUCTURED_METHOD
 
 DEFAULT_BOT = "bots/study_assistant.yaml"
 SOURCE_TOOLS = {"search_course_material", "search_knowledge", "search_documents", "read_page"}

@@ -19,8 +19,10 @@ documents/uploads/*
 !documents/uploads/customer_handbook/
 evals/results/
 
-# Local tool settings
-.claude/
+# Local tool settings; the shared Claude Code hooks are committed (lint after edits, tests before stopping)
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
 
 # Lampus textbooks: downloaded by lampus/textbooks/fetch.py, never committed
 lampus/textbooks/*/

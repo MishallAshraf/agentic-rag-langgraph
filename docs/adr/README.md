@@ -38,6 +38,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0032](0032-api-v1-idempotency-and-signed-webhooks.md) | The API under /v1, idempotency keys for resent requests, signed webhooks to schools (Standard Webhooks) | Accepted |
 | [0033](0033-textbook-ingestion-printed-pages-and-structure.md) | The tutor's textbook: text and math from the web pages, printed pages from the PDF, chunks cut by the book's structure; answer key never searched | Accepted |
 | [0034](0034-roman-urdu-questions-search-in-english.md) | Roman Urdu questions: the agent writes its search query in the textbook's language; no new embedding model | Accepted |
+| [0035](0035-lint-coverage-and-claude-code-hooks.md) | Lint and coverage in CI, Claude Code hooks (lint after edits, tests before stopping), honesty rules in CLAUDE.md | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

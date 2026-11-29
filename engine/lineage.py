@@ -107,7 +107,7 @@ def sync(collection: str, folder: Path, files: list[Path], chunk_file: Callable[
                 missing = [i for i, h in enumerate(text_hashes) if h not in old_vectors]
                 new_vectors = store.embeddings.embed_documents([chunks[i].page_content for i in missing]) \
                     if missing else []
-                vectors = {i: to_vector(v) for i, v in zip(missing, new_vectors)}
+                vectors = {i: to_vector(v) for i, v in zip(missing, new_vectors, strict=True)}
                 stats["chunks_embedded"] += len(missing)
                 stats["chunks_reused"] += len(chunks) - len(missing)
 

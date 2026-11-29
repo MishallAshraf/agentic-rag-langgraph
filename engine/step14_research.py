@@ -50,8 +50,8 @@ from pydantic import BaseModel, Field
 from engine import step9_agent
 from engine.bot_config import BotConfig, load_bot
 from engine.guardrails import DATA_RULE
-from engine.search_graph import search
 from engine.llm import STRUCTURED_METHOD
+from engine.search_graph import search
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BOT = "bots/research_assistant.yaml"
@@ -222,7 +222,7 @@ def build_research_graph(bot: BotConfig, sources: dict[str, BotConfig], llm):
                                         "using only the findings:\n" + state["feedback"]))
         answer = await llm.ainvoke(prompt)
         # The sources behind the answer, for the API and the frontend (never sent back to the model).
-        answer.response_metadata["sources"] = sorted({l for f in state["findings"] for l in f["labels"]})
+        answer.response_metadata["sources"] = sorted({label for f in state["findings"] for label in f["labels"]})
         return {"messages": [answer], "feedback": ""}
 
     async def review(state: ResearchState, config: RunnableConfig):

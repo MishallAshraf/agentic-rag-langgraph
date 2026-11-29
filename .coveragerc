@@ -1,0 +1,15 @@
+# Coverage settings for CI (.github/workflows/ci.yml): which code counts, and the floor.
+[run]
+source = engine, lampus
+# Benchmarks and the textbook download are run by hand, not by tests. Everything else counts,
+# including the stepN_ agents: the API serves them.
+omit =
+    lampus/bench/*
+    lampus/textbooks/*
+
+[report]
+show_missing = true
+skip_covered = true
+# First measured run (Codespace, 2026-11-29, 128 tests): 62% of lines. The floor sits a little
+# below it so CI's slightly different environment doesn't fail on a fraction; raise it as tests are added.
+fail_under = 60

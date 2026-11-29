@@ -20,17 +20,18 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import tests._env  # noqa: E402, F401  (before api.py reads its settings)
-
 import yaml  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.graph import END, START, StateGraph  # noqa: E402
 from langgraph.types import Command, interrupt  # noqa: E402
 
-from engine import api  # noqa: E402
-from engine import builds  # noqa: E402
-from engine import step10_builder  # noqa: E402
+import tests._env  # noqa: E402, F401  (before api.py reads its settings)
+from engine import (
+    api,  # noqa: E402
+    builds,  # noqa: E402
+    step10_builder,  # noqa: E402
+)
 from engine.auth import AuthStore  # noqa: E402
 from engine.bot_config import ROOT  # noqa: E402
 from engine.step10_builder import BuildState, save_files  # noqa: E402

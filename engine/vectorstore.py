@@ -34,7 +34,6 @@ import uuid
 from pathlib import Path
 
 import psycopg
-
 from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
 from langchain_core.documents import Document
 from psycopg.rows import dict_row
@@ -133,7 +132,7 @@ class VectorStore:
     def add_embedded(self, ids, texts, metadatas, vectors) -> None:
         """Store chunks whose embeddings are already computed (used by the Chroma migration)."""
         rows = [(self.collection, i, t, Jsonb(m or {}), to_vector(v))
-                for i, t, m, v in zip(ids, texts, metadatas, vectors)]
+                for i, t, m, v in zip(ids, texts, metadatas, vectors, strict=True)]
         with self.pool.connection() as conn, conn.transaction(), conn.cursor() as cur:
             cur.executemany(
                 "INSERT INTO chunks (collection, id, content, metadata, embedding) "

@@ -32,6 +32,7 @@ from typing import Literal
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from pydantic import BaseModel, Field
+
 from engine.llm import STRUCTURED_METHOD
 
 # ------------------------------------------------------------------ 1. input check

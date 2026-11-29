@@ -97,7 +97,7 @@ def main():
         qs = questions(path)
         vectors = [embedder.embed_query(q) for q in qs]
         backend.search(vectors[0], K)  # warm-up
-        for q, vector in zip(qs, vectors):
+        for q, vector in zip(qs, vectors, strict=True):
             for _ in range(ROUNDS):
                 start = time.perf_counter()
                 got = backend.search(vector, K)

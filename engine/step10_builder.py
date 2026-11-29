@@ -180,7 +180,7 @@ def build_builder(llm, checkpointer):
             SystemMessage(DRAFT_PROMPT),
             HumanMessage(f"Use case:\n{state['use_case']}\n\nTools available:\n{tool_menu()}\n\n"
                          f"Survey of the documents:\n{state['survey']}"
-                         + (f"\n\nYour previous draft had these problems; fix them:\n- " + "\n- ".join(feedback)
+                         + ("\n\nYour previous draft had these problems; fix them:\n- " + "\n- ".join(feedback)
                             if feedback else "")),
         ]
         spec = drafter.invoke(messages)
@@ -236,7 +236,7 @@ def build_builder(llm, checkpointer):
         drafts = tester.invoke([SystemMessage(TESTS_PROMPT),
                                 HumanMessage(f"Documents: {config['description']}\n\nPassages:\n{listing}")])
         tests = []
-        for i, (doc, t) in enumerate(zip(passages, drafts.covered), 1):
+        for i, (doc, t) in enumerate(zip(passages, drafts.covered, strict=False), 1):
             tests.append({"id": f"gen-{i}", "category": "paraphrased", "generated": True,
                           "turns": [t.question], "key_points": t.key_points,
                           "expected_behaviour": "Answers from the documents and cites the source.",
@@ -318,7 +318,7 @@ def show_for_review(payload: dict) -> None:
     print("\n".join(f"  {line}" for line in payload["log"]))
     print(yaml.safe_dump({k: v for k, v in config.items() if k != "system_prompt"}, sort_keys=False,
                          allow_unicode=True, width=100))
-    print("system_prompt (rendered from the template):\n" + "\n".join(f"  | {l}" for l in config["system_prompt"].splitlines()))
+    print("system_prompt (rendered from the template):\n" + "\n".join(f"  | {line}" for line in config["system_prompt"].splitlines()))
     print(f"\n{len(tests)} tests:")
     for t in tests:
         print(f"  [{t['category']}] {t['turns'][-1]}")

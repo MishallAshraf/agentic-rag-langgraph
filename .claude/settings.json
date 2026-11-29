@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && py=.venv/Scripts/python.exe; [ -x \"$py\" ] || py=.venv/bin/python; [ -x \"$py\" ] || py=python3; \"$py\" .claude/hooks/lint_after_edit.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && py=.venv/Scripts/python.exe; [ -x \"$py\" ] || py=.venv/bin/python; [ -x \"$py\" ] || py=python3; \"$py\" .claude/hooks/tests_before_stop.py",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

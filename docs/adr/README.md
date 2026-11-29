@@ -12,7 +12,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0006](0006-product-counselling-study-assistant.md) | First product: a counselling study assistant | Accepted |
 | [0007](0007-platform-bots-as-configuration.md) | Platform direction: bots defined by configuration, builder in Step 10 | Accepted |
 | [0008](0008-human-approval-enforced-by-the-graph.md) | Human approval of side-effect tools, enforced by the graph | Accepted |
-| [0009](0009-sqlite-checkpoints-and-summary-compaction.md) | SQLite for conversation state, with summarise-and-trim compaction | Accepted |
+| [0009](0009-sqlite-checkpoints-and-summary-compaction.md) | SQLite for conversation state, with summarise-and-trim compaction | Accepted (threshold superseded by [0036](0036-token-budgets-real-counts.md)) |
 | [0010](0010-hybrid-retrieval-with-reranking.md) | Cleaner parsing, hybrid retrieval and reranking; keep Chroma | Accepted |
 | [0011](0011-graded-retrieval-and-answer-checking.md) | Graded retrieval inside a tool, and a fact check on final answers | Accepted |
 | [0012](0012-evaluation-harness-with-langfuse.md) | Evaluation harness: golden dataset, layered scoring, Langfuse Cloud, a stronger judge | Accepted |
@@ -39,6 +39,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0033](0033-textbook-ingestion-printed-pages-and-structure.md) | The tutor's textbook: text and math from the web pages, printed pages from the PDF, chunks cut by the book's structure; answer key never searched | Accepted |
 | [0034](0034-roman-urdu-questions-search-in-english.md) | Roman Urdu questions: the agent writes its search query in the textbook's language; no new embedding model | Accepted |
 | [0035](0035-lint-coverage-and-claude-code-hooks.md) | Lint and coverage in CI, Claude Code hooks (lint after edits, tests before stopping), honesty rules in CLAUDE.md | Accepted |
+| [0036](0036-token-budgets-real-counts.md) | Token budgets on the model's real counts, tokens per agent in the audit log; summaries saved by the outer graph (they never were since Step 9) | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

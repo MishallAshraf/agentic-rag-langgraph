@@ -1,0 +1,354 @@
+{
+  "before": {
+    "english": {
+      "first_summary_turn": 5,
+      "summaries": 4,
+      "agent_prompt_max": 4324,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 789,
+          "history_estimate": 994,
+          "tokens": 8852
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2264,
+          "history_estimate": 1499,
+          "tokens": 13645
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3079,
+          "history_estimate": 2073,
+          "tokens": 11711
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 4052,
+          "history_estimate": 4130,
+          "tokens": 34515
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4324,
+          "history_estimate": 4917,
+          "tokens": 16247
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 2390,
+          "history_estimate": 5618,
+          "tokens": 12589
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 24,
+          "messages_after": 28,
+          "agent_prompt_tokens": 2417,
+          "history_estimate": 6297,
+          "tokens": 17309
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 28,
+          "messages_after": 32,
+          "agent_prompt_tokens": 2356,
+          "history_estimate": 7365,
+          "tokens": 15097
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 5,
+      "summaries": 4,
+      "agent_prompt_max": 4882,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 800,
+          "history_estimate": 809,
+          "tokens": 8181
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2046,
+          "history_estimate": 1325,
+          "tokens": 9471
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2939,
+          "history_estimate": 2450,
+          "tokens": 22556
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 4882,
+          "history_estimate": 4355,
+          "tokens": 33876
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4443,
+          "history_estimate": 5229,
+          "tokens": 17640
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 2660,
+          "history_estimate": 5938,
+          "tokens": 14440
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 24,
+          "messages_after": 28,
+          "agent_prompt_tokens": 2518,
+          "history_estimate": 6651,
+          "tokens": 18982
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 28,
+          "messages_after": 32,
+          "agent_prompt_tokens": 2489,
+          "history_estimate": 7476,
+          "tokens": 15723
+        }
+      ]
+    }
+  },
+  "after": {
+    "english": {
+      "first_summary_turn": 7,
+      "summaries": 1,
+      "agent_prompt_max": 5958,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 792,
+          "history_estimate": 644,
+          "tokens": 9967
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 1712,
+          "history_estimate": 1144,
+          "tokens": 8393
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2532,
+          "history_estimate": 1707,
+          "tokens": 10621
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 3452,
+          "history_estimate": 2496,
+          "tokens": 24906
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": false,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4868,
+          "history_estimate": 3183,
+          "tokens": 15349
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": false,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 5958,
+          "history_estimate": 3852,
+          "tokens": 17609
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 24,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2252,
+          "history_estimate": 1400,
+          "tokens": 16272
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3385,
+          "history_estimate": 2227,
+          "tokens": 13229
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 5,
+      "summaries": 3,
+      "agent_prompt_max": 4953,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 803,
+          "history_estimate": 658,
+          "tokens": 7727
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 1790,
+          "history_estimate": 1183,
+          "tokens": 11823
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2683,
+          "history_estimate": 2208,
+          "tokens": 15447
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 18,
+          "agent_prompt_tokens": 4422,
+          "history_estimate": 3991,
+          "tokens": 43738
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 18,
+          "messages_after": 10,
+          "agent_prompt_tokens": 3928,
+          "history_estimate": 3021,
+          "tokens": 24232
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 10,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3151,
+          "history_estimate": 2136,
+          "tokens": 21170
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 4953,
+          "history_estimate": 3192,
+          "tokens": 24905
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 12,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3076,
+          "history_estimate": 1875,
+          "tokens": 14653
+        }
+      ]
+    }
+  }
+}

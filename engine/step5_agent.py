@@ -41,6 +41,7 @@ from langgraph.types import Command, interrupt
 from engine.bot_config import BotConfig, load_bot
 from engine.db import postgres_checkpointer
 from engine.step4_agent import ask_human, print_update
+from engine.token_usage import prompt_tokens
 from engine.tool_registry import load_tools
 
 DEFAULT_BOT = "bots/study_assistant.yaml"
@@ -49,8 +50,10 @@ DEFAULT_BOT = "bots/study_assistant.yaml"
 CHECKPOINT_DB = Path(os.getenv("CHECKPOINT_DB", str(Path(__file__).resolve().parent.parent / "data" / "checkpoints.sqlite")))
 RECURSION_LIMIT = 12
 
-# Compaction policy. Deliberately small so you can watch it happen.
-COMPACT_ABOVE_TOKENS = 4000  # approximate size of the message history
+# Compaction policy. Summarise when the agent's next prompt (system prompt, summary, tool
+# schemas and history) would be bigger than this many real tokens; a bot can set its own
+# (summarise_above_tokens in its yaml). Lampus Phase 2, Step 13.
+SUMMARISE_ABOVE_TOKENS = 6000  # a round number above the largest English tutor prompt before (4,324); not tuned
 KEEP_LAST_TURNS = 2  # the current question plus the previous turn stay verbatim
 
 SUMMARY_PROMPT = """You maintain a running summary of a conversation between a user and an assistant.
@@ -65,12 +68,18 @@ class State(TypedDict):
     summary: NotRequired[str]
 
 
-def make_compact(llm):
-    """Build the compaction node. Shared with later steps."""
+def make_compact(llm, above_tokens: int | None = None):
+    """Build the compaction node. Shared with later steps.
+
+    above_tokens: summarise when the agent's next prompt would be bigger than this, in the
+    model's real tokens. Before Lampus Phase 2, Step 13 the history alone was estimated as
+    characters / 4, which counted Roman Urdu 41% low, so its conversations grew bigger
+    before being summarised."""
+    limit = above_tokens or SUMMARISE_ABOVE_TOKENS
 
     def compact(state):
         messages = state["messages"]
-        if count_tokens_approximately(messages) <= COMPACT_ABOVE_TOKENS:
+        if prompt_tokens(messages) <= limit:
             return {}
         turn_starts = [i for i, m in enumerate(messages) if isinstance(m, HumanMessage)]
         if len(turn_starts) <= KEEP_LAST_TURNS:
@@ -101,7 +110,7 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer):
     llm_with_tools = llm.bind_tools(tools) if llm is not None else None
     needs_approval = set(bot.approval_required)
 
-    compact = make_compact(llm)
+    compact = make_compact(llm, bot.summarise_above_tokens)
 
     def agent(state: State):
         prompt = [SystemMessage(bot.system_prompt)]

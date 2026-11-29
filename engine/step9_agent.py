@@ -44,7 +44,7 @@ from engine.guardrails import (
     with_canary,
 )
 from engine.step4_agent import ask_human, print_update
-from engine.step5_agent import list_threads, thread_config
+from engine.step5_agent import list_threads, make_compact, thread_config
 from engine.step7_agent import DEFAULT_BOT, print_answer
 from engine.tool_registry import load_tools
 
@@ -69,7 +69,7 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
     # Compiled without a checkpointer: as a subgraph it uses the parent's, so an
     # approval pause inside it is saved and resumed like any other.
     if make_assistant is None:
-        assistant = step7_agent.build_graph(hardened_bot, tools, llm, None, tool_node=tool_node)
+        assistant = step7_agent.build_graph(hardened_bot, tools, llm, None, tool_node=tool_node, summarise=False)
     else:
         assistant = make_assistant(hardened_bot)
     check_input = make_input_check(guard_llm or llm, bot) if llm is not None else None
@@ -93,11 +93,18 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
                     "messages": [RemoveMessage(id=answer.id), AIMessage(refusal)]}
         return {}
 
+    # Summarise long conversations here, not inside the assistant: only the outer graph's
+    # removals reach the saved conversation (Lampus Phase 2, Step 13 found that the inner
+    # summary was redone on every turn while the saved history kept growing).
+    summarise = make_compact(llm, bot.summarise_above_tokens) if llm is not None else (lambda state: {})
+
     builder = StateGraph(State)
+    builder.add_node("summarise", summarise)
     builder.add_node("guard_input", guard_input, destinations=("assistant", END))
     builder.add_node("assistant", assistant)
     builder.add_node("guard_output", guard_output)
-    builder.add_edge(START, "guard_input")
+    builder.add_edge(START, "summarise")
+    builder.add_edge("summarise", "guard_input")
     builder.add_edge("assistant", "guard_output")
     builder.add_edge("guard_output", END)
     return builder.compile(checkpointer=checkpointer)
@@ -117,7 +124,7 @@ async def drive(graph, graph_input, config):
                         print(f"  [{node}: {data['guard']}]")
                 elif node == "assistant" or not data:
                     continue  # the subgraph's final state; its steps were already printed
-                elif node == "start_turn":
+                elif node in ("start_turn", "summarise"):
                     if data.get("messages"):
                         print(f"  [compact: summarised and removed {len(data['messages'])} older messages]")
                 elif node == "check_answer":

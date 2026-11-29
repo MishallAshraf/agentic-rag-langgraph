@@ -1,0 +1,237 @@
+"""How many tokens does a student's question really cost, in English and in Roman Urdu?
+Lampus Phase 2, Step 13 (topics 13 and 10).
+
+    python -m lampus.bench.bench_tokens count   # needs OPENROUTER_API_KEY; about 60 short calls
+    python -m lampus.bench.bench_tokens turns   # also needs the "prealgebra" collection; 60 tutor turns
+    python -m lampus.bench.bench_tokens conversation before   # an 8-turn conversation per language
+
+count: what one question costs. turns: where a whole tutor turn's tokens go, per agent
+(writes lampus/bench/results/tokens_per_node.json).
+
+The engine estimates tokens as characters / 4 (LangChain's count_tokens_approximately).
+It uses that estimate to decide when to summarise a conversation (engine/step5_agent.py).
+This measures the real count: each question is sent to the model with max_tokens=1,
+and the input tokens the provider reports, minus the same call's fixed overhead,
+are the question's tokens.
+
+Overhead: the same call with the one-letter message "x", counted as 1 token.
+Every reply must come from the configured model, not the fallback: a row answered
+by another model is reported and left out.
+
+Writes lampus/bench/results/tokens.json.
+"""
+
+import json
+import statistics
+import sys
+import time
+from pathlib import Path
+
+from langchain_core.messages import HumanMessage
+from langchain_core.messages.utils import count_tokens_approximately
+
+from lampus.bench.bench_retrieval import load
+
+HERE = Path(__file__).parent
+FILES = {"english": "questions.jsonl", "roman_urdu": "questions_roman_urdu.jsonl"}
+
+
+def input_tokens(llm, text: str) -> tuple[int, str]:
+    reply = llm.invoke([HumanMessage(text)])
+    return reply.usage_metadata["input_tokens"], reply.response_metadata.get("model_name", "?")
+
+
+def count() -> None:
+    from engine.llm import get_llm
+
+    llm = get_llm().bind(max_tokens=1)
+    wanted = get_llm().model_name
+    base, model = input_tokens(llm, "x")
+    if wanted.split("/")[-1] not in model:
+        raise SystemExit(f"The overhead call was answered by {model}, not {wanted}: counts would mix tokenizers.")
+    overhead = base - 1
+    print(f"model {model}; overhead {overhead} tokens")
+
+    results = {"model": model, "overhead_tokens": overhead, "languages": {}}
+    for lang, file in FILES.items():
+        rows, other_model = [], []
+        for q in load(file):
+            total, model_used = input_tokens(llm, q["question"])
+            if model_used != model:
+                other_model.append(q["id"])
+                continue
+            real = total - overhead
+            # The estimate for the message alone: LangChain adds 3 per message, as the engine does.
+            estimate = count_tokens_approximately([HumanMessage(q["question"])]) - 3
+            rows.append({"id": q["id"], "chars": len(q["question"]), "real": real, "estimate": round(estimate),
+                         "urdu_terms": q.get("urdu_terms", False)})
+            print(f"{lang:10} {q['id']}: {real:3} real, {estimate:5.1f} estimated, {len(q['question'])} chars")
+        real = [r["real"] for r in rows]
+        results["languages"][lang] = {
+            "questions": len(rows),
+            "answered_by_other_model": other_model,
+            "real_tokens_total": sum(real),
+            "real_tokens_median": statistics.median(real),
+            "estimate_total": sum(r["estimate"] for r in rows),
+            "chars_per_real_token": round(sum(r["chars"] for r in rows) / sum(real), 2),
+            # Positive: the estimate counts fewer tokens than the model does.
+            "estimate_undercount_pct": round(100 * (1 - sum(r["estimate"] for r in rows) / sum(real)), 1),
+            "rows": rows,
+        }
+
+    en, ru = results["languages"]["english"], results["languages"]["roman_urdu"]
+    results["roman_urdu_vs_english_real"] = round(ru["real_tokens_total"] / en["real_tokens_total"], 2)
+    for lang, r in results["languages"].items():
+        print(f"{lang:10} real {r['real_tokens_total']}, estimated {r['estimate_total']} "
+              f"({r['estimate_undercount_pct']}% under), {r['chars_per_real_token']} chars per token")
+    print(f"Roman Urdu costs {results['roman_urdu_vs_english_real']}x the tokens of the same questions in English")
+    (HERE / "results" / "tokens.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+
+
+TUTOR_PROMPT = (
+    "You are a math tutor for school students in Pakistan, teaching from the textbook Prealgebra 2e.\n"
+    "- For any math question, call search_knowledge with the student's question and a short search query "
+    "before answering.\n"
+    "- Answer from what the search returns, and cite the page like (Prealgebra 2e, page 123).\n"
+    "- Reply in the language the student wrote in: Roman Urdu if they wrote Roman Urdu.\n"
+    "- Keep it short: a step-by-step explanation a student can follow."
+)
+
+
+def tutor_bot():
+    """A stand-in for the Lampus tutor bot (its yaml comes in Step 15): the textbook, the search
+    tool with the language hint (Step 12), and the fact check on answers."""
+    from engine.bot_config import BotConfig
+
+    return BotConfig(
+        id="lampus_tutor_bench", name="Lampus tutor (benchmark)", description="Step 13 token benchmark",
+        knowledge={"folder": "lampus", "collection": "prealgebra", "language": "English",
+                   "subject": "the textbook Prealgebra 2e (fractions, decimals, percents)"},
+        system_prompt=TUTOR_PROMPT, tools=["search_knowledge"], verify_answers=True)
+
+
+async def turns() -> None:
+    """One turn per question, in each language, through the real guarded agent graph.
+    Tokens, calls and seconds per graph node. The search cache is off, so every search runs."""
+    import os
+    import uuid
+
+    os.environ["SEARCH_CACHE"] = "0"
+    from langchain_core.messages import AIMessage
+    from langgraph.checkpoint.memory import InMemorySaver
+
+    from engine import search_graph, step9_agent
+    from engine.llm import get_llm
+    from engine.token_usage import NodeUsage
+    from engine.tool_registry import load_tools
+
+    search_graph.CACHE_ENABLED = False
+    bot = tutor_bot()
+    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    out = {"bot": bot.model_dump(include={"knowledge", "system_prompt", "verify_answers"}), "languages": {}}
+    for lang, file in FILES.items():
+        per_turn, nodes = [], {}
+        for q in load(file):
+            usage = NodeUsage()
+            config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
+            started = time.perf_counter()
+            await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, config)
+            seconds = time.perf_counter() - started
+            state = (await graph.aget_state(config)).values
+            answer = state["messages"][-1]
+            row = {"id": q["id"], "seconds": round(seconds, 1), "tokens": usage.total(), "nodes": usage.summary(),
+                   "guard": state.get("guard"),
+                   "answer_tokens": (answer.usage_metadata or {}).get("output_tokens")
+                   if isinstance(answer, AIMessage) else None}
+            per_turn.append(row)
+            for node, r in row["nodes"].items():
+                agg = nodes.setdefault(node, {"calls": 0, "input": 0, "output": 0, "seconds": 0.0})
+                for k in agg:
+                    agg[k] += r[k]
+            print(f"{lang:10} {q['id']}: {row['tokens']:6} tokens {seconds:5.1f} s  "
+                  + "  ".join(f"{n}={r['input']}+{r['output']}" for n, r in row["nodes"].items()))
+        total = sum(r["input"] + r["output"] for r in nodes.values())
+        out["languages"][lang] = {
+            "turns": len(per_turn),
+            "tokens_per_turn_median": statistics.median(r["tokens"] for r in per_turn),
+            "seconds_per_turn_median": statistics.median(r["seconds"] for r in per_turn),
+            "nodes": {n: {**r, "seconds": round(r["seconds"], 1),
+                          "share_of_tokens_pct": round(100 * (r["input"] + r["output"]) / total, 1)}
+                      for n, r in sorted(nodes.items(), key=lambda kv: -(kv[1]["input"] + kv[1]["output"]))},
+            "per_turn": per_turn,
+        }
+        print(json.dumps(out["languages"][lang]["nodes"], indent=1))
+    (HERE / "results" / "tokens_per_node.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",
+                                                           encoding="utf-8")
+
+
+CONVERSATION_TURNS = 8
+
+
+async def conversation(label: str) -> None:
+    """One conversation per language: the first 8 questions asked one after another in the same
+    thread. Per turn: the real size of the agent's prompt (input tokens of its first call) and
+    whether the history was summarised first. Shows when summarising starts, and how big the
+    prompt gets, in each language. label names the run (before/after) in
+    results/tokens_conversation.json."""
+    import os
+    import uuid
+
+    os.environ["SEARCH_CACHE"] = "0"
+    from langchain_core.messages import AIMessage
+    from langgraph.checkpoint.memory import InMemorySaver
+
+    from engine import search_graph, step9_agent
+    from engine.llm import get_llm
+    from engine.token_usage import NodeUsage
+    from engine.tool_registry import load_tools
+
+    search_graph.CACHE_ENABLED = False
+    bot = tutor_bot()
+    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    run = {}
+    for lang, file in FILES.items():
+        config = step9_agent.turn_config(bot, uuid.uuid4().hex[:8])
+        turns_out = []
+        for n, q in enumerate(load(file)[:CONVERSATION_TURNS], 1):
+            usage = NodeUsage()
+            before = len((await graph.aget_state(config)).values.get("messages", []))
+            await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, {**config, "callbacks": [usage]})
+            state = (await graph.aget_state(config)).values
+            nodes = usage.summary()
+            summarised = bool({"start_turn", "summarise"} & set(nodes))
+            # The turn's messages: after a summary the old ones are gone, so count from the question.
+            turn = state["messages"][max(i for i, m in enumerate(state["messages"])
+                                         if isinstance(m, HumanMessage)):]
+            first = next((m for m in turn if isinstance(m, AIMessage) and m.usage_metadata), None)
+            row = {"turn": n, "id": q["id"], "summarised": summarised,
+                   "messages_before": before, "messages_after": len(state["messages"]),
+                   "agent_prompt_tokens": first.usage_metadata["input_tokens"] if first else None,
+                   "history_estimate": count_tokens_approximately(state["messages"]),
+                   "tokens": usage.total()}
+            turns_out.append(row)
+            print(f"{label:6} {lang:10} turn {n}: agent prompt {row['agent_prompt_tokens']:>6} real tokens"
+                  f"{'  (summarised first)' if summarised else ''}")
+        prompts = [r["agent_prompt_tokens"] for r in turns_out if r["agent_prompt_tokens"]]
+        run[lang] = {"first_summary_turn": next((r["turn"] for r in turns_out if r["summarised"]), None),
+                     "summaries": sum(r["summarised"] for r in turns_out),
+                     "agent_prompt_max": max(prompts), "turns": turns_out}
+        print(f"{label:6} {lang:10} first summary at turn {run[lang]['first_summary_turn']}, "
+              f"largest agent prompt {run[lang]['agent_prompt_max']} tokens")
+    path = HERE / "results" / "tokens_conversation.json"
+    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    saved[label] = run
+    path.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "turns":
+        import asyncio
+
+        asyncio.run(turns())
+    elif sys.argv[1] == "conversation":
+        import asyncio
+
+        asyncio.run(conversation(sys.argv[2]))
+    else:
+        {"count": count}[sys.argv[1]]()

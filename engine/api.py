@@ -72,7 +72,6 @@ from typing import Literal
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage, ToolMessage
 from langgraph.types import Command
 from pydantic import BaseModel, Field
@@ -86,6 +85,7 @@ from engine.builds import MAX_FILE_BYTES, MAX_FILES, MAX_TOTAL_BYTES, BuildManag
 from engine.db import postgres_checkpointer
 from engine.idempotency import IdempotencyStore, KeyInUse, KeyReused, request_hash
 from engine.step7_agent import SOURCE_TOOLS, current_turn
+from engine.token_usage import NodeUsage
 from engine.tool_registry import load_tools, uses_user_data
 
 load_dotenv()  # before the API_* settings below are read
@@ -442,7 +442,7 @@ def describe(node: str, update) -> list[ServerSentEvent]:
     update = update or {}
     if node == "guard_input" and update.get("guard"):
         return [event("status", {"stage": "guard", "result": update["guard"].split(":")[0]})]
-    if node == "start_turn" and update.get("messages"):
+    if node in ("start_turn", "summarise") and update.get("messages"):
         return [event("status", {"stage": "compact", "removed": len(update["messages"])})]
     if node == "agent":
         last = (update.get("messages") or [None])[-1]
@@ -484,9 +484,9 @@ async def stream_turn(graph, config, graph_input, release, on_end):
     """Run one turn (or the rest of a paused one) and yield its events.
 
     The caller holds the conversation's lock; release() frees it when the turn
-    ends. on_end(tokens, result) runs however the turn ends, to record usage and audit it.
+    ends. on_end(tokens, result, nodes) runs however the turn ends, to record usage and audit it.
     """
-    usage = UsageMetadataCallbackHandler()  # counts tokens of every model call in the turn
+    usage = NodeUsage()  # tokens of every model call in the turn, per graph node (Lampus Step 13)
     config = {**config, "callbacks": [usage]}
     result = "done"
     try:
@@ -528,9 +528,8 @@ async def stream_turn(graph, config, graph_input, release, on_end):
                 return
             yield await final_event(graph, config)
         finally:
-            tokens = sum(u.get("total_tokens", 0) for u in usage.usage_metadata.values())
             try:
-                await asyncio.shield(on_end(tokens, result))
+                await asyncio.shield(on_end(usage.total(), result, usage.summary()))
             except Exception as e:  # noqa: BLE001 - bookkeeping must never break the reply
                 log.error("could not record the turn: %s", e)
     finally:
@@ -579,13 +578,13 @@ async def replay_reply(stored: dict):
 def turn_recorder(request: Request, user: User, graph, config, bot_id: str, thread_id: str):
     auth = request.app.state.auth
 
-    async def on_end(tokens: int, result: str):
+    async def on_end(tokens: int, result: str, nodes: dict | None = None):
         state = (await graph.aget_state(config)).values
         guard = (state.get("guard") or "ok").split(":")[0]
         await auth.add_usage(user.username, turns=0, tokens=tokens)
         # Who, what and how much; never the message text.
         await auth.audit(user.username, "turn.end", bot_id=bot_id, thread_id=thread_id, ip=client_ip(request),
-                         detail={"result": result, "tokens": tokens, "guard": guard})
+                         detail={"result": result, "tokens": tokens, "guard": guard, "nodes": nodes or {}})
         if guard == "crisis":  # the school's counsellor system hears of it at once (ids only)
             await webhooks.emit("conversation.flagged", {"bot_id": bot_id, "thread_id": thread_id,
                                                          "username": user.username, "reason": "crisis"})

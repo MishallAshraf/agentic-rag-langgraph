@@ -1,30 +1,30 @@
-{"id": "q01", "question": "Agar do dost ek pizza barabar baant lein to har ek ko kitna milega?", "phrase": "Andy and Bobby love pizza", "kind": "paraphrase", "urdu_terms": false}
-{"id": "q02", "question": "Improper fraction ko mixed number mein kaise badalte hain?", "phrase": "we converted the improper fraction", "kind": "term", "urdu_terms": false}
-{"id": "q03", "question": "1/2 ke barabar wali fractions kaise nikalte hain?", "phrase": "many fractions equivalent to", "kind": "term", "urdu_terms": false}
-{"id": "q04", "question": "Kasron ko chotay se baray ki tarteeb mein kaise lagayein, bara aur chota ke nishan se?", "phrase": "can use the inequality symbols to order fractions", "kind": "paraphrase", "urdu_terms": true}
-{"id": "q05", "question": "10/15 jaisi fraction ko simplify kaise karte hain?", "phrase": "simplify the fraction, we look for any common factors", "kind": "term", "urdu_terms": false}
-{"id": "q06", "question": "Reciprocal kya hota hai?", "phrase": "are related to each other in a special way", "kind": "term", "urdu_terms": false}
-{"id": "q07", "question": "Complex fraction kya hoti hai?", "phrase": "Another kind of fraction is called complex", "kind": "term", "urdu_terms": false}
-{"id": "q08", "question": "Negative fraction mein minus ka nishan kahan lagta hai?", "phrase": "the negative sign is placed in front of the fraction", "kind": "paraphrase", "urdu_terms": false}
-{"id": "q09", "question": "Jin kasron ka neeche wala number same ho unhein kaise jama karte hain?", "phrase": "just add the number of pieces", "kind": "paraphrase", "urdu_terms": true}
-{"id": "q10", "question": "Alag alag denominator wali fractions ko add kaise karein?", "phrase": "how can we add and subtract fractions with unlike", "kind": "term", "urdu_terms": false}
-{"id": "q11", "question": "Mixed numbers ko jama kaise karte hain?", "phrase": "add the whole numbers and add the fractions", "kind": "term", "urdu_terms": false}
-{"id": "q12", "question": "x/4 = 3 ko solve kaise karein?", "phrase": "what number divided by", "kind": "term", "urdu_terms": false}
-{"id": "q13", "question": "-y = 15 kaise solve karein jab y se pehle minus ka nishan ho?", "phrase": "Does it look as if", "kind": "term", "urdu_terms": false}
-{"id": "q14", "question": "0.04 aur 0.40 mein se kaun sa bara hai?", "phrase": "think of this as money", "kind": "term", "urdu_terms": false}
-{"id": "q15", "question": "Decimal ko nearest hundredth tak round kaise karte hain?", "phrase": "gasoline prices are usually written", "kind": "term", "urdu_terms": false}
-{"id": "q16", "question": "Decimals ko zarb dene ke baad point kahan lagta hai?", "phrase": "determine where to place the decimal point", "kind": "paraphrase", "urdu_terms": true}
-{"id": "q17", "question": "Ek decimal ko doosre decimal se divide kaise karte hain?", "phrase": "What happens when we divide a decimal by another decimal", "kind": "term", "urdu_terms": false}
-{"id": "q18", "question": "Repeating decimal kya hota hai?", "phrase": "resulted in a remainder of zero", "kind": "term", "urdu_terms": false}
-{"id": "q19", "question": "Daire ka raqba kaise nikalte hain?", "phrase": "properties of circles have been studied", "kind": "term", "urdu_terms": true}
-{"id": "q20", "question": "Numbers ki ausat kya hoti hai?", "phrase": "mean is often called the arithmetic average", "kind": "term", "urdu_terms": true}
-{"id": "q21", "question": "Numbers ki list mein beech wali value kaise nikalein?", "phrase": "line up in order of their heights", "kind": "paraphrase", "urdu_terms": false}
-{"id": "q22", "question": "Kisi cheez ke hone ka imkaan kya hota hai?", "phrase": "tells us how likely that event is to occur", "kind": "paraphrase", "urdu_terms": true}
-{"id": "q23", "question": "Agar gaari 3 ghante mein 175 mile chalay to ek ghante mein kitni tez chal rahi hai?", "phrase": "every three hours, Bob will travel", "kind": "paraphrase", "urdu_terms": false}
-{"id": "q24", "question": "Jab cheezein bulk mein bikti hon to kaise pata karein kaun sa pack sasta hai?", "phrase": "packaged together and sold for one price", "kind": "paraphrase", "urdu_terms": false}
-{"id": "q25", "question": "Kya negative number ka square root nikal sakte hain?", "phrase": "Is there a number whose square is", "kind": "term", "urdu_terms": false}
-{"id": "q26", "question": "Fisad ko kasr mein kaise likhte hain?", "phrase": "they can easily be expressed as fractions", "kind": "term", "urdu_terms": true}
-{"id": "q27", "question": "Koi cheez kitne percent barhi, ye kaise nikalte hain?", "phrase": "talk about how much an amount has increased", "kind": "paraphrase", "urdu_terms": false}
-{"id": "q28", "question": "Jo cheez khareedi us par sales tax kaise calculate karte hain?", "phrase": "Sales tax and commissions are applications of percent", "kind": "term", "urdu_terms": false}
-{"id": "q29", "question": "Shirt par 25% off sale hai, mujhe kitne paise dene honge ye kaise nikalun?", "phrase": "the original price of the item has been reduced", "kind": "paraphrase", "urdu_terms": false}
-{"id": "q30", "question": "Saada sood ka formula kya hai?", "phrase": "The money you put in the bank is called the principal", "kind": "term", "urdu_terms": true}
+{"id": "q01", "question": "agr 2 dost ek pizza barabar baant lein to har ek ko kitna milega", "phrase": "Andy and Bobby love pizza", "kind": "paraphrase", "urdu_terms": false}
+{"id": "q02", "question": "improper fraction ko mixed number me kesy badalty hn", "phrase": "we converted the improper fraction", "kind": "term", "urdu_terms": false}
+{"id": "q03", "question": "1/2 k barabar wali fractions kesy nikalty hn", "phrase": "many fractions equivalent to", "kind": "term", "urdu_terms": false}
+{"id": "q04", "question": "kasron ko chotay se baray ki tarteeb me kesy lgayen, bara aur chota k nishan se", "phrase": "can use the inequality symbols to order fractions", "kind": "paraphrase", "urdu_terms": true}
+{"id": "q05", "question": "10/15 jesi fraction ko simplify kesy krty hn", "phrase": "simplify the fraction, we look for any common factors", "kind": "term", "urdu_terms": false}
+{"id": "q06", "question": "reciprocal kia hota h btao", "phrase": "are related to each other in a special way", "kind": "term", "urdu_terms": false}
+{"id": "q07", "question": "complex fraction kia hoti h", "phrase": "Another kind of fraction is called complex", "kind": "term", "urdu_terms": false}
+{"id": "q08", "question": "negative fraction me minus ka nishan kahan lgta h", "phrase": "the negative sign is placed in front of the fraction", "kind": "paraphrase", "urdu_terms": false}
+{"id": "q09", "question": "jin kasron ka neechy wala number same ho unko kesy jama krty hn", "phrase": "just add the number of pieces", "kind": "paraphrase", "urdu_terms": true}
+{"id": "q10", "question": "alag alag denominator wali fractions ko add kesy kren", "phrase": "how can we add and subtract fractions with unlike", "kind": "term", "urdu_terms": false}
+{"id": "q11", "question": "mixed numbers ko jama kesy krty hn", "phrase": "add the whole numbers and add the fractions", "kind": "term", "urdu_terms": false}
+{"id": "q12", "question": "x/4 = 3 ko solve kesy kren plz", "phrase": "what number divided by", "kind": "term", "urdu_terms": false}
+{"id": "q13", "question": "-y = 15 kesy solve kren jb y se pehly minus ka nishan ho", "phrase": "Does it look as if", "kind": "term", "urdu_terms": false}
+{"id": "q14", "question": "0.04 aur 0.40 me se kon sa bara h", "phrase": "think of this as money", "kind": "term", "urdu_terms": false}
+{"id": "q15", "question": "decimal ko nearest hundredth tk round kesy krty hn", "phrase": "gasoline prices are usually written", "kind": "term", "urdu_terms": false}
+{"id": "q16", "question": "decimals ko zarb deny k baad point kahan lgta h", "phrase": "determine where to place the decimal point", "kind": "paraphrase", "urdu_terms": true}
+{"id": "q17", "question": "ek decimal ko dusry decimal se divide kesy krty hn", "phrase": "What happens when we divide a decimal by another decimal", "kind": "term", "urdu_terms": false}
+{"id": "q18", "question": "repeating decimal kia hota h btao", "phrase": "resulted in a remainder of zero", "kind": "term", "urdu_terms": false}
+{"id": "q19", "question": "daire ka raqba kesy nikalty hn", "phrase": "properties of circles have been studied", "kind": "term", "urdu_terms": true}
+{"id": "q20", "question": "numbers ki ausat kia hoti h", "phrase": "mean is often called the arithmetic average", "kind": "term", "urdu_terms": true}
+{"id": "q21", "question": "numbers ki list me beech wali value kesy nikalen", "phrase": "line up in order of their heights", "kind": "paraphrase", "urdu_terms": false}
+{"id": "q22", "question": "kisi cheez k hony ka imkaan kia hota h", "phrase": "tells us how likely that event is to occur", "kind": "paraphrase", "urdu_terms": true}
+{"id": "q23", "question": "agr gari 3 ghanty me 175 mile chaly to 1 ghanty me kitni tez chal rhi h", "phrase": "every three hours, Bob will travel", "kind": "paraphrase", "urdu_terms": false}
+{"id": "q24", "question": "jb cheezen bulk me bikti hon to kesy pta kren kon sa pack sasta h", "phrase": "packaged together and sold for one price", "kind": "paraphrase", "urdu_terms": false}
+{"id": "q25", "question": "kia negative number ka square root nikal skty hn", "phrase": "Is there a number whose square is", "kind": "term", "urdu_terms": false}
+{"id": "q26", "question": "fisad ko kasr me kesy likhty hn", "phrase": "they can easily be expressed as fractions", "kind": "term", "urdu_terms": true}
+{"id": "q27", "question": "koi cheez kitne percent barhi ye kesy nikalty hn", "phrase": "talk about how much an amount has increased", "kind": "paraphrase", "urdu_terms": false}
+{"id": "q28", "question": "jo cheez khareedi us pr sales tax kesy calculate krty hn", "phrase": "Sales tax and commissions are applications of percent", "kind": "term", "urdu_terms": false}
+{"id": "q29", "question": "shirt pr 25% off sale h mujhe kitny pesy deny hongy ye kesy nikalun", "phrase": "the original price of the item has been reduced", "kind": "paraphrase", "urdu_terms": false}
+{"id": "q30", "question": "saada sood ka formula kia h btao", "phrase": "The money you put in the bank is called the principal", "kind": "term", "urdu_terms": true}

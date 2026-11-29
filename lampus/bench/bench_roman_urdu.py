@@ -22,6 +22,7 @@ English questions are run too, so a model that helps Roman Urdu but hurts
 English shows up. Writes lampus/bench/results/roman_urdu.json.
 """
 
+import hashlib
 import json
 import statistics
 import sys
@@ -38,6 +39,7 @@ from lampus.ingest_textbook import COLLECTION
 HERE = Path(__file__).parent
 TRANSLATIONS = HERE / "results" / "roman_urdu_translations.json"
 AGENT_QUERIES = HERE / "results" / "roman_urdu_agent_queries.json"
+CACHE = HERE / "cache"  # chunk vectors per multilingual model; not committed
 SUBJECT = "the textbook Prealgebra 2e (fractions, decimals, percents)"
 TUTOR_PROMPT = ("You are a math tutor for school students in Pakistan. Before answering, search the "
                 "textbook for the passages that explain the student's question.")
@@ -111,12 +113,24 @@ class InMemoryRetriever(Retriever):
         self.store, self.docs, self.bm25 = base.store, base.docs, base.bm25
         self.model = TextEmbedding(model["name"])
         self.query_format = model["query"]
+        passages = [model["passage"].format(d.page_content) for d in self.docs]
+        # The book's vectors don't change when the questions do: cache them, keyed by the model
+        # and a fingerprint of the chunks, so a rerun embeds only the questions.
+        fingerprint = hashlib.sha256("\x00".join(passages).encode()).hexdigest()[:16]
+        cache = CACHE / f"{model['name'].replace('/', '__')}-{fingerprint}.npz"
+        if cache.exists():
+            saved = np.load(cache)
+            self.matrix, self.embed_seconds = saved["matrix"], float(saved["embed_seconds"])
+            self.cached = True
+            return
+        self.cached = False
         started = time.perf_counter()
         # Small batches: fastembed's default (256 long chunks at once) ran a 7 GB Codespace out of memory.
-        passages = [model["passage"].format(d.page_content) for d in self.docs]
         vectors = list(self.model.embed(passages, batch_size=16))
-        self.embed_seconds = time.perf_counter() - started
+        self.embed_seconds = time.perf_counter() - started  # the first, uncached run's time
         self.matrix = normalise(np.array(vectors))
+        CACHE.mkdir(exist_ok=True)
+        np.savez(cache, matrix=self.matrix, embed_seconds=self.embed_seconds)
 
     def vector(self, query: str, k: int):
         q = normalise(np.array(next(self.model.embed([self.query_format.format(query)]))))
@@ -154,7 +168,7 @@ def run(skip_models: bool = False) -> None:
         setups.append((f"agent query, {label}", base, texts))
     for label, model in ({} if skip_models else MODELS).items():
         r = InMemoryRetriever(base, model)
-        print(f"{label}: {len(r.docs)} chunks embedded in {r.embed_seconds:.0f} s")
+        print(f"{label}: {len(r.docs)} chunks embedded in {r.embed_seconds:.0f} s{' (cached)' if r.cached else ''}")
         setups.append((label, r, None))
 
     path = HERE / "results" / "roman_urdu.json"

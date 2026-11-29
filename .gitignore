@@ -26,3 +26,7 @@ evals/results/
 
 # Lampus textbooks: downloaded by lampus/textbooks/fetch.py, never committed
 lampus/textbooks/*/
+
+# Coverage data from local runs (CI makes its own)
+.coverage
+lampus/bench/cache/

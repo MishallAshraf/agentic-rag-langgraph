@@ -135,6 +135,9 @@ class BotConfig(BaseModel):
     system_prompt: str
     tools: list[str]
     approval_required: list[str] = []
+    # Lampus Phase 2, Step 13: summarise older turns when the agent's prompt would be bigger
+    # than this many real tokens. None: the engine default (step5_agent.SUMMARISE_ABOVE_TOKENS).
+    summarise_above_tokens: int | None = Field(default=None, ge=1000)
     # Step 7: fact-check final answers against the sources found in the same turn.
     verify_answers: bool = False
     # Step 14: set for a research bot (planner, parallel researchers, writer, reviewer).

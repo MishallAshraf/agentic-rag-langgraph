@@ -73,16 +73,18 @@ def current_turn(messages):
     return messages[last_question:]
 
 
-def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None):
+def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, summarise=True):
     # tool_node: Step 9 passes a ToolNode that marks tool output as data.
+    # summarise=False: the parent graph summarises (Step 9). Messages a subgraph removes are not
+    # removed from its parent's state, so summarising in here never shortened the saved conversation.
     llm_with_tools = llm.bind_tools(tools) if llm is not None else None
     checker = llm.with_structured_output(Verdict, method=STRUCTURED_METHOD) if llm else None
-    compact = make_compact(llm)
+    compact = make_compact(llm, bot.summarise_above_tokens)
     needs_approval = set(bot.approval_required)
 
     def start_turn(state: State):
         # Compact long histories (Step 5) and reset the per-turn revision budget.
-        return {**compact(state), "revisions": 0, "feedback": ""}
+        return {**(compact(state) if summarise else {}), "revisions": 0, "feedback": ""}
 
     def agent(state: State):
         prompt = [SystemMessage(bot.system_prompt)]

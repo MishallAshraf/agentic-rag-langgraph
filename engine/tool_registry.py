@@ -80,10 +80,11 @@ def uses_user_data(bot: BotConfig) -> bool:
 def _local_tool(name: str, bot: BotConfig | None):
     knowledge = bot.knowledge if bot else None
     if name == "search_knowledge":
-        return make_search_tool(knowledge.collection, knowledge.subject)
+        return make_search_tool(knowledge.collection, knowledge.subject, language=knowledge.language)
     if name == "search_course_material":
         if knowledge:
-            return make_search_tool(knowledge.collection, knowledge.subject, name="search_course_material")
+            return make_search_tool(knowledge.collection, knowledge.subject, name="search_course_material",
+                                    language=knowledge.language)
         return make_search_tool("documents_clean", STUDY_SUBJECT, name="search_course_material")
     if name == "read_page":
         return make_read_page(knowledge.path if knowledge else DOCUMENTS_DIR)

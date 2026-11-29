@@ -14,6 +14,11 @@ called a subgraph.
 
 Step 10: the tool is made per bot (make_search_tool), bound to that bot's
 collection and subject, so a bot can only ever search its own documents.
+
+Lampus Phase 2, Step 12: a bot can name its documents' language. The tool then
+asks for search queries in that language, so a student who writes in Roman Urdu
+still searches the English textbook: the agent translates while writing the
+query, with no extra model call.
 """
 
 import os
@@ -26,12 +31,12 @@ from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import StructuredTool
 from langgraph.graph import END, START, StateGraph
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, create_model
 
 from engine import shared
+from engine.llm import STRUCTURED_METHOD
 from engine.retrieval import CLEAN_COLLECTION, get_retriever
 from engine.step1_ingest import format_page
-from engine.llm import STRUCTURED_METHOD
 
 TOP_K = 4
 MAX_ATTEMPTS = 3
@@ -83,12 +88,15 @@ def label(doc: Document) -> str:
     return f"{name}, page {format_page(doc.metadata)}"
 
 
-def build_search_graph(llm, collection: str = CLEAN_COLLECTION, subject: str = STUDY_SUBJECT):
+def build_search_graph(llm, collection: str = CLEAN_COLLECTION, subject: str = STUDY_SUBJECT,
+                       language: str | None = None):
     # STRUCTURED_METHOD (json_schema) asks the provider to constrain the reply to the schema.
     # Step 7 used a forced tool call here; Step 16 found that OpenRouter answered it with the
     # fallback model, not the one configured (see llm.py).
     grader = llm.with_structured_output(Grade, method=STRUCTURED_METHOD) if llm else None
     prompt = GRADER_PROMPT.format(subject=subject)
+    if language:
+        prompt += f"\nThe passages are in {language}: write any new query in {language}."
 
     def retrieve(state: SearchState):
         found = get_retriever(collection).search(state["query"], k=TOP_K)
@@ -138,17 +146,21 @@ def build_search_graph(llm, collection: str = CLEAN_COLLECTION, subject: str = S
     return builder.compile(checkpointer=False)
 
 
-_graphs: dict[str, object] = {}
+_graphs: dict[tuple, object] = {}
 _graphs_lock = threading.Lock()
 
 
-def get_search_graph(collection: str = CLEAN_COLLECTION, subject: str = STUDY_SUBJECT):
+def get_search_graph(collection: str = CLEAN_COLLECTION, subject: str = STUDY_SUBJECT,
+                     language: str | None = None):
+    # Keyed by everything the graph is built from, so a bot rebuilt with a new subject or
+    # language (no restart, ADR 0020) gets a new grader prompt, not the cached one.
+    key = (collection, subject, language)
     with _graphs_lock:
-        if collection not in _graphs:
+        if key not in _graphs:
             from engine.llm import get_llm
 
-            _graphs[collection] = build_search_graph(get_llm(), collection, subject)
-    return _graphs[collection]
+            _graphs[key] = build_search_graph(get_llm(), collection, subject, language)
+    return _graphs[key]
 
 
 def cache_key(collection: str, question: str) -> str:
@@ -156,7 +168,7 @@ def cache_key(collection: str, question: str) -> str:
     return collection + "|" + " ".join(re.findall(r"[a-z0-9']+", question.lower()))
 
 
-def search(collection: str, subject: str, question: str, query: str) -> str:
+def search(collection: str, subject: str, question: str, query: str, language: str | None = None) -> str:
     key = cache_key(collection, question)
     if CACHE_ENABLED:
         cached = shared.cache_get(collection, key)
@@ -164,15 +176,15 @@ def search(collection: str, subject: str, question: str, query: str) -> str:
             cache_stats["hits" if cached is not None else "misses"] += 1
         if cached is not None:
             return cached
-    output = _search(collection, subject, question, query)
+    output = _search(collection, subject, question, query, language)
     if CACHE_ENABLED:
         # Redis evicts the least recently used entries when full (docker-compose.yml).
         shared.cache_put(collection, key, output)
     return output
 
 
-def _search(collection: str, subject: str, question: str, query: str) -> str:
-    result = get_search_graph(collection, subject).invoke({
+def _search(collection: str, subject: str, question: str, query: str, language: str | None = None) -> str:
+    result = get_search_graph(collection, subject, language).invoke({
         "question": question, "query": query, "queries": [], "passages": [],
         "sufficient": False, "log": [],
     })
@@ -193,12 +205,22 @@ class SearchArgs(BaseModel):
     query: str = Field(description="A short search query to start with.")
 
 
-def make_search_tool(collection: str, subject: str, name: str = "search_knowledge") -> StructuredTool:
+def search_args(language: str | None) -> type[BaseModel]:
+    """The tool's arguments. With a language, the query must be written in it."""
+    if not language:
+        return SearchArgs
+    return create_model("SearchArgs", __base__=SearchArgs, query=(str, Field(description=(
+        f"A short search query to start with, written in {language}, the language of the documents, "
+        "even when the user wrote in another language."))))
+
+
+def make_search_tool(collection: str, subject: str, name: str = "search_knowledge",
+                     language: str | None = None) -> StructuredTool:
     """A graded-search tool bound to one collection. The model cannot pick another."""
     return StructuredTool.from_function(
-        func=lambda question, query: search(collection, subject, question, query),
+        func=lambda question, query: search(collection, subject, question, query, language),
         name=name,
-        args_schema=SearchArgs,
+        args_schema=search_args(language),
         description=(f"Search {subject}, checking that the results actually answer the question and "
                      "searching again if not. Use this for any question about that material. Returns "
                      "only the relevant passages, each labelled with its source, plus a short log of "

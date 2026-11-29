@@ -61,6 +61,9 @@ class Knowledge(BaseModel):
     folder: str = Field(description="Folder of documents, relative to the project root.")
     collection: str = Field(description="Name tagging this bot's chunks in the vector store.")
     subject: str = Field(description="What the documents are, e.g. 'the course material on counselling'.")
+    # Lampus Phase 2, Step 12: set it when users may ask in another language (a student writing
+    # in Roman Urdu about an English textbook). The search tool then asks for queries in it.
+    language: str | None = Field(None, description="Language the documents are written in, e.g. 'English'.")
 
     @field_validator("folder")
     @classmethod

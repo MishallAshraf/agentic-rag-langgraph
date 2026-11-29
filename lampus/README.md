@@ -23,11 +23,15 @@ Phase 1 made the engine production-ready (Linux, Postgres, Redis, a queue, sever
 | `evals/questions.jsonl` | 30 student questions, each with a phrase from the book that fixes the page answering it |
 | `evals/answer_seeking.jsonl` | 5 questions asking for exercise answers, to check the answer key never reaches the tutor |
 | `bench/bench_retrieval.py` | How many of the 30 questions find their page in the top 5, for each loader and search mode |
+| `evals/questions_roman_urdu.jsonl` | The same 30 questions in Roman Urdu, as students text them (synthetic, Step 12) |
+| `bench/bench_roman_urdu.py` | The Roman Urdu questions against today's search, a translation step, two multilingual embedding models, and the query the agent writes |
 
 ```bash
 python -m lampus.textbooks.fetch
 python -m lampus.ingest_textbook --fixed && python -m lampus.ingest_textbook
 python -m lampus.bench.bench_retrieval
+python -m lampus.bench.bench_roman_urdu translate && python -m lampus.bench.bench_roman_urdu queries   # LLM calls
+python -m lampus.bench.bench_roman_urdu run
 ```
 
 ## Results so far
@@ -35,5 +39,6 @@ python -m lampus.bench.bench_retrieval
 | Step | Change | Measured |
 | --- | --- | --- |
 | 11 | Textbook from web text and math, printed pages from the PDF, book-structured chunks ([ADR 0033](../docs/adr/0033-textbook-ingestion-printed-pages-and-structure.md)) | Questions finding their page in the top 5: 0 → 24 of 30 (default rerank), 27 with vector search; answer key in results: 5 → 0 of 5 |
+| 12 | Search tool asks the agent for queries in the textbook's language ([ADR 0034](../docs/adr/0034-roman-urdu-questions-search-in-english.md)) | Roman Urdu questions finding their page in the top 5 (default rerank): 21 → 24 of 30 (16 if the raw question were searched); English unchanged at 27; no extra model call |
 
 The product plan, build phases and how each course topic maps to a feature are in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md).

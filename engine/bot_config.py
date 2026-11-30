@@ -13,6 +13,7 @@ never trusted.
 
 import re
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -138,6 +139,9 @@ class BotConfig(BaseModel):
     # Lampus Phase 2, Step 13: summarise older turns when the agent's prompt would be bigger
     # than this many real tokens. None: the engine default (step5_agent.SUMMARISE_ABOVE_TOKENS).
     summarise_above_tokens: int | None = Field(default=None, ge=1000)
+    # Lampus Phase 2, Step 14: when the agent reasons before answering. always: every turn (the
+    # model's default); hard_only: only when a small check finds the question hard; never.
+    thinking: Literal["always", "hard_only", "never"] = "always"
     # Step 7: fact-check final answers against the sources found in the same turn.
     verify_answers: bool = False
     # Step 14: set for a research bot (planner, parallel researchers, writer, reviewer).

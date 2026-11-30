@@ -39,7 +39,8 @@ from pydantic import BaseModel, Field
 
 from engine.bot_config import BotConfig, load_bot
 from engine.db import postgres_checkpointer
-from engine.llm import STRUCTURED_METHOD
+from engine.difficulty import agent_thinks
+from engine.llm import STRUCTURED_METHOD, without_thinking
 from engine.search_graph import build_search_graph
 from engine.step4_agent import ask_human, print_update
 from engine.step5_agent import list_threads, make_compact, thread_config
@@ -66,6 +67,7 @@ class State(TypedDict):
     summary: NotRequired[str]
     feedback: NotRequired[str]  # the checker's objections, shown to the agent once
     revisions: NotRequired[int]  # failed fact checks in the current turn
+    difficulty: NotRequired[str]  # "easy" or "hard", set before the turn when the bot thinks only on hard ones
 
 
 def current_turn(messages):
@@ -78,6 +80,8 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
     # summarise=False: the parent graph summarises (Step 9). Messages a subgraph removes are not
     # removed from its parent's state, so summarising in here never shortened the saved conversation.
     llm_with_tools = llm.bind_tools(tools) if llm is not None else None
+    # Step 14: the same model without reasoning, for turns the bot's thinking setting skips.
+    quick_with_tools = without_thinking(llm).bind_tools(tools) if llm is not None else None
     checker = llm.with_structured_output(Verdict, method=STRUCTURED_METHOD) if llm else None
     compact = make_compact(llm, bot.summarise_above_tokens)
     needs_approval = set(bot.approval_required)
@@ -96,7 +100,8 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
                 "Your previous answer failed a fact check:\n" + state["feedback"]
                 + "\nAnswer again using only the sources above. Remove or correct the "
                 "unsupported claims; search again if you need to."))
-        return {"messages": [llm_with_tools.invoke(prompt)], "feedback": ""}
+        model = llm_with_tools if agent_thinks(bot.thinking, state.get("difficulty")) else quick_with_tools
+        return {"messages": [model.invoke(prompt)], "feedback": ""}
 
     def route(state: State):
         messages = state["messages"]

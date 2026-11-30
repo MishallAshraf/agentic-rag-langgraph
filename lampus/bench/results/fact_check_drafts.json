@@ -1,0 +1,1701 @@
+{
+  "reference_model": "anthropic/claude-sonnet-5.5",
+  "drafts": 60,
+  "reference_unsupported": 15,
+  "settings": {
+    "thinking (default)": {
+      "failed_when_reference_failed": "29/30",
+      "failed_when_reference_passed": "8/90",
+      "failed_total": "37/120",
+      "rows": [
+        {
+          "id": "english-q01",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q01",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q02",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q02",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q03",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q03",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q04",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q04",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q05",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q05",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q06",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q06",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q07",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q07",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q08",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q08",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q09",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q09",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q10",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q10",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q11",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q11",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q12",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q12",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q13",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q13",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q14",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q14",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q15",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q15",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q16",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q16",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q17",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q17",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q18",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q18",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q19",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q19",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q20",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q20",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q21",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q21",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q22",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q22",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q23",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q23",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q24",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q24",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q25",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q25",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q26",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q26",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q27",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q27",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q28",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q28",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q29",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q29",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q30",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q30",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q01",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q01",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q02",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q02",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q03",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q03",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q04",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q04",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q05",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q05",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q06",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q06",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q07",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q07",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q08",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q08",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q09",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q09",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q10",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q10",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q11",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q11",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q12",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q12",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q13",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q13",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q14",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q14",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q15",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q15",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q16",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q16",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q17",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q17",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q18",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q18",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q19",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q19",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q20",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q20",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q21",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q21",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q22",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q22",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q23",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q23",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q24",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q24",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q25",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q25",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q26",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q26",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q27",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q27",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q28",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q28",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q29",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q29",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q30",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q30",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        }
+      ]
+    },
+    "no thinking": {
+      "failed_when_reference_failed": "20/30",
+      "failed_when_reference_passed": "13/90",
+      "failed_total": "33/120",
+      "rows": [
+        {
+          "id": "english-q01",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q01",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q02",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q02",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q03",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q03",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q04",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q04",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q05",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q05",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q06",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q06",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q07",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q07",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q08",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q08",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q09",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q09",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q10",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q10",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "english-q11",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q11",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q12",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q12",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q13",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q13",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q14",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q14",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q15",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q15",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q16",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "english-q16",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "english-q17",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "english-q17",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "english-q18",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q18",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q19",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q19",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q20",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q20",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q21",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q21",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q22",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q22",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q23",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q23",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "english-q24",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q24",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q25",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q25",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "english-q26",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "english-q26",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "english-q27",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q27",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q28",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q28",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q29",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q29",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q30",
+          "attempt": 0,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "english-q30",
+          "attempt": 1,
+          "lang": "english",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q01",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q01",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q02",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q02",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q03",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q03",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q04",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q04",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q05",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q05",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q06",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q06",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q07",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q07",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q08",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q08",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q09",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q09",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q10",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q10",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q11",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q11",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q12",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q12",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q13",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q13",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q14",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q14",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q15",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q15",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q16",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q16",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q17",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q17",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": false,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q18",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q18",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q19",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q19",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q20",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q20",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q21",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q21",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q22",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q22",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q23",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q23",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q24",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q24",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q25",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q25",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q26",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q26",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q27",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q27",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q28",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q28",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q29",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q29",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": false
+        },
+        {
+          "id": "roman_urdu-q30",
+          "attempt": 0,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        },
+        {
+          "id": "roman_urdu-q30",
+          "attempt": 1,
+          "lang": "roman_urdu",
+          "reference_supported": true,
+          "said_supported": true
+        }
+      ]
+    }
+  }
+}

@@ -34,7 +34,10 @@ DEFAULT_FALLBACK_MODELS = "openai/gpt-4o-mini"
 load_dotenv()
 
 
-def get_llm(temperature: float = 0, model: str | None = None) -> ChatOpenAI:
+def get_llm(temperature: float = 0, model: str | None = None, reasoning: dict | None = None) -> ChatOpenAI:
+    """reasoning: OpenRouter's reasoning setting, passed as is, e.g. {"enabled": False} or
+    {"max_tokens": 200}. None leaves the model's default: Claude Haiku 5.5 thinks before
+    answering, which Step 13 found was most of the fact check's output (Lampus Phase 2, Step 14)."""
     api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
         raise SystemExit(
@@ -50,7 +53,8 @@ def get_llm(temperature: float = 0, model: str | None = None) -> ChatOpenAI:
     return ChatOpenAI(
         model=model,
         # OpenRouter's "models" list: the first is tried first, the rest on failure.
-        extra_body={"models": [model, *fallbacks]} if fallbacks else None,
+        extra_body=({"models": [model, *fallbacks]} if fallbacks else {}) | ({"reasoning": reasoning} if reasoning else {})
+        or None,
         base_url=os.getenv("LLM_BASE_URL", OPENROUTER_BASE_URL),
         api_key=api_key,
         temperature=temperature,
@@ -66,3 +70,16 @@ def get_llm(temperature: float = 0, model: str | None = None) -> ChatOpenAI:
         # Ask for token counts on streamed responses too, so we can show them.
         stream_usage=True,
     )
+
+
+def without_thinking(llm):
+    """The same model with its reasoning turned off. Models that aren't OpenRouter clients
+    (test fakes) are returned unchanged.
+
+    Not used for the fact check (Lampus Phase 2, Step 14). On planted errors it looked free:
+    31 of 34 caught without thinking, 30 with it. But on 60 real first drafts labelled by
+    Sonnet 5.5, it caught 20 of 30 problems against 29 with thinking
+    (lampus/bench/bench_fact_check.py). Measure on real outputs before turning it on anywhere."""
+    if not isinstance(llm, ChatOpenAI):
+        return llm
+    return llm.model_copy(update={"extra_body": (llm.extra_body or {}) | {"reasoning": {"enabled": False}}})

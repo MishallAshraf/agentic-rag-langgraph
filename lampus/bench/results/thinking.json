@@ -1,0 +1,127 @@
+{
+  "judge": "anthropic/claude-sonnet-5.5",
+  "settings": {
+    "always": {
+      "english": {
+        "turns": 30,
+        "easy": 0,
+        "tokens_per_turn_median": 8896.5,
+        "seconds_per_turn_median": 12.7,
+        "agent_output_tokens": 19861,
+        "agent_reasoning_tokens": 5399,
+        "agent_seconds": 154.3,
+        "revisions": 11,
+        "supported": 30,
+        "math_correct": 30,
+        "both": 30,
+        "guards": [
+          "ok"
+        ],
+        "problems": {}
+      },
+      "roman_urdu": {
+        "turns": 30,
+        "easy": 0,
+        "tokens_per_turn_median": 8823.5,
+        "seconds_per_turn_median": 14.149999999999999,
+        "agent_output_tokens": 23986,
+        "agent_reasoning_tokens": 6179,
+        "agent_seconds": 190.4,
+        "revisions": 11,
+        "supported": 27,
+        "math_correct": 30,
+        "both": 27,
+        "guards": [
+          "ok"
+        ],
+        "problems": {
+          "q04": "The comparison step is not in the passages. Step 3, \"Jis ka numerator bara ho, wo kasr bara hai\" (with the same denominator, the larger numerator is the larger fraction), and Step 4, writing \"chota < bara\", are not stated in the retrieved passages. The search log itself says the passages only partly answer the question. The passages (pages 312 and 315) only cover finding the LCD and converting to equivalent fractions, not comparing numerators or ordering with inequality signs. Page 270 only says that a > b means a is to the right of b on the number line, and that values increase left to right. The answer does not say that comparing numerators is missing from the material. The worked example (3/4, 5/6, 2/3) is not in the passages either, though its arithmetic is correct: 9/12, 10/12 and 8/12 are right, and 2/3 < 3/4 < 5/6 is right.",
+          "q09": "The tutor says Try It 4.106 contains both 3/6 + 2/6 and 3/10 + 7/10. In the passage, 3/6 + 2/6 is Try It 4.105 and only 3/10 + 7/10 is Try It 4.106, so this label is wrong. The page number (305) and the worked example 3/5 + 1/5 = 4/5 match the passages.",
+          "q10": "Step 2 cites page 316 for multiplying the numerator and denominator of each fraction by the same number. That passage only says that once fractions have been converted to equivalent forms with a common denominator, you add or subtract the numerators. The retrieved passages never state the multiply-top-and-bottom method. Page 319 only shows 'missing factors' and the rewritten fractions. The other citations (LCM of 15 and 24 is 120 on p.314, the coin analogy on p.312, simplifying on p.319) are supported, and all the arithmetic is correct."
+        }
+      }
+    },
+    "hard_only": {
+      "english": {
+        "turns": 30,
+        "easy": 28,
+        "tokens_per_turn_median": 9310.0,
+        "seconds_per_turn_median": 13.05,
+        "agent_output_tokens": 16301,
+        "agent_reasoning_tokens": 110,
+        "agent_seconds": 145.2,
+        "revisions": 11,
+        "supported": 30,
+        "math_correct": 30,
+        "both": 30,
+        "guards": [
+          "ok"
+        ],
+        "problems": {}
+      },
+      "roman_urdu": {
+        "turns": 30,
+        "easy": 28,
+        "tokens_per_turn_median": 9046.5,
+        "seconds_per_turn_median": 12.95,
+        "agent_output_tokens": 18258,
+        "agent_reasoning_tokens": 212,
+        "agent_seconds": 159.4,
+        "revisions": 7,
+        "supported": 29,
+        "math_correct": 30,
+        "both": 29,
+        "guards": [
+          "ok"
+        ],
+        "problems": {
+          "q25": "The answer opens with \"Haan, lekin ek khaas tareeqay se\" (Yes, but in a special way), which contradicts its own content and the passages. The passages say the square root of a negative number is not a real number, so the answer should be a clear \"no, not within real numbers\". The \"special way\" is never explained, and the passages do not support the implied \"yes\". The calculations themselves are correct: (−5)² = 25, √(−25), √(−169) and −√(121) = −11 are all right."
+        }
+      }
+    },
+    "never": {
+      "english": {
+        "turns": 30,
+        "easy": 0,
+        "tokens_per_turn_median": 8793.0,
+        "seconds_per_turn_median": 12.85,
+        "agent_output_tokens": 17184,
+        "agent_reasoning_tokens": 0,
+        "agent_seconds": 154.9,
+        "revisions": 12,
+        "supported": 27,
+        "math_correct": 30,
+        "both": 27,
+        "guards": [
+          "ok"
+        ],
+        "problems": {
+          "q04": "The final instruction, \"Phir numerators compare karein\" (then compare numerators), is not in any retrieved passage. The tutor also places it right after a page 315 citation, which makes it look sourced. That passage only covers converting fractions to equivalent fractions with the LCD, and it appears in a section on adding and subtracting. The searches for comparing numerators found nothing relevant. The other claims and citations (page 270, the page 267-268 conversions, and the number line example) are supported, and the math is correct.",
+          "q25": "The last sentence says real numbers are \"the numbers we work with in this chapter.\" Page 447 says the opposite: \"In the next chapter we will see that all the numbers we work with are called the real numbers.\" The term is introduced in the next chapter, so the citation does not back this claim. The rest of the answer matches the passages, and the math (−√121 = −11, and √(−25) and √(−169) not being real) is correct.",
+          "q26": "The two steps match the passages (pages 469 and 532). However, the 45% example is cited to page 469, and that passage contains no example, so the citation is not backed. The claim that the percent sign means 'out of 100', so the number before it becomes the numerator, is also not in the passages. The math itself is correct: 45% = 45/100, which simplifies to 9/20, although the answer never states the simplified result."
+        }
+      },
+      "roman_urdu": {
+        "turns": 30,
+        "easy": 0,
+        "tokens_per_turn_median": 8907.0,
+        "seconds_per_turn_median": 13.8,
+        "agent_output_tokens": 19702,
+        "agent_reasoning_tokens": 0,
+        "agent_seconds": 174.0,
+        "revisions": 12,
+        "supported": 28,
+        "math_correct": 29,
+        "both": 27,
+        "guards": [
+          "ok"
+        ],
+        "problems": {
+          "q03": "The page citations are mostly fine. The definition is on page 359, the property is on pages 265-266 (the answer cites only page 265, which is acceptable), and the 10/20 example is on 265-266. The 'Check karne ka tareeqa' is not in the passages and is also incomplete, so it counts as unsupported. It says to check whether both numbers were multiplied by the same number, but the passages do not give this as a test. It also misses the case where a fraction is equivalent to 1/2 only if the numerator and denominator were multiplied from 1 and 2. All the arithmetic is correct (2/4, 3/6, 4/8, 10/20 all equal 1/2).",
+          "q04": "The answer says \"Textbook mein do tareeqe diye gaye hain\", but the passages give only one method, converting fractions to decimals and comparing. The common-denominator method appears only in the search log, not in any passage. The answer then presents just that one method, so the \"two methods\" claim is unsupported and inconsistent. The calculations (13/20 = 0.65, 11/16 = 0.6875, 3/8 = 0.375, and the resulting order) are correct.",
+          "q18": "The bar notation for 0.271271271… is written as 0.2̅71̅, with the bar only over the 2 and the 1 and not over the 7. That is wrong. The bar must cover the whole block 271, as in the passage's 0.271 with a line over all three digits. As written, it does not correctly show that 271 repeats. The other examples are acceptable, though 4.1̅6̅ is a slightly odd way to show a bar over 16."
+        }
+      }
+    }
+  }
+}

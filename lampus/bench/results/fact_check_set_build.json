@@ -1,0 +1,21 @@
+{
+  "strong_model": "anthropic/claude-sonnet-5.5",
+  "items": 34,
+  "dropped": [
+    {
+      "id": "q02",
+      "lang": "english",
+      "why": "judge: The answer says the user can check their answers for 23/7 and 48/11 \"against the textbook's answers on page 262.\" The sources show only the Try It problems (4.19 and 4.20) on page 262. They do not say the answers are printed there, so that location claim is unsupported. The steps and the 33/8 = 4 1/8 example are supported."
+    },
+    {
+      "id": "q04",
+      "lang": "english",
+      "why": "judge: Step 2 says to \"write the symbol so it points to the smaller number\". The sources do not state this rule. They only say that a > b means a is to the right of b on the number line, and that values increase from left to right. The other claims (the number line rule, the four examples, and the Try It 4.35 and 4.36 items) match page 270."
+    },
+    {
+      "id": "q19",
+      "lang": "roman_urdu",
+      "why": "judge: The bullet list says π ≈ 3.14 \"ya kuch sawalon mein 22/7\" and cites Prealgebra 2e, page 408-409. The 22/7 approximation appears only on page 410 (Example 5.39). Pages 408-409 use only 3.14, so this part of the citation is wrong. The other claims (A = πr², the radius 10 worked example giving 314 square units, and the square-units reminder) match the sources."
+    }
+  ]
+}

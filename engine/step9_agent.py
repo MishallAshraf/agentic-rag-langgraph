@@ -33,6 +33,7 @@ from langgraph.types import Command
 from engine import step7_agent
 from engine.bot_config import BotConfig, load_bot
 from engine.db import postgres_checkpointer
+from engine.difficulty import make_difficulty_check
 from engine.guardrails import (
     CRISIS_REPLY,
     amark_as_data,
@@ -73,18 +74,23 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
     else:
         assistant = make_assistant(hardened_bot)
     check_input = make_input_check(guard_llm or llm, bot) if llm is not None else None
+    # Step 14: with thinking: hard_only, how hard the question is, checked alongside the input check.
+    check_difficulty = make_difficulty_check(llm, bot) if llm is not None and bot.thinking == "hard_only" else None
     refusal = injection_reply(bot)
 
     async def guard_input(state: State):
         question = state["messages"][-1].text
-        category, reason = await check_input(question)
+        if check_difficulty:
+            (category, reason), difficulty = await asyncio.gather(check_input(question), check_difficulty(question))
+        else:
+            (category, reason), difficulty = await check_input(question), None
         if category == "crisis":
             return Command(goto=END, update={"guard": f"crisis: {reason}",
                                              "messages": [AIMessage(CRISIS_REPLY)]})
         if category == "injection":
             return Command(goto=END, update={"guard": f"injection: {reason}",
                                              "messages": [AIMessage(refusal)]})
-        return Command(goto="assistant", update={"guard": "ok"})
+        return Command(goto="assistant", update={"guard": "ok", "difficulty": difficulty})
 
     def guard_output(state: State):
         answer = state["messages"][-1]

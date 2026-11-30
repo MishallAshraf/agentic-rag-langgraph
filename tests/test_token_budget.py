@@ -59,7 +59,7 @@ class NodeUsageTest(unittest.TestCase):
         run = uuid.uuid4()
         usage.on_chat_model_start({}, [[]], run_id=run, metadata={"langgraph_node": "grade"})
         usage.on_llm_end(LLMResult(generations=[[ChatGeneration(message=AIMessage("x"))]]), run_id=run)
-        self.assertEqual(usage.summary()["grade"], {"calls": 1, "input": 0, "output": 0,
+        self.assertEqual(usage.summary()["grade"], {"calls": 1, "input": 0, "output": 0, "reasoning": 0,
                                                     "seconds": usage.summary()["grade"]["seconds"]})
 
     def test_a_failed_call_is_forgotten(self):

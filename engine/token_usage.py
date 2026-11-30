@@ -48,7 +48,8 @@ class NodeUsage(BaseCallbackHandler):
     """Counts input and output tokens, calls and seconds per graph node, for one turn."""
 
     def __init__(self):
-        self.by_node: dict[str, dict] = defaultdict(lambda: {"calls": 0, "input": 0, "output": 0, "seconds": 0.0})
+        self.by_node: dict[str, dict] = defaultdict(
+            lambda: {"calls": 0, "input": 0, "output": 0, "reasoning": 0, "seconds": 0.0})
         self._started: dict[UUID, tuple[str, float]] = {}
         self._lock = threading.Lock()  # the search tool runs in a worker thread
 
@@ -69,6 +70,8 @@ class NodeUsage(BaseCallbackHandler):
                     usage = getattr(getattr(g, "message", None), "usage_metadata", None) or {}
                     row["input"] += usage.get("input_tokens", 0)
                     row["output"] += usage.get("output_tokens", 0)
+                    # Hidden thinking, part of the output tokens (Step 14).
+                    row["reasoning"] += (usage.get("output_token_details") or {}).get("reasoning", 0)
 
     def on_llm_error(self, error: BaseException, *, run_id: UUID, **kwargs: Any) -> None:
         with self._lock:

@@ -110,9 +110,10 @@ def tutor_bot():
         system_prompt=TUTOR_PROMPT, tools=["search_knowledge"], verify_answers=True)
 
 
-async def turns() -> None:
+async def turns(label: str = "") -> None:
     """One turn per question, in each language, through the real guarded agent graph.
-    Tokens, calls and seconds per graph node. The search cache is off, so every search runs."""
+    Tokens, calls and seconds per graph node. The search cache is off, so every search runs.
+    label: a later run's name (Step 14: "fact-check-no-thinking"), saved next to Step 13's."""
     import os
     import uuid
 
@@ -145,9 +146,9 @@ async def turns() -> None:
                    if isinstance(answer, AIMessage) else None}
             per_turn.append(row)
             for node, r in row["nodes"].items():
-                agg = nodes.setdefault(node, {"calls": 0, "input": 0, "output": 0, "seconds": 0.0})
+                agg = nodes.setdefault(node, {"calls": 0, "input": 0, "output": 0, "reasoning": 0, "seconds": 0.0})
                 for k in agg:
-                    agg[k] += r[k]
+                    agg[k] += r.get(k, 0)
             print(f"{lang:10} {q['id']}: {row['tokens']:6} tokens {seconds:5.1f} s  "
                   + "  ".join(f"{n}={r['input']}+{r['output']}" for n, r in row["nodes"].items()))
         total = sum(r["input"] + r["output"] for r in nodes.values())
@@ -161,7 +162,7 @@ async def turns() -> None:
             "per_turn": per_turn,
         }
         print(json.dumps(out["languages"][lang]["nodes"], indent=1))
-    (HERE / "results" / "tokens_per_node.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",
+    (HERE / "results" / f"tokens_per_node{'_' + label if label else ''}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",
                                                            encoding="utf-8")
 
 
@@ -228,7 +229,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "turns":
         import asyncio
 
-        asyncio.run(turns())
+        asyncio.run(turns(sys.argv[2] if len(sys.argv) > 2 else ""))
     elif sys.argv[1] == "conversation":
         import asyncio
 

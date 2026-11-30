@@ -40,7 +40,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0034](0034-roman-urdu-questions-search-in-english.md) | Roman Urdu questions: the agent writes its search query in the textbook's language; no new embedding model | Accepted |
 | [0035](0035-lint-coverage-and-claude-code-hooks.md) | Lint and coverage in CI, Claude Code hooks (lint after edits, tests before stopping), honesty rules in CLAUDE.md | Accepted |
 | [0036](0036-token-budgets-real-counts.md) | Token budgets on the model's real counts, tokens per agent in the audit log; summaries saved by the outer graph (they never were since Step 9) | Accepted |
-| [0037](0037-thinking-and-model-choice.md) | Thinking and model choice measured on real outputs: the fact check keeps thinking (29 vs 20 of 30 real problems caught); the tutor keeps thinking (2% of a turn, no time saved); `thinking: hard_only` available per bot | Proposed |
+| [0037](0037-thinking-and-model-choice.md) | Thinking and model choice measured on real outputs: the fact check keeps thinking (29 vs 20 of 30 real problems caught); the tutor keeps thinking (2% of a turn, no time saved); `thinking: hard_only` available per bot; cheaper models: the fact check stays on Haiku, glm-5.3-flash a candidate tutor (a third cheaper per turn, no measured loss on 60 questions), gpt-5-nano out | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

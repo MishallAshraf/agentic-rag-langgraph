@@ -1,6 +1,6 @@
 # 0037. Thinking and model choice: measured on real outputs, not planted errors
 
-- Status: Proposed (Steps 14a and 14b done; 14c to come)
+- Status: Accepted (Steps 14a, 14b and 14c done)
 - Date: 2026-11-30
 - Step: Lampus Phase 2, Step 14 (course topics 14, 15 and 40)
 
@@ -92,8 +92,58 @@ What this shows:
 
 **Decision for 14b:** the tutor keeps thinking on every turn (`always`, the default). `hard_only` stays as a tested bot setting, because a bot whose questions are harder or whose answers are longer may save more. Turn it on only after measuring that bot's real answers the same way.
 
+## 14c: a cheaper model for a job?
+
+**Candidates.** Prices are OpenRouter's, in USD per million tokens, fetched 2026-11-30 (`bench_models prices`, `results/model_prices.json`):
+
+| Model | Input | Output |
+| --- | --- | --- |
+| Claude Haiku 5.5 (today) | 0.10 | 0.50 |
+| openai/gpt-5-nano | 0.05 | 0.40 |
+| z-ai/glm-5.3-flash | 0.0356 | 0.0815 |
+
+**How it was run.**
+- Each candidate ran with no fallback, so a failure counts as its own. Every reply records the model that answered, and every reply came from the model asked.
+- `engine/step9_agent.build_graph(..., agent_llm=...)` puts only the tutor on a candidate. The input check, search grader and fact check stay on Haiku.
+- Both jobs ran at the same time on the Codespace (`lampus/bench/bench_models.py`, `results/models.json`).
+
+**The fact check** (the 60 real first drafts from 14a, Sonnet 5.5's labels, twice each):
+
+| Model | Failed drafts Sonnet failed | Failed drafts Sonnet passed | Replies cut off at the 2,000-token limit | Output tokens, median | Seconds, median | USD per 1,000 checks |
+| --- | --- | --- | --- | --- | --- | --- |
+| Haiku 5.5 | 27/30 | 10/90 | 0/120 | 466.5 | 3.6 | 0.42 |
+| gpt-5-nano | 25/30 | 57/90 | 80/120 | 1,984 | 33.9 | 0.76 |
+| glm-5.3-flash | 22/30 | 8/90 | 11/120 | 987.5 | 4.6 | 0.11 |
+
+- A cut-off reply has no verdict. The engine treats it as a failed check and asks for a revision.
+- gpt-5-nano reasoned until it hit the reply limit on two checks in three. Per check it was slower and dearer than Haiku.
+- GLM is the cheapest, but it missed 8 of 30 where Haiku missed 3.
+- Haiku's own result moved since 14a (29/30, 8/90 then; 27/30, 10/90 now), so two or three either way is run-to-run noise.
+
+**The tutor** (the same 60 questions; only the tutor on the candidate; Sonnet 5.5 judged each final answer with the 14b questions):
+
+| Tutor model | Answers with claims backed and math right (of 30), English / Roman Urdu | Tokens per turn, median | Seconds per turn, median | Turns with a revision | USD per 1,000 turns: whole turn (tutor only) |
+| --- | --- | --- | --- | --- | --- |
+| Haiku 5.5 | 28 / 30 | 8,896 / 9,170.5 | 12.2 / 13.35 | 9 / 11 | 1.46 / 1.64 (0.65 / 0.77) |
+| glm-5.3-flash | 27 / 30 | 6,766 / 7,627 | 11.6 / 12.95 | 7 / 10 | 0.96 / 1.12 (0.11 / 0.14) |
+| gpt-5-nano | 22 / 26 (first judge pass, not saved) | 8,504 / 9,372 | 32.8 / 32.4 | 15 / 13 | 1.81 / 1.87 (1.07 / 1.07) |
+
+- **GLM as the tutor:** one answer fewer fully right in English, the same in Roman Urdu. With 30 answers that's noise. Haiku's own score moved by one between two judge passes on the same answers (29/29 in the first pass, which crashed; 28/30 in the saved one).
+- **What GLM saves:** about a third of each turn's cost, 0.96 against 1.46 USD per 1,000 English turns. Tokens per turn are 15–24% lower. The rest of the cost is the checks, which stay on Haiku.
+- **GLM's one real math error:** a discount example says 800 − 200 = 700. The fact check passed it, because the formula was in the passages; the arithmetic wasn't checked. This is the same gap as 14a's planted slips.
+- **gpt-5-nano as the tutor:** slower (32–33 s a turn), dearer and worse. Its tutor reviews came from a first judge pass that stopped (out of OpenRouter credit) before saving, so those two numbers are from that run's printed output only.
+
+**Decision for 14c:**
+- The fact check stays on Haiku. Neither candidate caught as much, and gpt-5-nano often gave no verdict.
+- gpt-5-nano is out for both jobs.
+- GLM 5.3 Flash is a real candidate for the tutor: about a third cheaper per turn, with no measured loss on 60 questions. It doesn't become the default yet:
+  1. 60 questions can't show a small loss in quality.
+  2. A cheaper tutor makes the missing arithmetic check matter more.
+  3. Before student messages go to another provider, that provider's data terms need reading for a product used by children.
+- A per-bot tutor model can follow once those are done.
+
 ## Still to decide
 
-- **14c:** whether a cheaper model can do any of the jobs, measured on real outputs with a reference judge.
 - The input check and search grader are yes/no jobs like the fact check. Their thinking can be measured the same way, on real labelled inputs.
-- Arithmetic slips in worked examples are caught by neither fact-check setting. A deterministic check belongs with the guardrails topics.
+- gpt-5-nano's tutor answers need a saved judge pass (about 0.35 USD of Sonnet calls) to replace the printed-only numbers.
+- Arithmetic slips in worked examples (14a's planted ones, and GLM's 800 − 200 = 700) are caught by neither fact-check setting. A deterministic check belongs with the guardrails topics.

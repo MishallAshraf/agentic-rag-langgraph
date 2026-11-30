@@ -60,9 +60,12 @@ class State(step7_agent.State):
     guard: NotRequired[str]  # the input check's verdict for the current turn
 
 
-def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, make_assistant=None):
+def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, make_assistant=None, agent_llm=None):
     """make_assistant(hardened_bot) builds the graph inside the guardrails (Step 14 passes the
-    research team); by default it is the Step 7 agent."""
+    research team); by default it is the Step 7 agent.
+
+    agent_llm: the tutor's own model, when it differs from the one the checks use (Lampus Phase 2,
+    Step 14c). The fact check, input check and summary stay on llm."""
     canary = new_canary()
     # Step 16: learned rules go before the canary, so they are part of the prompt it protects.
     hardened_bot = bot.model_copy(update={"system_prompt": with_canary(bot.prompt_with_rules(), canary)})
@@ -70,7 +73,8 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
     # Compiled without a checkpointer: as a subgraph it uses the parent's, so an
     # approval pause inside it is saved and resumed like any other.
     if make_assistant is None:
-        assistant = step7_agent.build_graph(hardened_bot, tools, llm, None, tool_node=tool_node, summarise=False)
+        assistant = step7_agent.build_graph(hardened_bot, tools, agent_llm or llm, None, tool_node=tool_node,
+                                            summarise=False, checker_llm=llm)
     else:
         assistant = make_assistant(hardened_bot)
     check_input = make_input_check(guard_llm or llm, bot) if llm is not None else None

@@ -26,6 +26,10 @@ Phase 1 made the engine production-ready (Linux, Postgres, Redis, a queue, sever
 | `evals/questions_roman_urdu.jsonl` | The same 30 questions in Roman Urdu, as students text them (synthetic, Step 12) |
 | `bench/bench_roman_urdu.py` | The Roman Urdu questions against today's search, a translation step, two multilingual embedding models, and the query the agent writes |
 | `bench/bench_tokens.py` | Real tokens per question vs the estimate (`count`), tokens and seconds per agent over 60 tutor turns (`turns`), and when an 8-turn conversation is summarised (`conversation before/after`) (Step 13) |
+| `evals/fact_check_set.jsonl`, `evals/fact_check_drafts.jsonl` | 34 tutor answers with one planted error or none, and the 60 real first drafts the fact check saw, each labelled by Sonnet 5.5 (Step 14) |
+| `bench/bench_fact_check.py` | The fact check with thinking on, capped and off, on planted errors (`run`) and on real drafts (`drafts`) (Step 14a) |
+| `bench/bench_thinking.py` | 60 tutor turns with `thinking: always / hard_only / never`, every answer judged by Sonnet 5.5 (Step 14b) |
+| `bench/bench_models.py` | Cheaper models for the fact check (`check`) and the tutor (`turns`), with prices and Sonnet 5.5 as judge (Step 14c) |
 
 ```bash
 python -m lampus.textbooks.fetch
@@ -35,6 +39,10 @@ python -m lampus.bench.bench_roman_urdu translate && python -m lampus.bench.benc
 python -m lampus.bench.bench_roman_urdu run
 python -m lampus.bench.bench_tokens count && python -m lampus.bench.bench_tokens turns   # LLM calls
 python -m lampus.bench.bench_tokens conversation after   # an 8-turn conversation per language
+python -m lampus.bench.bench_fact_check drafts   # LLM calls, Sonnet 5.5 as reference
+python -m lampus.bench.bench_thinking turns always && python -m lampus.bench.bench_thinking judge
+python -m lampus.bench.bench_models prices && python -m lampus.bench.bench_models check glm-5.3-flash
+python -m lampus.bench.bench_models turns glm-5.3-flash && python -m lampus.bench.bench_models judge glm-5.3-flash
 ```
 
 ## Results so far
@@ -44,5 +52,6 @@ python -m lampus.bench.bench_tokens conversation after   # an 8-turn conversatio
 | 11 | Textbook from web text and math, printed pages from the PDF, book-structured chunks ([ADR 0033](../docs/adr/0033-textbook-ingestion-printed-pages-and-structure.md)) | Questions finding their page in the top 5: 0 → 24 of 30 (default rerank), 27 with vector search; answer key in results: 5 → 0 of 5 |
 | 12 | Search tool asks the agent for queries in the textbook's language ([ADR 0034](../docs/adr/0034-roman-urdu-questions-search-in-english.md)) | Roman Urdu questions finding their page in the top 5 (default rerank): 23 → 25 of 30 with texting spellings (13 if the raw question were searched); English unchanged at 27; no extra model call |
 | 13 | Tokens per agent in the audit log; summaries triggered by the model's real token counts and saved by the outer graph ([ADR 0036](../docs/adr/0036-token-budgets-real-counts.md)) | Characters/4 estimate undercounted Roman Urdu by 41% (English 17%); a turn is ~9,000 tokens, the question 0.2% of it. 8-turn conversation: saved messages 32 → 8, summary calls 4 → 1 (English) and 4 → 3 (Roman Urdu) |
+| 14 | Thinking and model per job, chosen on real answers judged by Sonnet 5.5 ([ADR 0037](../docs/adr/0037-thinking-and-model-choice.md)) | Fact check without thinking caught 20 of 30 real problems against 29 with it, so it keeps thinking; the tutor's thinking is ~2% of a turn, so it stays on; glm-5.3-flash as tutor: a turn ~34% cheaper (0.96 vs 1.46 USD per 1,000 English turns), fully right answers 27 vs 28 (English) and 30 vs 30 (Roman Urdu) of 30, not yet adopted |
 
 The product plan, build phases and how each course topic maps to a feature are in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md).

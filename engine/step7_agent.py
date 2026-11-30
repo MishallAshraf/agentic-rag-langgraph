@@ -75,14 +75,16 @@ def current_turn(messages):
     return messages[last_question:]
 
 
-def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, summarise=True):
+def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, summarise=True, checker_llm=None):
+    # checker_llm: the fact check's model when it differs from the agent's (Step 14c).
     # tool_node: Step 9 passes a ToolNode that marks tool output as data.
     # summarise=False: the parent graph summarises (Step 9). Messages a subgraph removes are not
     # removed from its parent's state, so summarising in here never shortened the saved conversation.
     llm_with_tools = llm.bind_tools(tools) if llm is not None else None
     # Step 14: the same model without reasoning, for turns the bot's thinking setting skips.
     quick_with_tools = without_thinking(llm).bind_tools(tools) if llm is not None else None
-    checker = llm.with_structured_output(Verdict, method=STRUCTURED_METHOD) if llm else None
+    checker_llm = checker_llm or llm
+    checker = checker_llm.with_structured_output(Verdict, method=STRUCTURED_METHOD) if checker_llm else None
     compact = make_compact(llm, bot.summarise_above_tokens)
     needs_approval = set(bot.approval_required)
 

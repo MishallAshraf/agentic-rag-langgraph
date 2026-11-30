@@ -37,6 +37,7 @@ from langgraph.prebuilt import ToolNode
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, Field
 
+from engine.arithmetic import arithmetic_feedback, find_slips
 from engine.bot_config import BotConfig, load_bot
 from engine.db import postgres_checkpointer
 from engine.difficulty import agent_thinks
@@ -101,7 +102,7 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
             prompt.append(SystemMessage(
                 "Your previous answer failed a fact check:\n" + state["feedback"]
                 + "\nAnswer again using only the sources above. Remove or correct the "
-                "unsupported claims; search again if you need to."))
+                "unsupported claims and wrong sums; search again if you need to."))
         model = llm_with_tools if agent_thinks(bot.thinking, state.get("difficulty")) else quick_with_tools
         return {"messages": [model.invoke(prompt)], "feedback": ""}
 
@@ -114,7 +115,9 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
             return "tools"
         used_sources = any(isinstance(m, ToolMessage) and m.name in SOURCE_TOOLS
                            for m in current_turn(messages))
-        if bot.verify_answers and used_sources and state.get("revisions", 0) < MAX_REVISIONS:
+        # Step 15a: a wrong sum is caught even in an answer that searched nothing.
+        if (bot.verify_answers and state.get("revisions", 0) < MAX_REVISIONS
+                and (used_sources or find_slips(messages[-1].text))):
             return "check_answer"
         return END
 
@@ -122,16 +125,25 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
         turn = current_turn(state["messages"])
         answer = turn[-1]
         sources = "\n\n".join(m.text for m in turn if isinstance(m, ToolMessage) and m.name in SOURCE_TOOLS)
-        verdict = checker.invoke([
-            SystemMessage(CHECKER_PROMPT),
-            HumanMessage(f"Sources:\n{sources}\n\nAnswer to check:\n{answer.text}"),
-        ])
-        if verdict.supported:
+        # Step 15a: sums first. The model check compares claims with the passages but doesn't
+        # redo arithmetic (Step 14); this is exact, and a slip found here saves the model call.
+        slips = find_slips(answer.text)
+        if slips:
+            problems = arithmetic_feedback(slips)
+        elif not sources:  # sent here for a sum that turned out fine; nothing to fact-check
             return Command(goto=END, update={"feedback": ""})
+        else:
+            verdict = checker.invoke([
+                SystemMessage(CHECKER_PROMPT),
+                HumanMessage(f"Sources:\n{sources}\n\nAnswer to check:\n{answer.text}"),
+            ])
+            if verdict.supported:
+                return Command(goto=END, update={"feedback": ""})
+            problems = verdict.problems
         # Remove the failed answer so it never reaches the user or the history.
         return Command(goto="agent", update={
             "messages": [RemoveMessage(id=answer.id)],
-            "feedback": verdict.problems,
+            "feedback": problems,
             "revisions": state.get("revisions", 0) + 1,
         })
 

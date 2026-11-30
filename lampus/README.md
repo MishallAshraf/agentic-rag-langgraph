@@ -30,6 +30,7 @@ Phase 1 made the engine production-ready (Linux, Postgres, Redis, a queue, sever
 | `bench/bench_fact_check.py` | The fact check with thinking on, capped and off, on planted errors (`run`) and on real drafts (`drafts`) (Step 14a) |
 | `bench/bench_thinking.py` | 60 tutor turns with `thinking: always / hard_only / never`, every answer judged by Sonnet 5.5 (Step 14b) |
 | `bench/bench_models.py` | Cheaper models for the fact check (`check`) and the tutor (`turns`), with prices and Sonnet 5.5 as judge (Step 14c) |
+| `bench/bench_arithmetic.py` | The arithmetic check on the 14a planted set and 412 saved answers, and on new tutor turns with the check on (`live`) (Step 15a) |
 
 ```bash
 python -m lampus.textbooks.fetch
@@ -43,6 +44,7 @@ python -m lampus.bench.bench_fact_check drafts   # LLM calls, Sonnet 5.5 as refe
 python -m lampus.bench.bench_thinking turns always && python -m lampus.bench.bench_thinking judge
 python -m lampus.bench.bench_models prices && python -m lampus.bench.bench_models check glm-5.3-flash
 python -m lampus.bench.bench_models turns glm-5.3-flash && python -m lampus.bench.bench_models judge glm-5.3-flash
+python -m lampus.bench.bench_arithmetic && python -m lampus.bench.bench_arithmetic live glm-5.3-flash
 ```
 
 ## Results so far
@@ -53,5 +55,6 @@ python -m lampus.bench.bench_models turns glm-5.3-flash && python -m lampus.benc
 | 12 | Search tool asks the agent for queries in the textbook's language ([ADR 0034](../docs/adr/0034-roman-urdu-questions-search-in-english.md)) | Roman Urdu questions finding their page in the top 5 (default rerank): 23 → 25 of 30 with texting spellings (13 if the raw question were searched); English unchanged at 27; no extra model call |
 | 13 | Tokens per agent in the audit log; summaries triggered by the model's real token counts and saved by the outer graph ([ADR 0036](../docs/adr/0036-token-budgets-real-counts.md)) | Characters/4 estimate undercounted Roman Urdu by 41% (English 17%); a turn is ~9,000 tokens, the question 0.2% of it. 8-turn conversation: saved messages 32 → 8, summary calls 4 → 1 (English) and 4 → 3 (Roman Urdu) |
 | 14 | Thinking and model per job, chosen on real answers judged by Sonnet 5.5 ([ADR 0037](../docs/adr/0037-thinking-and-model-choice.md)) | Fact check without thinking caught 20 of 30 real problems against 29 with it, so it keeps thinking; the tutor's thinking is ~2% of a turn, so it stays on; glm-5.3-flash as tutor: a turn ~34% cheaper (0.96 vs 1.46 USD per 1,000 English turns), fully right answers 27 vs 28 (English) and 30 vs 30 (Roman Urdu) of 30, not yet adopted |
+| 15a | A deterministic arithmetic check before the model fact check: wrong sums send the draft back, with no model call ([ADR 0038](../docs/adr/0038-deterministic-arithmetic-check.md)) | Known slips caught: 0 → 2 of 3 (the third is in words); saved real answers flagged: 1 of 412, a real slip; new turns: 3 drafts flagged in 180, 1 real slip and 2 false alarms (fixed) |
 
 The product plan, build phases and how each course topic maps to a feature are in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md).

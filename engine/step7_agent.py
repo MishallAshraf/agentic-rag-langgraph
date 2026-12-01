@@ -24,6 +24,7 @@ import uuid
 from typing import Annotated, NotRequired, TypedDict
 
 from langchain_core.messages import (
+    AIMessage,
     AnyMessage,
     HumanMessage,
     RemoveMessage,
@@ -42,6 +43,7 @@ from engine.bot_config import BotConfig, load_bot
 from engine.db import postgres_checkpointer
 from engine.difficulty import agent_thinks
 from engine.llm import STRUCTURED_METHOD, without_thinking
+from engine.search_first import ALREADY_SEARCHED, make_query_writer, search_call, search_tool_name
 from engine.search_graph import build_search_graph
 from engine.step4_agent import ask_human, print_update
 from engine.step5_agent import list_threads, make_compact, thread_config
@@ -88,16 +90,29 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
     checker = checker_llm.with_structured_output(Verdict, method=STRUCTURED_METHOD) if checker_llm else None
     compact = make_compact(llm, bot.summarise_above_tokens)
     needs_approval = set(bot.approval_required)
+    # Lampus Phase 2, Step 15: code searches before the agent's first call (engine/search_first.py).
+    first_search_tool = search_tool_name(tools) if bot.search_first else None
+    write_query = make_query_writer(checker_llm, bot.knowledge)
 
     def start_turn(state: State):
         # Compact long histories (Step 5) and reset the per-turn revision budget.
         return {**(compact(state) if summarise else {}), "revisions": 0, "feedback": ""}
+
+    def search_first(state: State):
+        humans = [m for m in state["messages"] if isinstance(m, HumanMessage)]
+        question = humans[-1].text
+        earlier = humans[-2].text if len(humans) > 1 else None
+        return {"messages": [search_call(first_search_tool, question, write_query(question, earlier))]}
 
     def agent(state: State):
         prompt = [SystemMessage(bot.system_prompt)]
         if state.get("summary"):
             prompt.append(SystemMessage(f"Summary of the earlier conversation:\n{state['summary']}"))
         prompt += state["messages"]
+        searched_first = any(isinstance(m, AIMessage) and any(c["id"].startswith("search_first_") for c in m.tool_calls)
+                             for m in current_turn(state["messages"]))
+        if searched_first:
+            prompt.append(SystemMessage(ALREADY_SEARCHED))
         if state.get("feedback"):
             prompt.append(SystemMessage(
                 "Your previous answer failed a fact check:\n" + state["feedback"]
@@ -163,7 +178,12 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
     builder.add_node("human_approval", human_approval, destinations=("tools", "agent"))
     builder.add_node("check_answer", check_answer, destinations=("agent", END))
     builder.add_edge(START, "start_turn")
-    builder.add_edge("start_turn", "agent")
+    if first_search_tool:
+        builder.add_node("search_first", search_first)
+        builder.add_edge("start_turn", "search_first")
+        builder.add_edge("search_first", "tools")
+    else:
+        builder.add_edge("start_turn", "agent")
     builder.add_conditional_edges("agent", route, ["tools", "human_approval", "check_answer", END])
     builder.add_edge("tools", "agent")
     return builder.compile(checkpointer=checkpointer)

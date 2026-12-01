@@ -2,6 +2,7 @@
 
     python -m lampus.bench.bench_roman_urdu translate   # needs OPENROUTER_API_KEY; writes the English versions
     python -m lampus.bench.bench_roman_urdu queries     # needs OPENROUTER_API_KEY; the agent's own search queries
+    python -m lampus.bench.bench_roman_urdu first_queries   # the queries code writes with search_first (Step 15)
     python -m lampus.bench.bench_roman_urdu run         # needs the "prealgebra" collection (Step 11)
     python -m lampus.bench.bench_roman_urdu run --skip-models   # keep the multilingual models' saved rows
 
@@ -101,6 +102,28 @@ def queries() -> None:
     AGENT_QUERIES.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def first_queries() -> None:
+    """Step 15: the query code writes before the agent's first call (engine/search_first.py), for
+    the tutor bot, added next to the agent's saved queries so `run` scores both.
+    --no-thinking: the writer without reasoning, kept as its own row."""
+    from engine.llm import get_llm
+    from engine.search_first import make_query_writer
+    from lampus.bench.bench_tokens import tutor_bot
+
+    thinking = "--no-thinking" not in sys.argv
+    write = make_query_writer(get_llm(), tutor_bot().knowledge, thinking=thinking)
+    out = json.loads(AGENT_QUERIES.read_text(encoding="utf-8")) if AGENT_QUERIES.exists() else {}
+    out.pop("search first (code writes the query)", None)  # an earlier trial's unlabelled row
+    label = f"search first (code writes the query, {'thinking' if thinking else 'no thinking'})"
+    out[label] = {}
+    for file in ("questions.jsonl", "questions_roman_urdu.jsonl"):
+        lang = "roman_urdu" if "roman" in file else "english"
+        out[label][lang] = {q["id"]: write(q["question"]) for q in load(file)}
+        for qid, query in out[label][lang].items():
+            print(f"{lang:10} {qid}: {query}")
+    AGENT_QUERIES.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def normalise(m: np.ndarray) -> np.ndarray:
     return m / np.linalg.norm(m, axis=-1, keepdims=True)
 
@@ -165,7 +188,7 @@ def run(skip_models: bool = False) -> None:
     if translations:
         setups.append(("translate first", base, {"roman_urdu": translations["questions"]}))
     for label, texts in agent.items():
-        setups.append((f"agent query, {label}", base, texts))
+        setups.append((label if label.startswith("search first") else f"agent query, {label}", base, texts))
     for label, model in ({} if skip_models else MODELS).items():
         r = InMemoryRetriever(base, model)
         print(f"{label}: {len(r.docs)} chunks embedded in {r.embed_seconds:.0f} s{' (cached)' if r.cached else ''}")
@@ -194,4 +217,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "run":
         run(skip_models="--skip-models" in sys.argv)
     else:
-        {"translate": translate, "queries": queries}[sys.argv[1]]()
+        {"translate": translate, "queries": queries, "first_queries": first_queries}[sys.argv[1]]()

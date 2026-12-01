@@ -142,6 +142,10 @@ class BotConfig(BaseModel):
     # Lampus Phase 2, Step 14: when the agent reasons before answering. always: every turn (the
     # model's default); hard_only: only when a small check finds the question hard; never.
     thinking: Literal["always", "hard_only", "never"] = "always"
+    # Lampus Phase 2, Step 15: code searches the knowledge before the agent's first call, instead
+    # of the model deciding to (engine/search_first.py). Needs search_knowledge or
+    # search_course_material in tools.
+    search_first: bool = False
     # Step 7: fact-check final answers against the sources found in the same turn.
     verify_answers: bool = False
     # Step 14: set for a research bot (planner, parallel researchers, writer, reviewer).

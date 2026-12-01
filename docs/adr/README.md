@@ -42,6 +42,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0036](0036-token-budgets-real-counts.md) | Token budgets on the model's real counts, tokens per agent in the audit log; summaries saved by the outer graph (they never were since Step 9) | Accepted |
 | [0037](0037-thinking-and-model-choice.md) | Thinking and model choice measured on real outputs: the fact check keeps thinking (29 vs 20 of 30 real problems caught); the tutor keeps thinking (2% of a turn, no time saved); `thinking: hard_only` available per bot; cheaper models: the fact check stays on Haiku, glm-5.3-flash a candidate tutor (a third cheaper per turn, no measured loss on 60 questions), gpt-5-nano out | Accepted |
 | [0038](0038-deterministic-arithmetic-check.md) | A deterministic arithmetic check before the model fact check: wrong sums send the draft back, no model call; known slips caught 0 → 2 of 3, 1 real answer flagged of 412 saved | Accepted |
+| [0039](0039-search-as-a-workflow-step.md) | Search as a workflow step: for the tutor, code writes the query and searches before the agent's first call; agent calls nearly halved, the same pages found in turns, no time saved yet | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

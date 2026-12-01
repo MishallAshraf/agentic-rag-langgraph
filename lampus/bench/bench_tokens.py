@@ -3,6 +3,7 @@ Lampus Phase 2, Step 13 (topics 13 and 10).
 
     python -m lampus.bench.bench_tokens count   # needs OPENROUTER_API_KEY; about 60 short calls
     python -m lampus.bench.bench_tokens turns   # also needs the "prealgebra" collection; 60 tutor turns
+    python -m lampus.bench.bench_tokens turns before-search-first --agent-searches   # the agent decides (before Step 15)
     python -m lampus.bench.bench_tokens conversation before   # an 8-turn conversation per language
 
 count: what one question costs. turns: where a whole tutor turn's tokens go, per agent
@@ -22,6 +23,7 @@ Writes lampus/bench/results/tokens.json.
 """
 
 import json
+import re
 import statistics
 import sys
 import time
@@ -30,7 +32,7 @@ from pathlib import Path
 from langchain_core.messages import HumanMessage
 from langchain_core.messages.utils import count_tokens_approximately
 
-from lampus.bench.bench_retrieval import load
+from lampus.bench.bench_retrieval import expected_pages, load
 
 HERE = Path(__file__).parent
 FILES = {"english": "questions.jsonl", "roman_urdu": "questions_roman_urdu.jsonl"}
@@ -99,26 +101,31 @@ TUTOR_PROMPT = (
 
 
 def tutor_bot():
-    """A stand-in for the Lampus tutor bot (its yaml comes in Step 15): the textbook, the search
-    tool with the language hint (Step 12), and the fact check on answers."""
+    """A stand-in for the Lampus tutor bot: the textbook, the search tool with the language hint
+    (Step 12), the fact check on answers, and code searching first (Step 15). The Step 13, 14
+    and 15a results were measured before search_first; rerun those with it set to False to
+    compare like with like."""
     from engine.bot_config import BotConfig
 
     return BotConfig(
         id="lampus_tutor_bench", name="Lampus tutor (benchmark)", description="Step 13 token benchmark",
         knowledge={"folder": "lampus", "collection": "prealgebra", "language": "English",
                    "subject": "the textbook Prealgebra 2e (fractions, decimals, percents)"},
-        system_prompt=TUTOR_PROMPT, tools=["search_knowledge"], verify_answers=True)
+        system_prompt=TUTOR_PROMPT, tools=["search_knowledge"], verify_answers=True,
+        search_first=True)  # Step 15 (ADR 0039): code searches before the agent's first call
 
 
-async def turns(label: str = "") -> None:
+async def turns(label: str = "", search_first: bool = True) -> None:
     """One turn per question, in each language, through the real guarded agent graph.
     Tokens, calls and seconds per graph node. The search cache is off, so every search runs.
-    label: a later run's name (Step 14: "fact-check-no-thinking"), saved next to Step 13's."""
+    label: a later run's name (Step 14: "fact-check-no-thinking"), saved next to Step 13's.
+    search_first: code searches before the agent's first call (Step 15, the tutor's setting);
+    False (--agent-searches) is the agent deciding, as before Step 15."""
     import os
     import uuid
 
     os.environ["SEARCH_CACHE"] = "0"
-    from langchain_core.messages import AIMessage
+    from langchain_core.messages import AIMessage, ToolMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
     from engine import search_graph, step9_agent
@@ -127,9 +134,10 @@ async def turns(label: str = "") -> None:
     from engine.tool_registry import load_tools
 
     search_graph.CACHE_ENABLED = False
-    bot = tutor_bot()
+    bot = tutor_bot().model_copy(update={"search_first": search_first})
     graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
-    out = {"bot": bot.model_dump(include={"knowledge", "system_prompt", "verify_answers"}), "languages": {}}
+    out = {"bot": bot.model_dump(include={"knowledge", "system_prompt", "verify_answers", "search_first"}),
+           "languages": {}}
     for lang, file in FILES.items():
         per_turn, nodes = [], {}
         for q in load(file):
@@ -140,8 +148,15 @@ async def turns(label: str = "") -> None:
             seconds = time.perf_counter() - started
             state = (await graph.aget_state(config)).values
             answer = state["messages"][-1]
+            turn = state["messages"][max(i for i, m in enumerate(state["messages"]) if isinstance(m, HumanMessage)):]
+            found = "\n".join(m.text for m in turn if isinstance(m, ToolMessage))
             row = {"id": q["id"], "seconds": round(seconds, 1), "tokens": usage.total(), "nodes": usage.summary(),
                    "guard": state.get("guard"),
+                   # Step 15: did this turn's searches return the page that answers the question?
+                   "searches": sum(len(m.tool_calls) for m in turn if isinstance(m, AIMessage)),
+                   "page_found": any(lo <= p <= int(hi or lo)
+                                     for lo, hi in ((int(a), b) for a, b in re.findall(r"page (\d+)(?:-(\d+))?", found))
+                                     for p in expected_pages(q["phrase"])),
                    "answer_tokens": (answer.usage_metadata or {}).get("output_tokens")
                    if isinstance(answer, AIMessage) else None}
             per_turn.append(row)
@@ -155,6 +170,8 @@ async def turns(label: str = "") -> None:
         out["languages"][lang] = {
             "turns": len(per_turn),
             "tokens_per_turn_median": statistics.median(r["tokens"] for r in per_turn),
+            "page_found": sum(r["page_found"] for r in per_turn),
+            "searches": sum(r["searches"] for r in per_turn),
             "seconds_per_turn_median": statistics.median(r["seconds"] for r in per_turn),
             "nodes": {n: {**r, "seconds": round(r["seconds"], 1),
                           "share_of_tokens_pct": round(100 * (r["input"] + r["output"]) / total, 1)}
@@ -229,7 +246,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "turns":
         import asyncio
 
-        asyncio.run(turns(sys.argv[2] if len(sys.argv) > 2 else ""))
+        args = [a for a in sys.argv[2:] if not a.startswith("--")]
+        asyncio.run(turns(args[0] if args else "", search_first="--agent-searches" not in sys.argv))
     elif sys.argv[1] == "conversation":
         import asyncio
 

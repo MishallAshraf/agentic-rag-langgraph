@@ -44,6 +44,8 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0038](0038-deterministic-arithmetic-check.md) | A deterministic arithmetic check before the model fact check: wrong sums send the draft back, no model call; known slips caught 0 → 2 of 3, 1 real answer flagged of 412 saved | Accepted |
 | [0039](0039-search-as-a-workflow-step.md) | Search as a workflow step: for the tutor, code writes the query and searches before the agent's first call; agent calls nearly halved, the same pages found in turns, no time saved yet | Accepted |
 | [0040](0040-exact-math-tool.md) | Exact math: a check_math tool (SymPy) solves the exercise and checks each worked step, with a parser that refuses anything but plain math; wrong solutions flagged 14/20 → 20/20 on a synthetic set; giving it to the tutor waits for a live measurement | Accepted |
+| [0041](0041-context-builder.md) | A context builder: the agent's prompt built in one place and fitted to a token budget, most useful first; turns left out are summarised next turn; Gemini's thought signatures kept; before → after not measured yet | Accepted |
+| [0042](0042-trim-old-passages.md) | Trim old passages: earlier turns' search results keep only their passages' headings in the agent's prompt; the saved conversation keeps them whole; before → after not measured yet | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

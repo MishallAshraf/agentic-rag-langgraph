@@ -146,6 +146,13 @@ class BotConfig(BaseModel):
     # of the model deciding to (engine/search_first.py). Needs search_knowledge or
     # search_course_material in tools.
     search_first: bool = False
+    # Lampus Phase 2, Step 15d: the agent's prompt is fitted to this many tokens (estimated, erring
+    # high) by engine/context.py: the system prompt and this turn always, then the student, the
+    # summary and earlier turns, newest first, while they fit. None: no limit (as before).
+    context_budget_tokens: int | None = Field(default=None, ge=1000)
+    # Lampus Phase 2, Step 15e: search results from earlier turns keep only their passages' headings
+    # in the agent's prompt (the saved conversation keeps them whole); they can be searched again.
+    trim_old_passages: bool = False
     # Step 7: fact-check final answers against the sources found in the same turn.
     verify_answers: bool = False
     # Step 14: set for a research bot (planner, parallel researchers, writer, reviewer).

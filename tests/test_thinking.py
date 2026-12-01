@@ -6,18 +6,21 @@ No database or real model: checks the settings sent to OpenRouter.
 """
 
 import asyncio
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel  # noqa: E402
 from langchain_core.runnables import RunnableLambda  # noqa: E402
 
-from engine.llm import get_llm, without_thinking  # noqa: E402
+from engine.llm import OPENROUTER_BASE_URL, get_llm, without_thinking  # noqa: E402
 
 
+@mock.patch.dict(os.environ, {"LLM_BASE_URL": OPENROUTER_BASE_URL})
 class ThinkingSettingTest(unittest.TestCase):
     def test_default_leaves_the_models_own_setting(self):
         self.assertNotIn("reasoning", get_llm().extra_body or {})
@@ -34,6 +37,13 @@ class ThinkingSettingTest(unittest.TestCase):
         self.assertEqual(quiet.extra_body["models"], llm.extra_body["models"])
         self.assertNotIn("reasoning", llm.extra_body)  # the agent's model still thinks
         self.assertEqual((quiet.model_name, quiet.max_tokens), (llm.model_name, llm.max_tokens))
+
+    def test_another_server_gets_no_openrouter_fields(self):
+        # Gemini's OpenAI-compatible endpoint, or the load test's fake model.
+        with mock.patch.dict(os.environ, {"LLM_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/"}):
+            llm = get_llm(reasoning={"max_tokens": 200})
+            self.assertFalse(llm.extra_body)
+            self.assertIs(without_thinking(llm), llm)
 
     def test_a_test_fake_is_left_alone(self):
         fake = FakeMessagesListChatModel(responses=[])

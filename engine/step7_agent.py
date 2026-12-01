@@ -40,6 +40,7 @@ from pydantic import BaseModel, Field
 
 from engine.arithmetic import arithmetic_feedback, find_slips
 from engine.bot_config import BotConfig, load_bot
+from engine.context import build_context
 from engine.db import postgres_checkpointer
 from engine.difficulty import agent_thinks
 from engine.llm import STRUCTURED_METHOD, without_thinking
@@ -71,6 +72,10 @@ class State(TypedDict):
     feedback: NotRequired[str]  # the checker's objections, shown to the agent once
     revisions: NotRequired[int]  # failed fact checks in the current turn
     difficulty: NotRequired[str]  # "easy" or "hard", set before the turn when the bot thinks only on hard ones
+    # Step 15d (engine/context.py): what the agent knows about the student (empty until Phase 4),
+    # and how many earlier turns the last prompt left out to fit its budget (summarised next turn).
+    student: NotRequired[str]
+    earlier_turns_left_out: NotRequired[int]
 
 
 def current_turn(messages):
@@ -105,21 +110,22 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
         return {"messages": [search_call(first_search_tool, question, write_query(question, earlier))]}
 
     def agent(state: State):
-        prompt = [SystemMessage(bot.system_prompt)]
-        if state.get("summary"):
-            prompt.append(SystemMessage(f"Summary of the earlier conversation:\n{state['summary']}"))
-        prompt += state["messages"]
         searched_first = any(isinstance(m, AIMessage) and any(c["id"].startswith("search_first_") for c in m.tool_calls)
                              for m in current_turn(state["messages"]))
-        if searched_first:
-            prompt.append(SystemMessage(ALREADY_SEARCHED))
+        instructions = [ALREADY_SEARCHED if searched_first else ""]
         if state.get("feedback"):
-            prompt.append(SystemMessage(
+            instructions.append(
                 "Your previous answer failed a fact check:\n" + state["feedback"]
                 + "\nAnswer again using only the sources above. Remove or correct the "
-                "unsupported claims and wrong sums; search again if you need to."))
+                "unsupported claims and wrong sums; search again if you need to.")
+        # Step 15d: the prompt is built in one place, fitted to the bot's budget (engine/context.py).
+        context = build_context(bot.system_prompt, state["messages"], bot.context_budget_tokens,
+                                summary=state.get("summary"), student=state.get("student"),
+                                instructions=instructions,
+                                trim=SOURCE_TOOLS if bot.trim_old_passages else frozenset())
         model = llm_with_tools if agent_thinks(bot.thinking, state.get("difficulty")) else quick_with_tools
-        return {"messages": [model.invoke(prompt)], "feedback": ""}
+        return {"messages": [model.invoke(context.messages)], "feedback": "",
+                "earlier_turns_left_out": context.earlier_turns_left_out}
 
     def route(state: State):
         messages = state["messages"]

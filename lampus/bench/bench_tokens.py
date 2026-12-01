@@ -5,6 +5,8 @@ Lampus Phase 2, Step 13 (topics 13 and 10).
     python -m lampus.bench.bench_tokens turns   # also needs the "prealgebra" collection; 60 tutor turns
     python -m lampus.bench.bench_tokens turns before-search-first --agent-searches   # the agent decides (before Step 15)
     python -m lampus.bench.bench_tokens conversation before   # an 8-turn conversation per language
+    python -m lampus.bench.bench_tokens conversation after --budget 3000   # the context builder's budget (Step 15d)
+    python -m lampus.bench.bench_tokens conversation trimmed --trim       # earlier turns' passages trimmed (Step 15e)
 
 count: what one question costs. turns: where a whole tutor turn's tokens go, per agent
 (writes lampus/bench/results/tokens_per_node.json).
@@ -100,6 +102,16 @@ TUTOR_PROMPT = (
 )
 
 
+def page_found(turn: list, q: dict) -> bool:
+    """Did this turn's searches return the page that answers the question? (Step 15)"""
+    from langchain_core.messages import ToolMessage
+
+    found = "\n".join(m.text for m in turn if isinstance(m, ToolMessage))
+    return any(lo <= p <= int(hi or lo)
+               for lo, hi in ((int(a), b) for a, b in re.findall(r"page (\d+)(?:-(\d+))?", found))
+               for p in expected_pages(q["phrase"]))
+
+
 def tutor_bot():
     """A stand-in for the Lampus tutor bot: the textbook, the search tool with the language hint
     (Step 12), the fact check on answers, and code searching first (Step 15). The Step 13, 14
@@ -125,7 +137,7 @@ async def turns(label: str = "", search_first: bool = True) -> None:
     import uuid
 
     os.environ["SEARCH_CACHE"] = "0"
-    from langchain_core.messages import AIMessage, ToolMessage
+    from langchain_core.messages import AIMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
     from engine import search_graph, step9_agent
@@ -149,14 +161,11 @@ async def turns(label: str = "", search_first: bool = True) -> None:
             state = (await graph.aget_state(config)).values
             answer = state["messages"][-1]
             turn = state["messages"][max(i for i, m in enumerate(state["messages"]) if isinstance(m, HumanMessage)):]
-            found = "\n".join(m.text for m in turn if isinstance(m, ToolMessage))
             row = {"id": q["id"], "seconds": round(seconds, 1), "tokens": usage.total(), "nodes": usage.summary(),
                    "guard": state.get("guard"),
                    # Step 15: did this turn's searches return the page that answers the question?
                    "searches": sum(len(m.tool_calls) for m in turn if isinstance(m, AIMessage)),
-                   "page_found": any(lo <= p <= int(hi or lo)
-                                     for lo, hi in ((int(a), b) for a, b in re.findall(r"page (\d+)(?:-(\d+))?", found))
-                                     for p in expected_pages(q["phrase"])),
+                   "page_found": page_found(turn, q),
                    "answer_tokens": (answer.usage_metadata or {}).get("output_tokens")
                    if isinstance(answer, AIMessage) else None}
             per_turn.append(row)
@@ -186,12 +195,12 @@ async def turns(label: str = "", search_first: bool = True) -> None:
 CONVERSATION_TURNS = 8
 
 
-async def conversation(label: str) -> None:
+async def conversation(label: str, budget: int | None = None, trim: bool = False) -> None:
     """One conversation per language: the first 8 questions asked one after another in the same
     thread. Per turn: the real size of the agent's prompt (input tokens of its first call) and
     whether the history was summarised first. Shows when summarising starts, and how big the
     prompt gets, in each language. label names the run (before/after) in
-    results/tokens_conversation.json."""
+    results/tokens_conversation.json. budget: the tutor's context_budget_tokens (Step 15d); trim: trim_old_passages (Step 15e)."""
     import os
     import uuid
 
@@ -205,9 +214,9 @@ async def conversation(label: str) -> None:
     from engine.tool_registry import load_tools
 
     search_graph.CACHE_ENABLED = False
-    bot = tutor_bot()
+    bot = tutor_bot().model_copy(update={"context_budget_tokens": budget, "trim_old_passages": trim})
     graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
-    run = {}
+    run = {"model": get_llm().model_name, "context_budget_tokens": budget, "trim_old_passages": trim}
     for lang, file in FILES.items():
         config = step9_agent.turn_config(bot, uuid.uuid4().hex[:8])
         turns_out = []
@@ -225,15 +234,23 @@ async def conversation(label: str) -> None:
             row = {"turn": n, "id": q["id"], "summarised": summarised,
                    "messages_before": before, "messages_after": len(state["messages"]),
                    "agent_prompt_tokens": first.usage_metadata["input_tokens"] if first else None,
+                   "earlier_turns_left_out": state.get("earlier_turns_left_out", 0),
+                   "page_found": page_found(turn, q),
                    "history_estimate": count_tokens_approximately(state["messages"]),
                    "tokens": usage.total()}
             turns_out.append(row)
-            print(f"{label:6} {lang:10} turn {n}: agent prompt {row['agent_prompt_tokens']:>6} real tokens"
-                  f"{'  (summarised first)' if summarised else ''}")
+            print(f"{label:6} {lang:10} turn {n}: agent prompt {row['agent_prompt_tokens']:>6} real tokens, "
+                  f"{row['tokens']:>6} in the turn, page {'found' if row['page_found'] else 'NOT found'}, "
+                  f"{row['earlier_turns_left_out']} earlier turn(s) left out"
+                  f"{'  (summarised first)' if summarised else ''}", flush=True)
         prompts = [r["agent_prompt_tokens"] for r in turns_out if r["agent_prompt_tokens"]]
         run[lang] = {"first_summary_turn": next((r["turn"] for r in turns_out if r["summarised"]), None),
                      "summaries": sum(r["summarised"] for r in turns_out),
-                     "agent_prompt_max": max(prompts), "turns": turns_out}
+                     "agent_prompt_max": max(prompts),
+                     "agent_prompt_turns_5_to_8": sum(prompts[4:]),
+                     "tokens_total": sum(r["tokens"] for r in turns_out),
+                     "page_found": sum(r["page_found"] for r in turns_out),
+                     "turns": turns_out}
         print(f"{label:6} {lang:10} first summary at turn {run[lang]['first_summary_turn']}, "
               f"largest agent prompt {run[lang]['agent_prompt_max']} tokens")
     path = HERE / "results" / "tokens_conversation.json"
@@ -251,6 +268,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "conversation":
         import asyncio
 
-        asyncio.run(conversation(sys.argv[2]))
+        budget = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else None
+        asyncio.run(conversation(sys.argv[2], budget, trim="--trim" in sys.argv))
     else:
         {"count": count}[sys.argv[1]]()

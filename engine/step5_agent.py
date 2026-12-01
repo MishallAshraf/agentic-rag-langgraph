@@ -79,7 +79,9 @@ def make_compact(llm, above_tokens: int | None = None):
 
     def compact(state):
         messages = state["messages"]
-        if prompt_tokens(messages) <= limit:
+        # Step 15d: turns the context builder left out of the last prompt are summarised now,
+        # even under the limit, so the agent doesn't lose them for more than a turn.
+        if prompt_tokens(messages) <= limit and not state.get("earlier_turns_left_out"):
             return {}
         turn_starts = [i for i, m in enumerate(messages) if isinstance(m, HumanMessage)]
         if len(turn_starts) <= KEEP_LAST_TURNS:

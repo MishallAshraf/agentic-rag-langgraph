@@ -72,6 +72,12 @@ class NodeUsage(BaseCallbackHandler):
                     row["output"] += usage.get("output_tokens", 0)
                     # Hidden thinking, part of the output tokens (Step 14).
                     row["reasoning"] += (usage.get("output_token_details") or {}).get("reasoning", 0)
+                    # Gemini's OpenAI-compatible endpoint leaves thinking out of the output count and
+                    # reports it only in the total (Step 15d: "ok" was 1 output token, 98 in total).
+                    hidden = usage.get("total_tokens", 0) - usage.get("input_tokens", 0) - usage.get("output_tokens", 0)
+                    if hidden > 0:
+                        row["output"] += hidden
+                        row["reasoning"] += hidden
 
     def on_llm_error(self, error: BaseException, *, run_id: UUID, **kwargs: Any) -> None:
         with self._lock:

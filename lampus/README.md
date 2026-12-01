@@ -31,6 +31,7 @@ Phase 1 made the engine production-ready (Linux, Postgres, Redis, a queue, sever
 | `bench/bench_thinking.py` | 60 tutor turns with `thinking: always / hard_only / never`, every answer judged by Sonnet 5.5 (Step 14b) |
 | `bench/bench_models.py` | Cheaper models for the fact check (`check`) and the tutor (`turns`), with prices and Sonnet 5.5 as judge (Step 14c) |
 | `bench/bench_arithmetic.py` | The arithmetic check on the 14a planted set and 412 saved answers, and on new tutor turns with the check on (`live`) (Step 15a) |
+| `bench/bench_math_check.py` | check_math on 40 worked solutions (synthetic, labelled by hand), against the Step 15a check (Step 15c) |
 
 ```bash
 python -m lampus.textbooks.fetch
@@ -45,6 +46,7 @@ python -m lampus.bench.bench_thinking turns always && python -m lampus.bench.ben
 python -m lampus.bench.bench_models prices && python -m lampus.bench.bench_models check glm-5.3-flash
 python -m lampus.bench.bench_models turns glm-5.3-flash && python -m lampus.bench.bench_models judge glm-5.3-flash
 python -m lampus.bench.bench_arithmetic && python -m lampus.bench.bench_arithmetic live glm-5.3-flash
+python -m lampus.bench.bench_math_check
 ```
 
 ## Results so far
@@ -57,5 +59,6 @@ python -m lampus.bench.bench_arithmetic && python -m lampus.bench.bench_arithmet
 | 14 | Thinking and model per job, chosen on real answers judged by Sonnet 5.5 ([ADR 0037](../docs/adr/0037-thinking-and-model-choice.md)) | Fact check without thinking caught 20 of 30 real problems against 29 with it, so it keeps thinking; the tutor's thinking is ~2% of a turn, so it stays on; glm-5.3-flash as tutor: a turn ~34% cheaper (0.96 vs 1.46 USD per 1,000 English turns), fully right answers 27 vs 28 (English) and 30 vs 30 (Roman Urdu) of 30, not yet adopted |
 | 15a | A deterministic arithmetic check before the model fact check: wrong sums send the draft back, with no model call ([ADR 0038](../docs/adr/0038-deterministic-arithmetic-check.md)) | Known slips caught: 0 → 2 of 3 (the third is in words); saved real answers flagged: 1 of 412, a real slip; new turns: 3 drafts flagged in 180, 1 real slip and 2 false alarms (fixed) |
 | 15 | Search as a workflow step: code writes the query and searches before the tutor's first call ([ADR 0039](../docs/adr/0039-search-as-a-workflow-step.md)) | Agent calls per 30 turns 72 → 40 (English), 73 → 38 (Roman Urdu); agent and query-writer tokens −11% / −21%; turns finding the answering page 23 → 24 in each language; seconds per turn not lower (15.4 → 17.25, 14.8 → 15.15, runs shared 2 CPUs) |
+| 15c | Exact math: a `check_math` tool (SymPy) that solves the exercise and checks each worked step ([ADR 0040](../docs/adr/0040-exact-math-tool.md)); not yet given to the tutor | Synthetic set of 40: wrong solutions flagged 14/20 → 20/20, wrong steps 25/25, right solutions flagged 0/20 → 0/20; live turns not measured |
 
 The product plan, build phases and how each course topic maps to a feature are in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md).

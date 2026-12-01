@@ -1,0 +1,930 @@
+{
+  "set": "lampus/evals/worked_steps.jsonl",
+  "solutions_with_a_wrong_step": 20,
+  "before": {
+    "wrong_solutions_flagged": 14,
+    "right_solutions_flagged": 0
+  },
+  "after": {
+    "wrong_solutions_flagged": 20,
+    "right_solutions_flagged": 0,
+    "wrong_steps_flagged": "25/25",
+    "right_steps_flagged": 0,
+    "steps_not_read": 0
+  },
+  "rows": [
+    {
+      "id": "right-01",
+      "lang": "english",
+      "kind": "fractions",
+      "wrong_steps": [],
+      "answer": "11/12 (about 0.9167)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "3/4 = 9/12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1/6 = 2/12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "9/12 + 2/12 = 11/12",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-02",
+      "lang": "roman_urdu",
+      "kind": "fractions",
+      "wrong_steps": [],
+      "answer": "5/12 (about 0.4167)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "2/3 = 8/12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1/4 = 3/12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "8/12 - 3/12 = 5/12",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-03",
+      "lang": "english",
+      "kind": "fractions",
+      "wrong_steps": [],
+      "answer": "2/3 (about 0.6667)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "3/5 × 10/9 = 30/45",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "30/45 = 2/3",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-04",
+      "lang": "roman_urdu",
+      "kind": "fractions",
+      "wrong_steps": [],
+      "answer": "6/5 = 1 1/5 (about 1.2)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "3/4 ÷ 5/8 = 3/4 × 8/5",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "3/4 × 8/5 = 24/20",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "24/20 = 6/5",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-05",
+      "lang": "english",
+      "kind": "decimals",
+      "wrong_steps": [],
+      "answer": "200",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "0.25 × 800 = 200",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-06",
+      "lang": "roman_urdu",
+      "kind": "percent",
+      "wrong_steps": [],
+      "answer": "300",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "25% of 1200 = 0.25 × 1200",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "0.25 × 1200 = 300",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1200 - 300 = 900",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-07",
+      "lang": "english",
+      "kind": "equation",
+      "wrong_steps": [],
+      "answer": "x = 12",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "x/4 × 4 = 3 × 4",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "x = 12",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-08",
+      "lang": "roman_urdu",
+      "kind": "equation",
+      "wrong_steps": [],
+      "answer": "x = 8",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "x + 7 - 7 = 15 - 7",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "x = 8",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-09",
+      "lang": "english",
+      "kind": "equation",
+      "wrong_steps": [],
+      "answer": "x = 7",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "3x/3 = 21/3",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "x = 7",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-10",
+      "lang": "roman_urdu",
+      "kind": "equation",
+      "wrong_steps": [],
+      "answer": "y = 8",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "2y = 11 + 5",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "2y = 16",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "y = 8",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-11",
+      "lang": "english",
+      "kind": "mixed numbers",
+      "wrong_steps": [],
+      "answer": "17/4 = 4 1/4 (about 4.25)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "2 1/2 = 5/2",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1 3/4 = 7/4",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "5/2 + 7/4 = 10/4 + 7/4",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "10/4 + 7/4 = 17/4",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "17/4 = 4 1/4",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-12",
+      "lang": "roman_urdu",
+      "kind": "decimals",
+      "wrong_steps": [],
+      "answer": "161/20 = 8 1/20 (about 8.05)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "4.2 + 3.85 = 8.05",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-13",
+      "lang": "english",
+      "kind": "decimals",
+      "wrong_steps": [],
+      "answer": "8",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "6.4 ÷ 0.8 = 64 ÷ 8",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "64 ÷ 8 = 8",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-14",
+      "lang": "roman_urdu",
+      "kind": "order of operations",
+      "wrong_steps": [],
+      "answer": "14",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "3 × 4 = 12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "2 + 12 = 14",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-15",
+      "lang": "english",
+      "kind": "order of operations",
+      "wrong_steps": [],
+      "answer": "10",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "5 - 2 = 3",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "3^2 = 9",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "9 + 1 = 10",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-16",
+      "lang": "roman_urdu",
+      "kind": "equation",
+      "wrong_steps": [],
+      "answer": "n = 20",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "n = 4 × 5",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "n = 20",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-17",
+      "lang": "english",
+      "kind": "percent",
+      "wrong_steps": [],
+      "answer": "x = 60",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "x = 0.6 × 100",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "x = 60",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-18",
+      "lang": "roman_urdu",
+      "kind": "percent",
+      "wrong_steps": [],
+      "answer": "12",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "15% = 0.15",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "0.15 × 80 = 12",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-19",
+      "lang": "english",
+      "kind": "fractions",
+      "wrong_steps": [],
+      "answer": "3/8 (about 0.375)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "1/2 = 4/8",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "7/8 - 4/8 = 3/8",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "right-20",
+      "lang": "roman_urdu",
+      "kind": "decimals",
+      "wrong_steps": [],
+      "answer": "3/5 (about 0.6)",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "15 × 4 = 60",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1.5 × 0.4 = 0.60",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "wrong-01",
+      "lang": "english",
+      "kind": "fractions: denominators added",
+      "wrong_steps": [
+        2
+      ],
+      "answer": "11/12 (about 0.9167)",
+      "before_flagged": [
+        "9/12 + 2/12 = 11/24 is wrong: the left side is 11/12 (about 0.9167), not 11/24 (about 0.4583)."
+      ],
+      "after": [
+        {
+          "step": "3/4 = 9/12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1/6 = 2/12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "9/12 + 2/12 = 11/24",
+          "verdict": "wrong",
+          "why": "9/12 + 2/12 is 11/12 (about 0.9167), not 11/24 (about 0.4583)"
+        }
+      ]
+    },
+    {
+      "id": "wrong-02",
+      "lang": "roman_urdu",
+      "kind": "fractions: tops and bottoms added",
+      "wrong_steps": [
+        0
+      ],
+      "answer": "5/12 (about 0.4167)",
+      "before_flagged": [
+        "1/4 + 1/6 = 2/10 is wrong: the left side is 5/12 (about 0.4167), not 1/5 (about 0.2)."
+      ],
+      "after": [
+        {
+          "step": "1/4 + 1/6 = 2/10",
+          "verdict": "wrong",
+          "why": "1/4 + 1/6 is 5/12 (about 0.4167), not 1/5 (about 0.2)"
+        }
+      ]
+    },
+    {
+      "id": "wrong-03",
+      "lang": "english",
+      "kind": "fractions: wrong equivalent",
+      "wrong_steps": [
+        1
+      ],
+      "answer": "5/12 (about 0.4167)",
+      "before_flagged": [
+        "1/4 = 2/12 is wrong: the left side is 1/4 (about 0.25), not 1/6 (about 0.1667)."
+      ],
+      "after": [
+        {
+          "step": "2/3 = 8/12",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1/4 = 2/12",
+          "verdict": "wrong",
+          "why": "1/4 is 1/4 (about 0.25), not 1/6 (about 0.1667)"
+        },
+        {
+          "step": "8/12 - 2/12 = 6/12",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "wrong-04",
+      "lang": "roman_urdu",
+      "kind": "fractions: not flipped",
+      "wrong_steps": [
+        0
+      ],
+      "answer": "6/5 = 1 1/5 (about 1.2)",
+      "before_flagged": [
+        "3/4 / 5/8 = 3/4 * 5/8 is wrong: the left side is 6/5 (about 1.2), not 15/32 (about 0.4688)."
+      ],
+      "after": [
+        {
+          "step": "3/4 ÷ 5/8 = 3/4 × 5/8",
+          "verdict": "wrong",
+          "why": "3/4 / 5/8 is 6/5 = 1 1/5 (about 1.2), not 15/32 (about 0.4688)"
+        },
+        {
+          "step": "3/4 × 5/8 = 15/32",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "wrong-05",
+      "lang": "english",
+      "kind": "decimals: place value",
+      "wrong_steps": [
+        0
+      ],
+      "answer": "200",
+      "before_flagged": [
+        "0.25 * 800 = 2000 is wrong: the left side is 200, not 2000."
+      ],
+      "after": [
+        {
+          "step": "0.25 × 800 = 2000",
+          "verdict": "wrong",
+          "why": "0.25 × 800 is 200, not 2000"
+        }
+      ]
+    },
+    {
+      "id": "wrong-06",
+      "lang": "roman_urdu",
+      "kind": "subtraction (glm-5.3-flash, Step 14c)",
+      "wrong_steps": [
+        1
+      ],
+      "answer": "200",
+      "before_flagged": [
+        "800 - 200 = 700 is wrong: the left side is 600, not 700."
+      ],
+      "after": [
+        {
+          "step": "0.25 × 800 = 200",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "800 - 200 = 700",
+          "verdict": "wrong",
+          "why": "800 - 200 is 600, not 700"
+        }
+      ]
+    },
+    {
+      "id": "wrong-07",
+      "lang": "english",
+      "kind": "equation: added instead of multiplied",
+      "wrong_steps": [
+        1
+      ],
+      "answer": "x = 12",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "x/4 × 4 = 3 × 4",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "x = 7",
+          "verdict": "wrong",
+          "why": "with x = 12, x is 12, not 7"
+        }
+      ]
+    },
+    {
+      "id": "wrong-08",
+      "lang": "roman_urdu",
+      "kind": "equation: wrong inverse operation",
+      "wrong_steps": [
+        0,
+        1
+      ],
+      "answer": "x = 8",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "x = 15 + 7",
+          "verdict": "wrong",
+          "why": "with x = 8, x is 8, not 22"
+        },
+        {
+          "step": "x = 22",
+          "verdict": "wrong",
+          "why": "with x = 8, x is 8, not 22"
+        }
+      ]
+    },
+    {
+      "id": "wrong-09",
+      "lang": "english",
+      "kind": "equation: subtracted the coefficient",
+      "wrong_steps": [
+        0,
+        1
+      ],
+      "answer": "x = 7",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "x = 21 - 3",
+          "verdict": "wrong",
+          "why": "with x = 7, x is 7, not 18"
+        },
+        {
+          "step": "x = 18",
+          "verdict": "wrong",
+          "why": "with x = 7, x is 7, not 18"
+        }
+      ]
+    },
+    {
+      "id": "wrong-10",
+      "lang": "roman_urdu",
+      "kind": "equation: wrong sign",
+      "wrong_steps": [
+        0,
+        1,
+        2
+      ],
+      "answer": "y = 8",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "2y = 11 - 5",
+          "verdict": "wrong",
+          "why": "with y = 8, 2y is 16, not 6"
+        },
+        {
+          "step": "2y = 6",
+          "verdict": "wrong",
+          "why": "with y = 8, 2y is 16, not 6"
+        },
+        {
+          "step": "y = 3",
+          "verdict": "wrong",
+          "why": "with y = 8, y is 8, not 3"
+        }
+      ]
+    },
+    {
+      "id": "wrong-11",
+      "lang": "english",
+      "kind": "fractions: tops and bottoms added",
+      "wrong_steps": [
+        2
+      ],
+      "answer": "17/4 = 4 1/4 (about 4.25)",
+      "before_flagged": [
+        "5/2 + 7/4 = 12/6 is wrong: the left side is 17/4 (about 4.25), not 2."
+      ],
+      "after": [
+        {
+          "step": "2 1/2 = 5/2",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1 3/4 = 7/4",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "5/2 + 7/4 = 12/6",
+          "verdict": "wrong",
+          "why": "5/2 + 7/4 is 17/4 = 4 1/4 (about 4.25), not 2"
+        }
+      ]
+    },
+    {
+      "id": "wrong-12",
+      "lang": "roman_urdu",
+      "kind": "decimals: carrying",
+      "wrong_steps": [
+        0
+      ],
+      "answer": "161/20 = 8 1/20 (about 8.05)",
+      "before_flagged": [
+        "4.2 + 3.85 = 7.05 is wrong: the left side is 161/20 (about 8.05), not 141/20 (about 7.05)."
+      ],
+      "after": [
+        {
+          "step": "4.2 + 3.85 = 7.05",
+          "verdict": "wrong",
+          "why": "4.2 + 3.85 is 161/20 = 8 1/20 (about 8.05), not 141/20 = 7 1/20 (about 7.05)"
+        }
+      ]
+    },
+    {
+      "id": "wrong-13",
+      "lang": "english",
+      "kind": "decimals: place value",
+      "wrong_steps": [
+        1
+      ],
+      "answer": "8",
+      "before_flagged": [
+        "64 / 8 = 0.8 is wrong: the left side is 8, not 4/5 (about 0.8)."
+      ],
+      "after": [
+        {
+          "step": "6.4 ÷ 0.8 = 64 ÷ 8",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "64 ÷ 8 = 0.8",
+          "verdict": "wrong",
+          "why": "64 / 8 is 8, not 4/5 (about 0.8)"
+        }
+      ]
+    },
+    {
+      "id": "wrong-14",
+      "lang": "roman_urdu",
+      "kind": "order of operations",
+      "wrong_steps": [
+        0
+      ],
+      "answer": "14",
+      "before_flagged": [
+        "2 + 3 * 4 = 5 * 4 is wrong: the left side is 14, not 20."
+      ],
+      "after": [
+        {
+          "step": "2 + 3 × 4 = 5 × 4",
+          "verdict": "wrong",
+          "why": "2 + 3 × 4 is 14, not 20"
+        },
+        {
+          "step": "5 × 4 = 20",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "wrong-15",
+      "lang": "english",
+      "kind": "power read as multiplying by 2",
+      "wrong_steps": [
+        1
+      ],
+      "answer": "10",
+      "before_flagged": [
+        "3^2 = 6 is wrong: the left side is 9, not 6."
+      ],
+      "after": [
+        {
+          "step": "5 - 2 = 3",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "3^2 = 6",
+          "verdict": "wrong",
+          "why": "3^2 is 9, not 6"
+        },
+        {
+          "step": "6 + 1 = 7",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "wrong-16",
+      "lang": "roman_urdu",
+      "kind": "equation: divided instead of multiplied",
+      "wrong_steps": [
+        0,
+        1
+      ],
+      "answer": "n = 20",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "n = 4 ÷ 5",
+          "verdict": "wrong",
+          "why": "with n = 20, n is 20, not 4/5 (about 0.8)"
+        },
+        {
+          "step": "n = 0.8",
+          "verdict": "wrong",
+          "why": "with n = 20, n is 20, not 4/5 (about 0.8)"
+        }
+      ]
+    },
+    {
+      "id": "wrong-17",
+      "lang": "english",
+      "kind": "decimals: place value",
+      "wrong_steps": [
+        1
+      ],
+      "answer": "x = 60",
+      "before_flagged": [],
+      "after": [
+        {
+          "step": "x = 0.6 × 100",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "x = 6",
+          "verdict": "wrong",
+          "why": "with x = 60, x is 60, not 6"
+        }
+      ]
+    },
+    {
+      "id": "wrong-18",
+      "lang": "roman_urdu",
+      "kind": "percent as a decimal",
+      "wrong_steps": [
+        0
+      ],
+      "answer": "12",
+      "before_flagged": [
+        "15% = 1.5 is wrong: the left side is 3/20 (about 0.15), not 3/2 (about 1.5)."
+      ],
+      "after": [
+        {
+          "step": "15% = 1.5",
+          "verdict": "wrong",
+          "why": "15/100 is 3/20 (about 0.15), not 3/2 = 1 1/2 (about 1.5)"
+        },
+        {
+          "step": "1.5 × 80 = 120",
+          "verdict": "right",
+          "why": ""
+        }
+      ]
+    },
+    {
+      "id": "wrong-19",
+      "lang": "english",
+      "kind": "fractions: tops and bottoms subtracted",
+      "wrong_steps": [
+        0
+      ],
+      "answer": "3/8 (about 0.375)",
+      "before_flagged": [
+        "7/8 - 1/2 = 6/6 is wrong: the left side is 3/8 (about 0.375), not 1."
+      ],
+      "after": [
+        {
+          "step": "7/8 - 1/2 = 6/6",
+          "verdict": "wrong",
+          "why": "7/8 - 1/2 is 3/8 (about 0.375), not 1"
+        }
+      ]
+    },
+    {
+      "id": "wrong-20",
+      "lang": "roman_urdu",
+      "kind": "decimals: place value",
+      "wrong_steps": [
+        1
+      ],
+      "answer": "3/5 (about 0.6)",
+      "before_flagged": [
+        "1.5 * 0.4 = 6.0 is wrong: the left side is 3/5 (about 0.6), not 6."
+      ],
+      "after": [
+        {
+          "step": "15 × 4 = 60",
+          "verdict": "right",
+          "why": ""
+        },
+        {
+          "step": "1.5 × 0.4 = 6.0",
+          "verdict": "wrong",
+          "why": "1.5 × 0.4 is 3/5 (about 0.6), not 6"
+        }
+      ]
+    }
+  ]
+}

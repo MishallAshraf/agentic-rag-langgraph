@@ -21,6 +21,7 @@ from pathlib import Path
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
 from engine.bot_config import BotConfig
+from engine.math_check import check_math_tool
 from engine.search_graph import STUDY_SUBJECT, make_search_tool
 from engine.tools import make_read_page, search_documents
 from engine.vectorstore import DOCUMENTS_DIR
@@ -38,6 +39,9 @@ TOOL_POLICY = {
     "save_note": {"writes": True, "needs": set(),
                   "about": "Save a Markdown note for the user. Always requires the user's approval."},
     "list_notes": {"writes": False, "needs": set(), "about": "List the titles of the user's saved notes."},
+    # Lampus Phase 2, Step 15c: code computes, the model explains.
+    "check_math": {"writes": False, "needs": set(),
+                   "about": "Solve a math exercise exactly (SymPy) and check each step of a worked solution."},
     # Earlier steps' tools, kept for the study assistant and older scripts.
     "search_course_material": {"writes": False, "needs": {"knowledge"}, "legacy": True,
                                "about": "The study assistant's graded search (Step 7)."},
@@ -90,6 +94,8 @@ def _local_tool(name: str, bot: BotConfig | None):
         return make_read_page(knowledge.path if knowledge else DOCUMENTS_DIR)
     if name == "search_documents":
         return search_documents
+    if name == "check_math":
+        return check_math_tool
     return None
 
 

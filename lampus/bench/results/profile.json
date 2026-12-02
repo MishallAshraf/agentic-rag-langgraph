@@ -1,0 +1,369 @@
+{
+  "detector": {
+    "answers": 352,
+    "agrees": {
+      "english": "121/175",
+      "roman_urdu": "175/177"
+    },
+    "disagreements": [
+      {
+        "source": "thinking_hard_only",
+        "id": "q01",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q03",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q04",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q05",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q08",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q10",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q12",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q14",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q19",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q20",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q21",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q22",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q26",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q27",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q28",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q29",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_hard_only",
+        "id": "q30",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q04",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q05",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q09",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q13",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q14",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q16",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q17",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q19",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q20",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q21",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q22",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q24",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q27",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q28",
+        "asked_in": "english"
+      },
+      {
+        "source": "thinking_never",
+        "id": "q30",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_glm-5.3-flash",
+        "id": "q04",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_glm-5.3-flash",
+        "id": "q06",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_glm-5.3-flash",
+        "id": "q09",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_glm-5.3-flash",
+        "id": "q20",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_glm-5.3-flash",
+        "id": "q26",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q01",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q02",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q12",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q13",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q15",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q16",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q18",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q19",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q20",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q21",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q22",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q24",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q25",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q26",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q29",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q30",
+        "asked_in": "english"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q17",
+        "asked_in": "roman_urdu"
+      },
+      {
+        "source": "models_turns_gpt-5-nano",
+        "id": "q23",
+        "asked_in": "roman_urdu"
+      },
+      {
+        "source": "models_turns_haiku",
+        "id": "q01",
+        "asked_in": "english"
+      }
+    ]
+  },
+  "live": {
+    "profile-wins": {
+      "set": "lampus/evals/first_turns.jsonl",
+      "model": "default (engine/llm.py)",
+      "arms": {
+        "none": {
+          "note": "",
+          "answered_in_roman_urdu": {
+            "exercise": "0/8",
+            "english_terms": "0/8",
+            "roman_urdu": "4/4"
+          },
+          "no_language_shown_answered_in_roman_urdu": "0/16",
+          "tokens_per_turn_median": 9611.5
+        },
+        "roman_urdu": {
+          "note": "Grade 6: explain at that level.\nPreferred language: Roman Urdu. Reply in Roman Urdu, even when the message is only math or English textbook words, unless the student asks for another language.",
+          "answered_in_roman_urdu": {
+            "exercise": "8/8",
+            "english_terms": "8/8",
+            "roman_urdu": "4/4"
+          },
+          "no_language_shown_answered_in_roman_urdu": "16/16",
+          "tokens_per_turn_median": 8711.5
+        },
+        "english": {
+          "note": "Grade 6: explain at that level.\nPreferred language: English. Reply in English, even when the message is only math or English textbook words, unless the student asks for another language.",
+          "answered_in_roman_urdu": {
+            "exercise": "0/8",
+            "english_terms": "0/8",
+            "roman_urdu": "0/4"
+          },
+          "no_language_shown_answered_in_roman_urdu": "0/16",
+          "tokens_per_turn_median": 9902.0
+        }
+      }
+    },
+    "message-wins": {
+      "set": "lampus/evals/first_turns.jsonl",
+      "tools": [
+        "search_knowledge",
+        "check_math"
+      ],
+      "model": "default (engine/llm.py)",
+      "arms": {
+        "none": {
+          "note": "",
+          "answered_in_roman_urdu": {
+            "exercise": "0/8",
+            "english_terms": "0/8",
+            "roman_urdu": "4/4"
+          },
+          "no_language_shown_answered_in_roman_urdu": "0/16",
+          "tokens_per_turn_median": 13932.5
+        },
+        "roman_urdu": {
+          "note": "Grade 6: explain at that level.\nPreferred language: Roman Urdu. When the message shows no language (only math, or a few English textbook words), reply in Roman Urdu. When the student writes in a language, reply in that language.",
+          "answered_in_roman_urdu": {
+            "exercise": "8/8",
+            "english_terms": "8/8",
+            "roman_urdu": "4/4"
+          },
+          "no_language_shown_answered_in_roman_urdu": "16/16",
+          "tokens_per_turn_median": 13291.0
+        },
+        "english": {
+          "note": "Grade 6: explain at that level.\nPreferred language: English. When the message shows no language (only math, or a few English textbook words), reply in English. When the student writes in a language, reply in that language.",
+          "answered_in_roman_urdu": {
+            "exercise": "0/8",
+            "english_terms": "0/8",
+            "roman_urdu": "4/4"
+          },
+          "no_language_shown_answered_in_roman_urdu": "0/16",
+          "tokens_per_turn_median": 11932.5
+        }
+      }
+    }
+  }
+}

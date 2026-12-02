@@ -9,6 +9,7 @@
     python -m engine.manage_users disable alice               # / enable alice
     python -m engine.manage_users audit --limit 30            # latest events
     python -m engine.manage_users audit --verify              # check the hash chain
+    python -m engine.manage_users profile ali --grade 6 --language roman_urdu   # Step 15f
 
 Passwords are asked for without echo, never taken as arguments (arguments end
 up in shell history and process lists). --password-stdin reads one line
@@ -23,6 +24,7 @@ from pathlib import Path
 
 from engine.auth import AuthStore
 from engine.bot_config import load_bot
+from engine.profile import GRADES, LANGUAGES, Profile
 
 BOTS_DIR = Path(__file__).resolve().parent.parent / "bots"
 
@@ -61,6 +63,14 @@ async def run(args):
             await getattr(store, args.command)(args.username, args.bot)
             await store.audit("cli", f"access.{args.command}", bot_id=args.bot, detail={"username": args.username})
             print(f"{args.command.capitalize()}ed '{args.bot}' for '{args.username}'.")
+        elif args.command == "profile":  # Step 15f: grade and preferred language, set here, never by the model
+            if args.grade is not None or args.language is not None:
+                old = await store.get_profile(args.username) or Profile()
+                new = Profile(args.grade if args.grade is not None else old.grade, args.language or old.language)
+                await store.set_profile(args.username, new, by="cli")
+                await store.audit("cli", "profile.set", detail={"username": args.username, "grade": new.grade,
+                                                                "language": new.language})
+            print(f"{args.username}: {await store.get_profile(args.username) or 'no profile'}")
         elif args.command == "users":
             for u in await store.list_users():
                 state = " (disabled)" if u["disabled"] else ""
@@ -97,6 +107,10 @@ def main():
         p = sub.add_parser(name)
         p.add_argument("username")
         p.add_argument("bot")
+    p = sub.add_parser("profile", help="show or set a student's grade and preferred language (Step 15f)")
+    p.add_argument("username")
+    p.add_argument("--grade", type=int, choices=GRADES)
+    p.add_argument("--language", choices=sorted(LANGUAGES))
     sub.add_parser("users")
     p = sub.add_parser("audit")
     p.add_argument("--limit", type=int, default=30)

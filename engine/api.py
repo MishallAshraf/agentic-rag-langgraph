@@ -84,6 +84,7 @@ from engine.bot_config import BotConfig, Theme, load_bot
 from engine.builds import MAX_FILE_BYTES, MAX_FILES, MAX_TOTAL_BYTES, BuildManager, BuildStore, UploadProblem, detail
 from engine.db import postgres_checkpointer
 from engine.idempotency import IdempotencyStore, KeyInUse, KeyReused, request_hash
+from engine.profile import student_note
 from engine.step7_agent import SOURCE_TOOLS, current_turn
 from engine.token_usage import NodeUsage
 from engine.tool_registry import load_tools, uses_user_data
@@ -356,6 +357,15 @@ async def config_for(request: Request, user: User, entry: BotEntry, thread_id: s
         allowed = [s for s in entry.config.research.sources if await auth.can_use(user, s)]
         config["configurable"] = {**config["configurable"], "allowed_sources": allowed}
     return config
+
+
+async def student_input(auth: AuthStore, user: User, bot: BotConfig) -> dict:
+    """Lampus Phase 2, Step 15f: the student's profile, read fresh every turn, for the context
+    builder's "About the student" (engine/context.py). Always set, even to "", so a profile that
+    was removed or changed never lingers in the saved conversation. A research bot has no slot."""
+    if bot.research:
+        return {}
+    return {"student": student_note(await auth.get_profile(user.username))}
 
 
 async def rate_limit(request: Request, user: User, bot_id: str):
@@ -729,7 +739,7 @@ async def send_message(request: Request, bot_id: str, thread_id: str, body: Mess
         raise
     await auth.audit(user.username, "turn.start", bot_id=bot_id, thread_id=thread_id, ip=client_ip(request),
                      detail={"chars": len(body.text)})
-    graph_input = {"messages": [HumanMessage(body.text)]}
+    graph_input = {"messages": [HumanMessage(body.text)], **await student_input(auth, user, entry.config)}
     on_end = turn_recorder(request, user, graph, config, bot_id, thread_id)
     stream = stream_turn(graph, config, graph_input, release, on_end)
     if key:

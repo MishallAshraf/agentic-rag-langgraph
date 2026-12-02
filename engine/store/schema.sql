@@ -101,3 +101,13 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
     PRIMARY KEY (username, key)
 );
 CREATE INDEX IF NOT EXISTS idempotency_keys_created ON idempotency_keys (created);
+
+-- Lampus Phase 2, Step 15f: the minimal learner profile (engine/profile.py). Set by code
+-- (an admin or teacher with engine/manage_users.py), never by the model; the agent only reads it.
+CREATE TABLE IF NOT EXISTS student_profiles (
+    username   TEXT PRIMARY KEY REFERENCES users (username) ON DELETE CASCADE,
+    grade      SMALLINT CHECK (grade BETWEEN 1 AND 12),
+    language   TEXT CHECK (language IN ('english', 'roman_urdu')),
+    updated_by TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

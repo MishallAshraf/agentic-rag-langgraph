@@ -43,6 +43,7 @@ from psycopg import errors
 from psycopg_pool import AsyncConnectionPool
 
 from engine.db import DATABASE_URL, open_pool
+from engine.profile import Profile
 
 USERNAME_PATTERN = re.compile(r"^[a-z][a-z0-9_]{2,31}$")  # also a folder name for notes
 ROLES = ("admin", "member")
@@ -183,6 +184,21 @@ class AuthStore:
             "FROM users u LEFT JOIN grants g ON g.username = u.username "
             "GROUP BY u.username ORDER BY u.username")
         return [{**r, "created_at": _iso(r["created_at"]), "bots": list(r["bots"])} for r in rows]
+
+    # ---------------------------------------------------------------- learner profile (Step 15f)
+
+    async def set_profile(self, username: str, profile: Profile, by: str):
+        """Set by code (an admin or teacher), never by the model. Fields left None are cleared."""
+        await self._require_user(username)
+        await self._run(
+            "INSERT INTO student_profiles (username, grade, language, updated_by) VALUES (%s, %s, %s, %s) "
+            "ON CONFLICT (username) DO UPDATE SET grade = EXCLUDED.grade, language = EXCLUDED.language, "
+            "updated_by = EXCLUDED.updated_by, updated_at = now()",
+            username, profile.grade, profile.language, by)
+
+    async def get_profile(self, username: str) -> Profile | None:
+        row = await self._one("SELECT grade, language FROM student_profiles WHERE username = %s", username)
+        return Profile(row["grade"], row["language"]) if row else None
 
     # ---------------------------------------------------------------- sessions
 

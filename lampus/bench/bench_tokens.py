@@ -97,7 +97,10 @@ TUTOR_PROMPT = (
     "- For any math question, call search_knowledge with the student's question and a short search query "
     "before answering.\n"
     "- Answer from what the search returns, and cite the page like (Prealgebra 2e, page 123).\n"
-    "- Reply in the language the student wrote in: Roman Urdu if they wrote Roman Urdu.\n"
+    # Step 15f: the student's own language wins; the profile's ("About the student") is for messages that show none.
+    "- Reply in the language the student wrote in: Roman Urdu if they wrote Roman Urdu. If the message shows no "
+    "language (only math, or a few English textbook words), use the preferred language in \"About the student\", "
+    "if it gives one.\n"
     "- Keep it short: a step-by-step explanation a student can follow."
 )
 

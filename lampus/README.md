@@ -32,6 +32,7 @@ Phase 1 made the engine production-ready (Linux, Postgres, Redis, a queue, sever
 | `bench/bench_models.py` | Cheaper models for the fact check (`check`) and the tutor (`turns`), with prices and Sonnet 5.5 as judge (Step 14c) |
 | `bench/bench_arithmetic.py` | The arithmetic check on the 14a planted set and 412 saved answers, and on new tutor turns with the check on (`live`) (Step 15a) |
 | `bench/bench_math_check.py` | check_math on 40 worked solutions (synthetic, labelled by hand), against the Step 15a check; `live` runs the tutor on the 22 exercises with and without the tool, `rescore` re-checks saved answers (Step 15c) |
+| `bench/bench_profile.py` | First turns in the student's preferred language, with no profile, a Roman Urdu one and an English one; `detector` checks the word-count language reader on saved answers (Step 15f) |
 
 ```bash
 python -m lampus.textbooks.fetch
@@ -62,5 +63,6 @@ python -m lampus.bench.bench_math_check
 | 15c | Exact math: a `check_math` tool (SymPy) that solves the exercise and checks each worked step ([ADR 0040](../docs/adr/0040-exact-math-tool.md)); given to the tutor | Synthetic set of 40: wrong solutions flagged 14/20 → 20/20, wrong steps 25/25, right solutions flagged 0/20 → 0/20. Live, 44 tutor turns each: answers that don't give the result 5/44 → 0/44, wrong equations 0 → 0 (read by hand), tokens per turn +15% |
 | 15d | A context builder: the agent's prompt built in one place and fitted to a token budget, most useful first ([ADR 0041](../docs/adr/0041-context-builder.md)); set when the tutor's bot file is written | 8-turn conversation, Haiku 5.5, budget 3,000: agent prompt on turns 5–8 18,978 → 10,000 (English) and 18,487 → 9,829 (Roman Urdu); all tokens −3% and −22%; pages found 6/8 → 6/8 and 5/8 → 6/8 (one run each: hints) |
 | 15e | Trim old passages: earlier turns' search results keep only their headings in the agent's prompt ([ADR 0042](../docs/adr/0042-trim-old-passages.md)); to be on in the tutor's bot file | Same conversation, trimmed: largest agent prompt 6,469 → 4,969 (English) and 6,575 → 5,339 (Roman Urdu); summaries 2 → 0 and 3 → 1; all tokens −8% and −20%; pages found unchanged (one run each: hints) |
+| 15f | A minimal learner profile: grade and preferred language in Postgres, set by an admin or teacher (`manage_users profile`), never by the model; the API passes it into the context builder each turn ([ADR 0043](../docs/adr/0043-minimal-learner-profile.md)) | 20 synthetic first messages, Haiku 5.5: the 16 that show no language answered in Roman Urdu 0/16 → 16/16 with a Roman Urdu profile, 0/16 with an English one; the student's own language wins: Roman Urdu messages get Roman Urdu with an English profile, 0/4 → 4/4 after the rule change (20 messages per arm: hints) |
 
 The product plan, build phases and how each course topic maps to a feature are in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md).

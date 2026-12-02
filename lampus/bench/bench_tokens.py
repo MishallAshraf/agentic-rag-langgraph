@@ -112,18 +112,27 @@ def page_found(turn: list, q: dict) -> bool:
                for p in expected_pages(q["phrase"]))
 
 
-def tutor_bot():
+# Step 15c (ADR 0040): the line added to the tutor's prompt with the check_math tool.
+CHECK_MATH_RULE = (
+    "- When your answer works out a calculation or solves an equation, call check_math first with the "
+    "exercise and every step that has an = sign, as plain math. Fix every step it marks wrong and use its "
+    "exact answer.")
+
+
+def tutor_bot(check_math: bool = True):
     """A stand-in for the Lampus tutor bot: the textbook, the search tool with the language hint
     (Step 12), the fact check on answers, and code searching first (Step 15). The Step 13, 14
     and 15a results were measured before search_first; rerun those with it set to False to
-    compare like with like."""
+    compare like with like. check_math: the Step 15c tool and its prompt line, on since ADR 0040's
+    live measure (2026-12-02); earlier results were measured without it."""
     from engine.bot_config import BotConfig
 
     return BotConfig(
         id="lampus_tutor_bench", name="Lampus tutor (benchmark)", description="Step 13 token benchmark",
         knowledge={"folder": "lampus", "collection": "prealgebra", "language": "English",
                    "subject": "the textbook Prealgebra 2e (fractions, decimals, percents)"},
-        system_prompt=TUTOR_PROMPT, tools=["search_knowledge"], verify_answers=True,
+        system_prompt=TUTOR_PROMPT + ("\n" + CHECK_MATH_RULE if check_math else ""),
+        tools=["search_knowledge"] + (["check_math"] if check_math else []), verify_answers=True,
         search_first=True)  # Step 15 (ADR 0039): code searches before the agent's first call
 
 

@@ -1,6 +1,6 @@
 # 0042. Trim old passages from the agent's prompt
 
-- Status: Accepted (built and tested); the before → after number is not measured yet
+- Status: Accepted (built, tested and measured)
 - Date: 2026-12-01
 - Step: Lampus Phase 2, Step 15e (course topic 39, context engineering)
 
@@ -24,17 +24,29 @@ So the earlier answers' citations still point at something.
 - **Only the prompt changes.** The saved conversation keeps every passage, for the audit trail and Step 15d's summary.
 - **Only passage tools are trimmed:** `search_knowledge`, `search_course_material`, `search_documents` and `read_page`. A short result such as check_math's is kept, and so is any result the note wouldn't make shorter.
 - The Step 9 data marking (`<tool_output>`) is kept on the trimmed text.
-- A setting per bot, `trim_old_passages`, off by default. **No bot turns it on yet:** that waits for the measurement.
+- A setting per bot, `trim_old_passages`, off by default. The measurement below supports turning it on for the tutor; the Lampus tutor has no bot file yet (it runs as the benchmark's stand-in), so it is turned on when that file is written, together with ADR 0041's budget.
 
 ## Measured
 
-**Not measured.** The planned number is the agent's prompt tokens per turn by turn 5 of the 8-turn conversation, in each language, on the same model as the "before" run:
+The 8-turn conversation in each language, on Haiku 5.5 through OpenRouter, run on 2026-12-02 right after ADR 0041's "before" run (`lampus/bench/results/tokens_conversation.json`, runs `before-15d` and `trimmed`):
 
 ```
 python -m lampus.bench.bench_tokens conversation trimmed --trim
 ```
 
-It also checks whether each turn still finds its page. The run waits for model credit, for the same reason as ADR 0041 (Gemini's free tier: 20 requests a day). It should run with Step 15d's runs.
+| | English: before | English: trimmed | Roman Urdu: before | Roman Urdu: trimmed |
+| --- | --- | --- | --- | --- |
+| Agent prompt, turns 5–8 (real tokens, summed) | 18,978 | 17,357 | 18,487 | 17,750 |
+| Largest agent prompt | 6,469 | 4,969 | 6,575 | 5,339 |
+| All tokens in the 8 turns (summaries included) | 94,614 | 87,407 | 119,211 | 95,207 |
+| Summaries made | 2 | 0 | 3 | 1 |
+| Turns whose search found the answering page | 6/8 | 6/8 | 5/8 | 6/8 |
+
+- **The prompt grows more slowly:** about 450–600 tokens a turn with trimming (English 1,759 → 4,969 over 7 turns), against about 1,100–1,600 before the first summary (English 1,944 → 6,469 over 4 turns). The largest prompt is about a fifth smaller.
+- **Turns 5–8 are only 4–9% smaller**, because trimming also delays the summary. Before, the summary cut the prompt back at turns 5–6; trimmed, the English conversation was never summarised, and the Roman Urdu one only at turn 8. So the saving is in summaries not made and a slower-growing prompt, not in a smaller prompt on any one late turn.
+- **All tokens:** −8% in English, −20% in Roman Urdu. As in ADR 0041, the Roman Urdu "before" had one turn that searched three times (29,491 tokens), so that total is noisy.
+- **Pages found are unchanged.** Turns 2 and 3 miss their page in every run (retrieval, not the prompt).
+- **One run of 8 turns per language:** hints, not proof. No follow-up question in this set needs an earlier passage, so the cost of a new search for one is not measured.
 
 **Tested** (`tests/test_context.py`, 5 new tests):
 - earlier passages keep only their headings, with the data marking;

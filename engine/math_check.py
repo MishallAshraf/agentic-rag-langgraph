@@ -23,7 +23,7 @@ MAX_CHARS = 160
 MAX_POWER = 12
 _SAFE = re.compile(r"^[0-9a-z+\-*/^().=\s]*$")
 _REPLACE = [
-    ("−", "-"), ("–", "-"), ("×", "*"), ("·", "*"), ("÷", "/"), ("²", "^2"), ("³", "^3"),
+    ("−", "-"), ("–", "-"), ("×", "*"), ("·", "*"), ("⋅", "*"), ("÷", "/"), ("²", "^2"), ("³", "^3"),
     ("½", " (1/2)"), ("⅓", " (1/3)"), ("⅔", " (2/3)"), ("¼", " (1/4)"), ("¾", " (3/4)"),
     ("⅕", " (1/5)"), ("⅛", " (1/8)"), ("⅜", " (3/8)"), ("⅝", " (5/8)"), ("⅞", " (7/8)"),
 ]
@@ -151,6 +151,13 @@ def check_step(step: str, problem: Problem) -> tuple[str, str]:
                 if simplify((a - b).subs(problem.symbol, s)) != 0:
                     return "wrong", f"with {problem.symbol} = {_show(s)}, {_plain(a_text)} is {_show(a.subs(problem.symbol, s))}, " \
                                     f"not {_show(b.subs(problem.symbol, s))}"
+        elif problem.value is not None and len(symbols) == 1:
+            # A letter the exercise doesn't have stands for its answer: "n/1200 = 25/100" for
+            # "25% of 1200". Found on live tutor turns (Step 15c): read as an identity, it was a false alarm.
+            (s,) = symbols
+            if simplify((a - b).subs(s, problem.value)) != 0:
+                return "wrong", f"with {s} = {_show(problem.value)} (the answer), {_plain(a_text)} is " \
+                                f"{_show(a.subs(s, problem.value))}, not {_show(b.subs(s, problem.value))}"
         elif simplify(a - b) != 0:
             return "wrong", f"{_plain(a_text)} and {_plain(b_text)} are not equal"
     return "right", ""

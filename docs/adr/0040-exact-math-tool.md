@@ -1,6 +1,6 @@
 # 0040. Exact math: a check_math tool (SymPy) for worked solutions
 
-- Status: Accepted (the tool and its offline measure); wiring it into the tutor waits for a live measurement
+- Status: Accepted (the tool, its offline measure, and the live measure on the tutor, 2026-12-02)
 - Date: 2026-12-01
 - Step: Lampus Phase 2, Step 15c (course topic 61, guardrails: deterministic and model-based)
 
@@ -24,7 +24,9 @@ The rule for a tutor that explains math: the model explains, code computes.
 - It is registered in `engine/tool_registry.py` as a read-only tool any bot may name (no knowledge, no approval).
 - sympy 1.14.0 and mpmath 1.3.0 are pinned in `requirements.txt`.
 
-**Not yet decided:** adding it to the tutor's tools and prompt. That changes every math turn (an extra tool call, more tokens and seconds), so it should be measured on live turns first. That needs OpenRouter credit.
+**The tutor gets it** (decided after the live measure below): `check_math` in its tools, and one line in its prompt (`CHECK_MATH_RULE` in `lampus/bench/bench_tokens.py`, where the tutor is defined until it has a bot file): when an answer works out a calculation or solves an equation, call `check_math` first with the exercise and every step that has an "=", fix what it marks wrong, and use its exact answer.
+
+**A fix from the live turns:** the tutor worked "25% of 1200" as a proportion with its own letter, "n/1200 = 25/100". The exercise has no letter, so the tool read the step as an identity and marked it wrong: a false alarm, in 3 of 44 turns. Now a single letter the exercise doesn't have stands for the exercise's answer ("n = 300" is right, "n = 250" is wrong). A test covers it, and the offline numbers below are unchanged.
 
 ## Measured
 
@@ -42,7 +44,28 @@ The rule for a tutor that explains math: the model explains, code computes.
 
 - The 6 the 15a check missed are all algebra (wrong-07 to -10, -16, -17): a wrong inverse operation, a wrong sign, dividing instead of multiplying.
 - All 40 exact answers are right.
-- **This is the tool's best case.** I wrote the steps, they are clean math, and the rules were written alongside them. Real tutor steps mix words and math; how many get "could not read", and whether the tutor calls the tool and fixes what it marks, are the live measurement still to do. 20 solutions is a hint, not proof.
+- **This is the tool's best case.** I wrote the steps, they are clean math, and the rules were written alongside them. 20 solutions is a hint, not proof.
+
+### Live: the tutor with and without the tool
+
+`python -m lampus.bench.bench_math_check live without-tool` and `live with-tool --tool`, then `rescore <label>` (`results/math_check.json`, "live"; the answers in `lampus/bench/cache/math_live_*.json`). The tutor (Haiku 5.5, thinking on, search first, fact check on) is asked each of the 22 exercises in the set once in English ("Solve x/4 = 3 step by step.") and once in Roman Urdu: 44 turns per run, 2026-12-02.
+
+Every "=" in each final answer was checked with `check_step`, then every flagged equation was read by hand.
+
+| | Without the tool | With the tool |
+| --- | --- | --- |
+| Turns that called check_math | 0/44 | 44/44 |
+| Answers that don't give the result | **5/44** | **0/44** |
+| Wrong equations in final answers (read by hand) | 0 | 0 |
+| Equations flagged by the checker, all false alarms | 6 | 7 |
+| Tokens per turn (median) | 12,510 | 14,412 (+15%) |
+| Seconds per turn (median) | 21.0 | 21.5 |
+
+- **What the tool fixed was not wrong math but missing math.** Without it, 5 answers (2/3 − 1/4, x/4 = 3, 25% of 1200, 3x = 21, 1/4 + 1/6) gave the method and left the result to the student: "The sources don't show this exact problem's final answer". The fact check (ADR 0037) accepts only what the passages say, and the passages don't hold this exercise's answer, so the tutor held it back. With the tool, the computed answer comes from code, and every answer gave it.
+- **No wrong equation reached a student in either run.** On these 22 short exercises Haiku's arithmetic was right every time. The tool's value against wrong steps stays as measured offline: 14/20 → 20/20.
+- **The checker's false alarms**, read by hand: textbook examples the tutor quoted ("x/7 = −9", from page 349), a property stated with its own letter ("c = 7"), a remainder ("5 ÷ 4 = 1 baqi 1"), and LaTeX the extractor split ("$0.25 \times 1200 = 300$" read as "1200 = 300"). The first run of the checker had more: it cut sums at "of" and "·", and read the tutor's own letter as an identity (the fix above). `rescore` uses the fixed code.
+- **The tool's own false alarms:** in the with-tool run it marked 13 steps wrong, all in 3 turns, all percent exercises worked with "n" (the bug fixed above). The tutor still gave the right answer in all 3. The with-tool run is not repeated with the fixed tool.
+- 44 turns per run and one run each: hints. The +15% tokens is the extra tool call and its result.
 
 ## Consequences
 
@@ -52,4 +75,5 @@ The rule for a tutor that explains math: the model explains, code computes.
   - exercises with two variables, inequalities, units, functions (sqrt, sin), and powers above 12;
   - wrong reasoning whose every equation is true;
   - a tutor that doesn't call it, or passes steps that differ from what it writes. The 15a check still runs on the final answer in `check_answer`, so plain sums stay covered either way.
-- **Next:** with credit, add `check_math` to the tutor and measure, on live math turns, wrong steps reaching the student, calls made, and seconds per turn.
+- **Cost:** about 15% more tokens per math turn, and half a second (median).
+- **Not measured:** longer, harder problems where the model's arithmetic does slip; a set like that belongs in the Phase 3 golden set.

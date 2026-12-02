@@ -50,6 +50,17 @@ class StepTest(unittest.TestCase):
         self.assertEqual(verdict, "wrong")
         self.assertIn("800 - 200 is 600, not 700", why)
 
+    def test_a_letter_for_the_unknown_answer_stands_for_the_answer(self):
+        # Seen on live tutor turns: "25% of 1200" worked as a proportion with its own letter.
+        problem = Problem("25% of 1200")
+        self.assertEqual(check_step("n/1200 = 25/100", problem)[0], "right")
+        self.assertEqual(check_step("100n = 25 × 1200 = 30000", problem)[0], "right")
+        self.assertEqual(check_step("n = 300", problem)[0], "right")
+        verdict, why = check_step("n = 250", problem)
+        self.assertEqual(verdict, "wrong")
+        self.assertIn("n = 300 (the answer)", why)
+        self.assertEqual(check_step("4 ⋅ 3 = 12", Problem("4 ⋅ 3"))[0], "right")
+
     def test_rounded_results_are_allowed_to_the_places_written(self):
         self.assertEqual(check_step("2/3 = 0.67", Problem("2/3"))[0], "right")
         self.assertEqual(check_step("2/3 = 0.6", Problem("2/3"))[0], "wrong")

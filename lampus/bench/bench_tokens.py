@@ -7,6 +7,7 @@ Lampus Phase 2, Step 13 (topics 13 and 10).
     python -m lampus.bench.bench_tokens conversation before   # an 8-turn conversation per language
     python -m lampus.bench.bench_tokens conversation after --budget 3000   # the context builder's budget (Step 15d)
     python -m lampus.bench.bench_tokens conversation trimmed --trim       # earlier turns' passages trimmed (Step 15e)
+    python -m lampus.bench.bench_tokens conversation tutor-file --bot lampus_tutor   # the tutor's bot file
 
 count: what one question costs. turns: where a whole tutor turn's tokens go, per agent
 (writes lampus/bench/results/tokens_per_node.json).
@@ -31,6 +32,7 @@ import sys
 import time
 from pathlib import Path
 
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import HumanMessage
 from langchain_core.messages.utils import count_tokens_approximately
 
@@ -221,12 +223,28 @@ async def turns(label: str = "", search_first: bool = True) -> None:
 CONVERSATION_TURNS = 8
 
 
-async def conversation(label: str, budget: int | None = None, trim: bool = False) -> None:
+class FirstAgentCall(BaseCallbackHandler):
+    """The input tokens of the agent's first model call in a turn, read from the call itself."""
+
+    def __init__(self):
+        self.input_tokens, self._nodes = None, {}
+
+    def on_chat_model_start(self, serialized, messages, *, run_id, metadata=None, **kwargs):
+        self._nodes[run_id] = (metadata or {}).get("langgraph_node")
+
+    def on_llm_end(self, response, *, run_id, **kwargs):
+        if self._nodes.pop(run_id, None) == "agent" and self.input_tokens is None:
+            usage = getattr(response.generations[0][0], "message", None)
+            self.input_tokens = (usage.usage_metadata or {}).get("input_tokens") if usage else None
+
+
+async def conversation(label: str, budget: int | None = None, trim: bool = False, bot_file: str | None = None) -> None:
     """One conversation per language: the first 8 questions asked one after another in the same
     thread. Per turn: the real size of the agent's prompt (input tokens of its first call) and
     whether the history was summarised first. Shows when summarising starts, and how big the
     prompt gets, in each language. label names the run (before/after) in
-    results/tokens_conversation.json. budget: the tutor's context_budget_tokens (Step 15d); trim: trim_old_passages (Step 15e)."""
+    results/tokens_conversation.json. budget: the tutor's context_budget_tokens (Step 15d); trim: trim_old_passages (Step 15e);
+    bot_file: a bot in bots/ (--bot lampus_tutor), run with its own settings instead of the stand-in."""
     import os
     import uuid
 
@@ -240,16 +258,23 @@ async def conversation(label: str, budget: int | None = None, trim: bool = False
     from engine.tool_registry import load_tools
 
     search_graph.CACHE_ENABLED = False
-    bot = tutor_bot().model_copy(update={"context_budget_tokens": budget, "trim_old_passages": trim})
+    if bot_file:  # the bot file itself, as the app runs it (Lampus Phase 2, "Tutor bot file")
+        from engine.bot_config import load_bot
+
+        bot = load_bot(HERE.parent.parent / "bots" / f"{bot_file}.yaml")
+        budget, trim = bot.context_budget_tokens, bot.trim_old_passages
+    else:
+        bot = tutor_bot().model_copy(update={"context_budget_tokens": budget, "trim_old_passages": trim})
     graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
-    run = {"model": get_llm().model_name, "context_budget_tokens": budget, "trim_old_passages": trim}
+    run = {"model": get_llm().model_name, "context_budget_tokens": budget, "trim_old_passages": trim, "bot": bot_file or "tutor_bot() stand-in"}
     for lang, file in FILES.items():
         config = step9_agent.turn_config(bot, uuid.uuid4().hex[:8])
         turns_out = []
         for n, q in enumerate(load(file)[:CONVERSATION_TURNS], 1):
-            usage = NodeUsage()
+            usage, agent_call = NodeUsage(), FirstAgentCall()
             before = len((await graph.aget_state(config)).values.get("messages", []))
-            await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, {**config, "callbacks": [usage]})
+            await graph.ainvoke({"messages": [HumanMessage(q["question"])]},
+                                {**config, "callbacks": [usage, agent_call]})
             state = (await graph.aget_state(config)).values
             nodes = usage.summary()
             summarised = bool({"start_turn", "summarise"} & set(nodes))
@@ -259,16 +284,18 @@ async def conversation(label: str, budget: int | None = None, trim: bool = False
             first = next((m for m in turn if isinstance(m, AIMessage) and m.usage_metadata), None)
             row = {"turn": n, "id": q["id"], "summarised": summarised,
                    "messages_before": before, "messages_after": len(state["messages"]),
-                   "agent_prompt_tokens": first.usage_metadata["input_tokens"] if first else None,
+                   # From the reply; else from the call itself (a reply the hint check replaced, Step 16).
+                   "agent_prompt_tokens": first.usage_metadata["input_tokens"] if first else agent_call.input_tokens,
+                   "rewritten_as_hint": (state.get("guard") or "").startswith("output rewritten"),
                    "earlier_turns_left_out": state.get("earlier_turns_left_out", 0),
                    "page_found": page_found(turn, q),
                    "history_estimate": count_tokens_approximately(state["messages"]),
                    "tokens": usage.total()}
             turns_out.append(row)
-            print(f"{label:6} {lang:10} turn {n}: agent prompt {row['agent_prompt_tokens']:>6} real tokens, "
+            print(f"{label:6} {lang:10} turn {n}: agent prompt {row['agent_prompt_tokens']!s:>6} real tokens, "
                   f"{row['tokens']:>6} in the turn, page {'found' if row['page_found'] else 'NOT found'}, "
                   f"{row['earlier_turns_left_out']} earlier turn(s) left out"
-                  f"{'  (summarised first)' if summarised else ''}", flush=True)
+                  f"{'  (summarised first)' if summarised else ''}{'  (rewritten as a hint)' if row['rewritten_as_hint'] else ''}", flush=True)
         prompts = [r["agent_prompt_tokens"] for r in turns_out if r["agent_prompt_tokens"]]
         run[lang] = {"first_summary_turn": next((r["turn"] for r in turns_out if r["summarised"]), None),
                      "summaries": sum(r["summarised"] for r in turns_out),
@@ -295,6 +322,7 @@ if __name__ == "__main__":
         import asyncio
 
         budget = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else None
-        asyncio.run(conversation(sys.argv[2], budget, trim="--trim" in sys.argv))
+        bot_file = sys.argv[sys.argv.index("--bot") + 1] if "--bot" in sys.argv else None
+        asyncio.run(conversation(sys.argv[2], budget, trim="--trim" in sys.argv, bot_file=bot_file))
     else:
         {"count": count}[sys.argv[1]]()

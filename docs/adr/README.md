@@ -51,6 +51,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0045](0045-nothing-unchecked-on-screen.md) | Nothing unchecked on screen: students get only contentless progress and the final, checked answer, never draft tokens or the agent's steps (deny by default); admins still see the whole stream; draft or step events reaching a student 4,202 → 0, replaced text shown 23/40 → 0/40, first visible text 15.3 s → 25.7 s | Accepted |
 | [0046](0046-tutor-bot-file.md) | The Lampus tutor as a bot file: every measured setting, trimming on and a 6,000-token context budget; a test keeps it equal to the benchmarks' stand-in; largest prompt under the budget, tokens per turn about 70% above the trimmed run, cause not yet split | Accepted |
 | [0047](0047-math-on-screen.md) | Math on screen: the chat renders the tutor's LaTeX, italics and column sums itself, with no math library and never as HTML; saved answers with raw symbols 3/88 → 0/88 | Accepted |
+| [0048](0048-student-accounts.md) | Student accounts: `add-student` creates a member, the learner profile and access to the tutor in one audited step; self sign-up waits for parental consent (Phase 3) | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

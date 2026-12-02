@@ -10,6 +10,7 @@
     python -m engine.manage_users audit --limit 30            # latest events
     python -m engine.manage_users audit --verify              # check the hash chain
     python -m engine.manage_users profile ali --grade 6 --language roman_urdu   # Step 15f
+    python -m engine.manage_users add-student ali --grade 6 --language roman_urdu   # account, profile, tutor
 
 Passwords are asked for without echo, never taken as arguments (arguments end
 up in shell history and process lists). --password-stdin reads one line
@@ -42,6 +43,27 @@ def known_bots() -> set[str]:
     return {load_bot(p).id for p in BOTS_DIR.glob("*.yaml")}
 
 
+TUTOR = "lampus_tutor"
+
+
+async def add_student(store: AuthStore, username: str, password: str, grade: int, language: str,
+                      bots: tuple[str, ...] = (TUTOR,), by: str = "cli") -> None:
+    """A student account in one step (Lampus Phase 2, "Student accounts"): a member, their grade and
+    preferred language (Step 15f's profile, read on every turn), and the tutor. Each part is audited.
+    Self sign-up waits for Phase 3: the users are children, so it needs parental consent first."""
+    profile = Profile(grade, language)  # checked before anything is written
+    unknown = set(bots) - known_bots()
+    if unknown:
+        raise ValueError(f"No bot {sorted(unknown)}. Bots: {', '.join(sorted(known_bots()))}")
+    await store.create_user(username, password, "member")
+    await store.audit(by, "user.create", detail={"username": username, "role": "member"})
+    await store.set_profile(username, profile, by=by)
+    await store.audit(by, "profile.set", detail={"username": username, "grade": grade, "language": language})
+    for bot in bots:
+        await store.grant(username, bot)
+        await store.audit(by, "access.grant", bot_id=bot, detail={"username": username})
+
+
 async def run(args):
     store = await AuthStore().open()
     try:
@@ -49,6 +71,11 @@ async def run(args):
             await store.create_user(args.username, read_password(args.password_stdin), args.role)
             await store.audit("cli", "user.create", detail={"username": args.username, "role": args.role})
             print(f"Created {args.role} '{args.username}'.")
+        elif args.command == "add-student":
+            await add_student(store, args.username, read_password(args.password_stdin), args.grade, args.language,
+                              tuple(args.bot or [TUTOR]))
+            print(f"Created student '{args.username}': grade {args.grade}, {args.language}, "
+                  f"using {', '.join(args.bot or [TUTOR])}.")
         elif args.command == "passwd":
             await store.set_password(args.username, read_password(args.password_stdin))
             await store.audit("cli", "user.password", detail={"username": args.username})
@@ -97,6 +124,12 @@ def main():
     p = sub.add_parser("add-user")
     p.add_argument("username")
     p.add_argument("--role", default="member", choices=["member", "admin"])
+    p.add_argument("--password-stdin", action="store_true")
+    p = sub.add_parser("add-student", help="a student: member account, grade, preferred language, the tutor")
+    p.add_argument("username")
+    p.add_argument("--grade", type=int, choices=GRADES, required=True)
+    p.add_argument("--language", choices=sorted(LANGUAGES), required=True)
+    p.add_argument("--bot", action="append", help=f"bot to grant (repeatable; default {TUTOR})")
     p.add_argument("--password-stdin", action="store_true")
     p = sub.add_parser("passwd")
     p.add_argument("username")

@@ -585,6 +585,31 @@ async def replay_reply(stored: dict):
     yield ServerSentEvent(event=stored["event"], data=stored["data"])
 
 
+# Lampus Phase 2, Step 16: nothing unchecked on screen. The draft streams token by token before the
+# fact check and the hint check have read it, and the steps show the agent's searches. A student
+# sees neither: only that the message arrived, two progress events with no content, and the final
+# answer once every check has passed. Admins trying a bot still see everything.
+_STUDENT_PROGRESS = {"tool_call": "working", "tool_result": "working", "compact": "working", "guard": "working",
+                     "plan": "working", "research": "working", "review": "checking",
+                     "fact_check": "checking", "output_guard": "checking"}
+_STUDENT_EVENTS = {"done", "error", "approval"}  # passed as they are
+
+
+async def for_students(stream):
+    """Only checked text and contentless progress from a turn's events. Anything not listed here,
+    including an event added later, is held back (deny by default)."""
+    shown = set()
+    async for e in stream:
+        if e.event in _STUDENT_EVENTS:
+            yield e
+        elif e.event == "status":
+            stage = json.loads(e.data).get("stage")
+            progress = "received" if stage == "received" else _STUDENT_PROGRESS.get(stage)
+            if progress and progress not in shown:
+                shown.add(progress)
+                yield event("status", {"stage": progress})
+
+
 def turn_recorder(request: Request, user: User, graph, config, bot_id: str, thread_id: str):
     auth = request.app.state.auth
 
@@ -742,6 +767,8 @@ async def send_message(request: Request, bot_id: str, thread_id: str, body: Mess
     graph_input = {"messages": [HumanMessage(body.text)], **await student_input(auth, user, entry.config)}
     on_end = turn_recorder(request, user, graph, config, bot_id, thread_id)
     stream = stream_turn(graph, config, graph_input, release, on_end)
+    if not user.is_admin:  # Step 16: a student sees only checked answers
+        stream = for_students(stream)
     if key:
         stream = remember_reply(stream, request.app.state.idempotency, user.username, key)
     return EventSourceResponse(stream, ping=15)
@@ -765,8 +792,8 @@ async def send_approval(request: Request, bot_id: str, thread_id: str, body: App
                      ip=client_ip(request), detail={"decision": body.decision,
                                                     "tools": [c["name"] for c in waiting["tool_calls"]]})
     on_end = turn_recorder(request, user, graph, config, bot_id, thread_id)
-    return EventSourceResponse(stream_turn(graph, config, Command(resume=body.decision), release, on_end),
-                               ping=15)
+    stream = stream_turn(graph, config, Command(resume=body.decision), release, on_end)
+    return EventSourceResponse(stream if user.is_admin else for_students(stream), ping=15)
 
 
 # ------------------------------------------------------------------ routes: admin

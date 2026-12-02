@@ -117,7 +117,9 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
             instructions.append(
                 "Your previous answer failed a fact check:\n" + state["feedback"]
                 + "\nAnswer again using only the sources above. Remove or correct the "
-                "unsupported claims and wrong sums; search again if you need to.")
+                "unsupported claims and wrong sums; search again if you need to. The user never saw "
+                "that answer (Step 16): write the answer fresh, and don't mention a previous answer, "
+                "a mistake or a check.")
         # Step 15d: the prompt is built in one place, fitted to the bot's budget (engine/context.py).
         context = build_context(bot.system_prompt, state["messages"], bot.context_budget_tokens,
                                 summary=state.get("summary"), student=state.get("student"),

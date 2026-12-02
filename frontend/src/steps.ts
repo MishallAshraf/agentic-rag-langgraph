@@ -8,6 +8,11 @@ export function describeStep(e: StatusEvent): string | null {
   switch (e.stage) {
     case 'received':
       return 'Message received'
+    // Step 16: what a student is shown while the answer is written and checked (no content)
+    case 'working':
+      return 'Working on the answer'
+    case 'checking':
+      return 'Checking the answer'
     case 'guard':
       return e.result === 'ok' ? 'Safety check passed' : 'Safety check: answered with a fixed reply'
     case 'compact':

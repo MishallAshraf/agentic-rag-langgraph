@@ -26,6 +26,8 @@ Permissions travel with the request. The sources a user may consult arrive in
 config["configurable"]["allowed_sources"] (the API puts the bots this user is
 granted there). The planner is only offered those, and each researcher checks
 again, so the team can never read documents the user could not read directly.
+A request without that setting may use no sources: a missing permission means
+nothing, never everything (deny by default).
 
 The team runs inside the Step 9 guardrails (input check, canary), like every bot.
 
@@ -138,9 +140,11 @@ def describe_sources(sources: dict[str, BotConfig]) -> str:
 
 
 def allowed(config: RunnableConfig, sources: dict[str, BotConfig]) -> dict[str, BotConfig]:
-    """The sources this request may use: all of them, or those the API says the user is granted."""
-    permitted = (config.get("configurable") or {}).get("allowed_sources")
-    return sources if permitted is None else {k: v for k, v in sources.items() if k in set(permitted)}
+    """The sources this request may use: those the caller says the user is granted.
+    No allowed_sources means no sources: deny by default, so a caller that forgets to set it
+    (a script, a new route) gets nothing rather than every source."""
+    permitted = set((config.get("configurable") or {}).get("allowed_sources") or ())
+    return {k: v for k, v in sources.items() if k in permitted}
 
 
 def valid_tasks(tasks: list[Task], usable: dict[str, BotConfig], limit: int) -> list[dict]:
@@ -293,6 +297,8 @@ async def main():
         print(graph.get_graph(xray=1).draw_mermaid())
         return
     config = step9_agent.turn_config(bot, uuid.uuid4().hex)
+    # The terminal is run by the operator, who may read every source; say so explicitly.
+    config["configurable"]["allowed_sources"] = list(bot.research.sources)
     print(f"{bot.name}\n{bot.welcome}\n(blank line to quit)")
     while text := input("\nYou: ").strip():
         async for _ns, update in graph.astream({"messages": [HumanMessage(text)]}, config,

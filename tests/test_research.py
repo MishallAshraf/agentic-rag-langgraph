@@ -61,9 +61,12 @@ class ResearchTests(unittest.TestCase):
         cls.bot = bots["research_assistant"]
         cls.sources = s14.research_sources(cls.bot, bots)
 
-    def run_turn(self, llm, question="Q?", allowed_sources=None, messages=None):
+    def run_turn(self, llm, question="Q?", allowed_sources=None, messages=None, config=None):
+        """allowed_sources=None: the user may use every source. config: pass one as is."""
         graph = s14.build_research_graph(self.bot, self.sources, llm)
-        config = {"configurable": {"allowed_sources": allowed_sources}} if allowed_sources is not None else {}
+        if config is None:
+            config = {"configurable": {"allowed_sources": list(self.sources) if allowed_sources is None
+                                       else allowed_sources}}
         state = {"messages": (messages or []) + [HumanMessage(question)]}
         return asyncio.run(graph.ainvoke(state, config))
 
@@ -117,6 +120,15 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual([f["source"] for f in out["findings"]], ["architecture_guide"])
         self.assertTrue(all("documents_clean" not in s for s in llm.seen))  # the course index was never read
 
+    def test_missing_allowed_sources_means_no_sources(self):
+        # Deny by default: a caller that forgets the setting gets nothing, not every source.
+        for config in ({}, {"configurable": {}}, {"configurable": {"allowed_sources": None}}):
+            self.assertEqual(s14.allowed(config, self.sources), {})
+            llm = ScriptedLLM(Plan(tasks=[Task(question="Part one?", source="study_assistant")]), [], [])
+            out = self.run_turn(llm, config=config)
+            self.assertEqual(llm.calls, [])
+            self.assertIn("do not have access", out["messages"][-1].text)
+
     def test_no_allowed_sources_means_no_model_calls(self):
         llm = ScriptedLLM(Plan(tasks=[]), [], [])
         out = self.run_turn(llm, allowed_sources=[])
@@ -149,8 +161,10 @@ class ResearchTests(unittest.TestCase):
         plan = Plan(tasks=[Task(question="Part one?", source="study_assistant")])
         approve = Review(approved=True, missing=[], unsupported=[])
         graph = s14.build_research_graph(self.bot, self.sources, ScriptedLLM(plan, [approve, approve], ["A.", "B."]))
-        first = asyncio.run(graph.ainvoke({"messages": [HumanMessage("Q1?")]}))
-        second = asyncio.run(graph.ainvoke({**first, "messages": first["messages"] + [HumanMessage("Q2?")]}))
+        config = {"configurable": {"allowed_sources": list(self.sources)}}
+        first = asyncio.run(graph.ainvoke({"messages": [HumanMessage("Q1?")]}, config))
+        self.assertEqual(len(first["findings"]), 1)
+        second = asyncio.run(graph.ainvoke({**first, "messages": first["messages"] + [HumanMessage("Q2?")]}, config))
         self.assertEqual(len(second["findings"]), 1)
 
     def test_a_research_bot_cannot_list_itself(self):

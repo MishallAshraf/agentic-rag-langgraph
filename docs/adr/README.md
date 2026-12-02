@@ -50,6 +50,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0044](0044-hints-not-answers.md) | Hints, not answers: a prompt rule, and an output check (code for exercises SymPy can read, a model otherwise) that rewrites a reply giving away the exercise's answer as a hint; answers given away 24/24 → 0/24 on 40 synthetic first messages; the check alone caught 24/24 with 0/16 false alarms | Accepted |
 | [0045](0045-nothing-unchecked-on-screen.md) | Nothing unchecked on screen: students get only contentless progress and the final, checked answer, never draft tokens or the agent's steps (deny by default); admins still see the whole stream; draft or step events reaching a student 4,202 → 0, replaced text shown 23/40 → 0/40, first visible text 15.3 s → 25.7 s | Accepted |
 | [0046](0046-tutor-bot-file.md) | The Lampus tutor as a bot file: every measured setting, trimming on and a 6,000-token context budget; a test keeps it equal to the benchmarks' stand-in; largest prompt under the budget, tokens per turn about 70% above the trimmed run, cause not yet split | Accepted |
+| [0047](0047-math-on-screen.md) | Math on screen: the chat renders the tutor's LaTeX, italics and column sums itself, with no math library and never as HTML; saved answers with raw symbols 3/88 → 0/88 | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

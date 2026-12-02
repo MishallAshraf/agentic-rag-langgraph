@@ -54,3 +54,23 @@ jobs:
         run: coverage run -m unittest discover -s tests -t . -v
       - name: Coverage report
         run: coverage report
+
+  # The web app: types, lint, and Lampus Phase 2's "Math on screen" check (saved tutor answers
+  # render without raw Markdown or LaTeX symbols: scripts/raw_symbols.mjs).
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc -b
+      - run: npm run lint
+      - run: npm run check:math

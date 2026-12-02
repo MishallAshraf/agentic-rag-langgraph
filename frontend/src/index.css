@@ -287,3 +287,14 @@ a.button { display: inline-block; text-decoration: none; border-radius: 10px; pa
   .label-layout { grid-template-columns: 1fr; }
   .trace-list { position: static; max-height: 240px; }
 }
+
+/* Lampus Phase 2, "Math on screen": fractions stacked, math in a serif face, column sums kept aligned. */
+.math { font-family: "Cambria Math", "STIX Two Math", Cambria, Georgia, serif; white-space: nowrap; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+  font-size: 0.9em; line-height: 1.15; margin: 0 0.12em; }
+.frac > span { padding: 0 0.15em; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; }
+.sqrt { border-top: 1px solid currentColor; padding: 0 0.1em; }
+.bubble pre { margin: 0.7em 0 0; padding: 8px 10px; background: var(--primary-soft); border-radius: 6px;
+  overflow-x: auto; }
+.bubble pre code { background: none; padding: 0; font-size: 0.9em; white-space: pre; }

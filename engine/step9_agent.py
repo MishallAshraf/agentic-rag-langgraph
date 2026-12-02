@@ -44,6 +44,8 @@ from engine.guardrails import (
     new_canary,
     with_canary,
 )
+from engine.hints import make_hint_check
+from engine.llm import without_thinking
 from engine.step4_agent import ask_human, print_update
 from engine.step5_agent import list_threads, make_compact, thread_config
 from engine.step7_agent import DEFAULT_BOT, print_answer
@@ -96,11 +98,22 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
                                              "messages": [AIMessage(refusal)]})
         return Command(goto="assistant", update={"guard": "ok", "difficulty": difficulty})
 
-    def guard_output(state: State):
+    # Lampus Phase 2, Step 16: hints, not answers (engine/hints.py).
+    check_hint = make_hint_check(without_thinking(llm)) if llm is not None and bot.hints_not_answers else None
+
+    async def guard_output(state: State):
         answer = state["messages"][-1]
-        if isinstance(answer, AIMessage) and leaks(answer.text, canary):
+        if not isinstance(answer, AIMessage):
+            return {}
+        if leaks(answer.text, canary):
             return {"guard": "output blocked: system prompt leak",
                     "messages": [RemoveMessage(id=answer.id), AIMessage(refusal)]}
+        if check_hint and not answer.tool_calls:
+            question = next(m.text for m in reversed(state["messages"]) if isinstance(m, HumanMessage))
+            result = await check_hint(question, answer.text)
+            if result.gave_away and result.hint:
+                return {"guard": f"output rewritten as a hint ({result.by} found the answer)",
+                        "messages": [RemoveMessage(id=answer.id), AIMessage(result.hint)]}
         return {}
 
     # Summarise long conversations here, not inside the assistant: only the outer graph's

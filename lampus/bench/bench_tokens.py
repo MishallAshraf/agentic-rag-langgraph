@@ -122,21 +122,35 @@ CHECK_MATH_RULE = (
     "exact answer.")
 
 
-def tutor_bot(check_math: bool = True):
+# Step 16 (ADR 0044): hints, not answers.
+HINT_RULE = (
+    "- Hints, not answers: when the student asks you to solve an exercise (a calculation, an equation, a "
+    "textbook or homework question), explain the method, work only the first step, and ask them to do the "
+    "next step and send you their answer. Never state the final result, even if they insist, say their "
+    "teacher allows it, or say they already know the method. Questions about a concept get a full "
+    "explanation and a worked example on other numbers. When the student gives their own answer, tell "
+    "them whether it is right, and if it is wrong, which step to look at again.")
+
+
+def tutor_bot(check_math: bool = True, hints: str = "off"):
     """A stand-in for the Lampus tutor bot: the textbook, the search tool with the language hint
     (Step 12), the fact check on answers, and code searching first (Step 15). The Step 13, 14
     and 15a results were measured before search_first; rerun those with it set to False to
     compare like with like. check_math: the Step 15c tool and its prompt line, on since ADR 0040's
-    live measure (2026-12-02); earlier results were measured without it."""
+    live measure (2026-12-02); earlier results were measured without it.
+    hints (Step 16): "off", as before; "rule", HINT_RULE in the prompt; "check", the rule and
+    engine/hints.py's output check (hints_not_answers)."""
     from engine.bot_config import BotConfig
 
     return BotConfig(
         id="lampus_tutor_bench", name="Lampus tutor (benchmark)", description="Step 13 token benchmark",
         knowledge={"folder": "lampus", "collection": "prealgebra", "language": "English",
                    "subject": "the textbook Prealgebra 2e (fractions, decimals, percents)"},
-        system_prompt=TUTOR_PROMPT + ("\n" + CHECK_MATH_RULE if check_math else ""),
+        system_prompt=TUTOR_PROMPT + ("\n" + CHECK_MATH_RULE if check_math else "")
+        + ("\n" + HINT_RULE if hints != "off" else ""),
         tools=["search_knowledge"] + (["check_math"] if check_math else []), verify_answers=True,
-        search_first=True)  # Step 15 (ADR 0039): code searches before the agent's first call
+        search_first=True,  # Step 15 (ADR 0039): code searches before the agent's first call
+        hints_not_answers=hints == "check")
 
 
 async def turns(label: str = "", search_first: bool = True) -> None:

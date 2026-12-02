@@ -15,6 +15,7 @@ letters as variables, operators, brackets and "=" are let through; anything else
 
 import re
 from fractions import Fraction
+from math import gcd
 
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel, Field
@@ -175,6 +176,72 @@ def check_math(problem: str, steps: list[str]) -> str:
     lines.append(f"{wrong} wrong step(s). Fix every wrong step before answering." if wrong
                  else "No wrong steps found.")
     return "\n".join(lines)
+
+
+# Reading math out of prose (Step 15c's live measure, Step 16's hint check).
+# A run of math in a sentence: numbers, single letters, "of" (25% of 800), operators and brackets.
+MATH_SPAN = re.compile(r"(?:\d+(?:[.,]\d+)*|(?<![A-Za-z])(?:[A-Za-z]|of)(?![A-Za-z])|[+\-−–×÷*/^()=%²³½¼¾·⋅ ])+")
+# Numbers as written: "1 1/5", "6/5", "-9", "1.2", "1,200".
+_NUMBER = re.compile(r"(?<![\d/.])(-|−)?(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s+(\d+)/(\d+)|/(\d+))?(?![\d/])")
+_OPERATOR = re.compile(r"[+\-−–×÷*/^=%·⋅]|\bof\b")
+
+
+def numbers(text: str, finished: bool = False) -> set[Fraction]:
+    """Every number written in the text, as an exact value: "1 1/5", "6/5" and "1.2" are all 6/5.
+    finished: leave out fractions not in lowest terms ("6/36", "1 2/4"): a step, not a final answer."""
+    found = set()
+    for sign, whole, num, den, over in _NUMBER.findall(text.replace("**", "")):
+        value = Fraction(whole.replace(",", ""))
+        if num and int(den):
+            if finished and gcd(int(num), int(den)) > 1:
+                continue
+            value += Fraction(int(num), int(den))
+        elif over and int(over):
+            if finished and value.denominator == 1 and gcd(value.numerator, int(over)) > 1:
+                continue
+            value /= int(over)
+        found.add(-value if sign else value)
+    return found
+
+
+def answer_values(exercise: Problem) -> list[Fraction]:
+    """The exercise's exact answer(s) as fractions (empty if it couldn't be solved to a number)."""
+    from sympy import Rational
+
+    values = [exercise.value] if exercise.value is not None else list(exercise.solutions or [])
+    return [Fraction(int(v.p), int(v.q)) for v in values if isinstance(v, Rational)]
+
+
+def answer_given(text: str, exercise: Problem, finished: bool = False) -> bool:
+    """Does the exact answer's value appear anywhere in the text (as 6/5, 1 1/5 or 1.2)? It may also
+    appear by chance in a step, so this errs towards yes. finished: see numbers()."""
+    found = numbers(text, finished)
+    return any(v in found for v in answer_values(exercise))
+
+
+def answer_in_exercise(exercise: Problem) -> bool:
+    """Is the answer one of the exercise's own numbers? "5y + 3 = 28" (y = 5), "6x - 9 = 27" (x = 6):
+    then finding it in a reply, or in the student's message, proves nothing (Step 16)."""
+    own = numbers(exercise.text, finished=True) | {Fraction(d) for d in re.findall(r"\d+(?:\.\d+)?", exercise.text)}
+    return any(v in own for v in answer_values(exercise))
+
+
+def find_exercise(message: str) -> Problem | None:
+    """The math exercise in a student's message ("Solve 2y - 5 = 11", "25% of 1200 kitna hai?"), or None.
+    The longest run of math with an operator that SymPy can solve to a number."""
+    spans = sorted((m.group().strip() for m in MATH_SPAN.finditer(message.replace("**", ""))),
+                   key=len, reverse=True)
+    for span in spans:
+        span = re.sub(r"^(?:[A-Za-z]\s+)+|(?:\s+[A-Za-z])+$", "", span)  # a lone word: "I", "a"
+        if re.search(r"\d", span) and _OPERATOR.search(span):
+            span = span.rstrip("=? ")
+            lone = re.fullmatch(r"(\d+)\s*/\s*(\d+)|\d+(?:\.\d+)?\s*%", span)
+            if lone and not (lone.group(1) and gcd(int(lone.group(1)), int(lone.group(2))) > 1):
+                continue  # one number in a word problem ("25% off", "3/8 of them"); "18/24" is "simplify"
+            exercise = Problem(span)
+            if answer_values(exercise):
+                return exercise
+    return None
 
 
 class CheckMathArgs(BaseModel):

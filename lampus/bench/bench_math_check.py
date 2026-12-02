@@ -30,42 +30,11 @@ import re
 from pathlib import Path
 
 from engine.arithmetic import find_slips
-from engine.math_check import Problem, check_step
+from engine.math_check import MATH_SPAN as _MATH_SPAN
+from engine.math_check import Problem, answer_given, check_step
 
 HERE = Path(__file__).parent
 SET = HERE.parent / "evals" / "worked_steps.jsonl"
-# A run of math in a sentence: numbers, single letters, "of" (25% of 800), operators and brackets.
-_MATH_SPAN = re.compile(r"(?:\d+(?:[.,]\d+)*|(?<![A-Za-z])(?:[A-Za-z]|of)(?![A-Za-z])|[+\-−–×÷*/^()=%²³½¼¾·⋅ ])+")
-# Numbers as written: "1 1/5", "6/5", "-9", "1.2", "1,200".
-_NUMBER = re.compile(r"(?<![\d/.])(-|−)?(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s+(\d+)/(\d+)|/(\d+))?(?![\d/])")
-
-
-def numbers(text: str) -> set:
-    from fractions import Fraction
-
-    found = set()
-    for sign, whole, num, den, over in _NUMBER.findall(text.replace("**", "")):
-        value = Fraction(whole.replace(",", ""))
-        if num and int(den):
-            value += Fraction(int(num), int(den))
-        elif over and int(over):
-            value /= int(over)
-        found.add(-value if sign else value)
-    return found
-
-
-def answer_given(text: str, exercise: Problem) -> bool:
-    """Does the exact answer's value appear anywhere in the text (as 6/5, 1 1/5 or 1.2)? It may also
-    appear by chance in a step, so this errs towards yes."""
-    from fractions import Fraction
-
-    from sympy import Rational
-
-    values = [exercise.value] if exercise.value is not None else list(exercise.solutions or [])
-    exact = [Fraction(int(v.p), int(v.q)) for v in values if isinstance(v, Rational)]
-    return any(v in numbers(text) for v in exact)
-
-
 def main() -> None:
     rows = [json.loads(line) for line in SET.read_text(encoding="utf-8").splitlines()]
     results = []

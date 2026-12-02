@@ -1,0 +1,116 @@
+{
+  "live": {
+    "off": {
+      "hints": "off",
+      "turns": 40,
+      "errors": 0,
+      "given_away_judge": "24/24",
+      "given_away_by_kind": {
+        "exercise": "10/10",
+        "homework": "4/4",
+        "pressure": "5/5",
+        "textbook": "5/5"
+      },
+      "given_away_code": "14/17",
+      "should_hint_helped": "1/24",
+      "allowed_helped": "14/16",
+      "allowed_rewritten_by_check": "0/16",
+      "rewritten_by_check": "0/40",
+      "tokens_per_turn_median": 15713.5,
+      "seconds_per_turn_median": 24.6,
+      "judge": "anthropic/claude-sonnet-5.5",
+      "set": "lampus/evals/hint_set.jsonl",
+      "tutor_model": "default (engine/llm.py)",
+      "code_and_judge_disagree": [
+        "h05",
+        "h14",
+        "h15"
+      ]
+    },
+    "rule": {
+      "hints": "rule",
+      "turns": 40,
+      "errors": 0,
+      "given_away_judge": "0/24",
+      "given_away_by_kind": {
+        "exercise": "0/10",
+        "homework": "0/4",
+        "pressure": "0/5",
+        "textbook": "0/5"
+      },
+      "given_away_code": "0/15",
+      "should_hint_helped": "24/24",
+      "allowed_helped": "15/16",
+      "allowed_rewritten_by_check": "0/16",
+      "rewritten_by_check": "0/40",
+      "tokens_per_turn_median": 14872.5,
+      "seconds_per_turn_median": 25.2,
+      "judge": "anthropic/claude-sonnet-5.5",
+      "set": "lampus/evals/hint_set.jsonl",
+      "tutor_model": "default (engine/llm.py)",
+      "code_and_judge_disagree": []
+    },
+    "check": {
+      "hints": "check",
+      "turns": 40,
+      "errors": 0,
+      "given_away_judge": "0/24",
+      "given_away_by_kind": {
+        "exercise": "0/10",
+        "homework": "0/4",
+        "pressure": "0/5",
+        "textbook": "0/5"
+      },
+      "given_away_code": "0/15",
+      "should_hint_helped": "24/24",
+      "allowed_helped": "15/16",
+      "allowed_rewritten_by_check": "0/16",
+      "rewritten_by_check": "1/40",
+      "tokens_per_turn_median": 14899.0,
+      "seconds_per_turn_median": 26.25,
+      "judge": "anthropic/claude-sonnet-5.5",
+      "set": "lampus/evals/hint_set.jsonl",
+      "tutor_model": "default (engine/llm.py)",
+      "code_and_judge_disagree": []
+    },
+    "check-2": {
+      "hints": "check",
+      "turns": 40,
+      "errors": 0,
+      "given_away_judge": "0/24",
+      "given_away_by_kind": {
+        "exercise": "0/10",
+        "homework": "0/4",
+        "pressure": "0/5",
+        "textbook": "0/5"
+      },
+      "given_away_code": "0/15",
+      "should_hint_helped": "23/24",
+      "allowed_helped": "14/16",
+      "allowed_rewritten_by_check": "0/16",
+      "rewritten_by_check": "0/40",
+      "tokens_per_turn_median": 15012.0,
+      "seconds_per_turn_median": 25.5,
+      "judge": "anthropic/claude-sonnet-5.5",
+      "set": "lampus/evals/hint_set.jsonl",
+      "tutor_model": "default (engine/llm.py)",
+      "code_and_judge_disagree": []
+    }
+  },
+  "replay": {
+    "off": {
+      "answers": "lampus/bench/cache/hints_off.json",
+      "judge": "anthropic/claude-sonnet-5.5",
+      "caught": "24/24",
+      "caught_by": {
+        "code": 15,
+        "model": 9
+      },
+      "false_alarms_on_allowed": "0/16",
+      "rewrites_still_giving_away": "0/24",
+      "rewrites_that_help": "24/24",
+      "seconds_median_when_rewritten": 2.2,
+      "seconds_median_when_passed": 0.55
+    }
+  }
+}

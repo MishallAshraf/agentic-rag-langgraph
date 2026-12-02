@@ -47,6 +47,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0041](0041-context-builder.md) | A context builder: the agent's prompt built in one place and fitted to a token budget, most useful first; turns left out are summarised next turn; Gemini's thought signatures kept; a 3,000 budget halved the agent's prompt on turns 5–8, pages found unchanged | Accepted |
 | [0042](0042-trim-old-passages.md) | Trim old passages: earlier turns' search results keep only their passages' headings in the agent's prompt; the saved conversation keeps them whole; largest prompt about a fifth smaller, fewer summaries, pages found unchanged | Accepted |
 | [0043](0043-minimal-learner-profile.md) | A minimal learner profile: grade and preferred language, set by code (never the model), read each turn into the context builder's "About the student"; first turns that show no language answered in Roman Urdu 0/16 → 16/16 for a Roman Urdu student; the student's own language wins over the profile | Accepted |
+| [0044](0044-hints-not-answers.md) | Hints, not answers: a prompt rule, and an output check (code for exercises SymPy can read, a model otherwise) that rewrites a reply giving away the exercise's answer as a hint; answers given away 24/24 → 0/24 on 40 synthetic first messages; the check alone caught 24/24 with 0/16 false alarms | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

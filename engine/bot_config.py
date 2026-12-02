@@ -153,6 +153,9 @@ class BotConfig(BaseModel):
     # Lampus Phase 2, Step 15e: search results from earlier turns keep only their passages' headings
     # in the agent's prompt (the saved conversation keeps them whole); they can be searched again.
     trim_old_passages: bool = False
+    # Lampus Phase 2, Step 16: a tutor's final reply is checked for the answer to the student's
+    # exercise, and rewritten as a hint if it gives it away (engine/hints.py).
+    hints_not_answers: bool = False
     # Step 7: fact-check final answers against the sources found in the same turn.
     verify_answers: bool = False
     # Step 14: set for a research bot (planner, parallel researchers, writer, reviewer).

@@ -1,5 +1,16 @@
 # Roadmap
 
+**Where the plan lives.** The engine's Steps 1–17 below are finished history (how each was built: [history.md](history.md)). Lampus's build phases, and which course topic each feature uses, are planned in one place: [lampus-product.md](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md) in the course repo. This repo records what was built and measured: [lampus/README.md](../lampus/README.md) and the ADRs.
+
+| Lampus phase | Status |
+| --- | --- |
+| 1. Solid foundations (Linux, Postgres, Redis, queue, scale-out, /v1) | Done (ADRs 0023–0032) |
+| 2. Tutor MVP (textbook, Roman Urdu, exact math, hints, a student can sign in and use it) | Done (ADRs 0033–0048) |
+| Restructure: folders by role, API split, tests mirror the code | Done ([restructure.md](restructure.md), ADR 0049) |
+| 3. Safe to pilot (golden set, calibrated grader, tracing, eval gate, privacy) | Next |
+
+## The engine's steps
+
 The goal is a chatbot creator: describe a use case and get a bot with its own prompts, agents, tools, documents and theme ([ADR 0007](adr/0007-platform-bots-as-configuration.md)). Steps 4 to 9 build the engine on one bot, the counselling study assistant; Step 10 adds the builder.
 
 Each step builds on the previous one and maps to topics from the "Mastering AI system design" course. When a step is finished, its findings go into the course notes (kept locally, not in the repository) and any significant decision gets an [ADR](adr/README.md).

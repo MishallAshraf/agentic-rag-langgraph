@@ -52,6 +52,7 @@ An ADR records one significant decision: the context, what was decided, the alte
 | [0046](0046-tutor-bot-file.md) | The Lampus tutor as a bot file: every measured setting, trimming on and a 6,000-token context budget; a test keeps it equal to the benchmarks' stand-in; largest prompt under the budget, tokens per turn about 70% above the trimmed run, cause not yet split | Accepted |
 | [0047](0047-math-on-screen.md) | Math on screen: the chat renders the tutor's LaTeX, italics and column sums itself, with no math library and never as HTML; saved answers with raw symbols 3/88 → 0/88 | Accepted |
 | [0048](0048-student-accounts.md) | Student accounts: `add-student` creates a member, the learner profile and access to the tutor in one audited step; self sign-up waits for parental consent (Phase 3) | Accepted |
+| [0049](0049-layout-by-role.md) | Code arranged by role (agent, search, ingest, storage, api, users, builder, quality, tutoring), the API split by area, tests mirroring the code, rules checked by a test; tutoring features stay in `engine/tutoring/` until a second product needs the engine without them | Accepted |
 
 Statuses: **Proposed** (under discussion), **Accepted**, **Superseded by NNNN** (replaced by a later decision; the old record is kept, not edited).
 

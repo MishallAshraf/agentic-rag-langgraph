@@ -167,7 +167,11 @@ CI didn't catch it because CI starts with an empty database every time, so "alre
 - Routes 0 differences, smoke benchmarks 0 differing lines, coverage 72%, ruff clean.
 - CI green on `c6eff0b`.
 
-**Left over.** The run that exposed the bug left 12 test users in the Codespace's development database. They were created at 05:58 on 2026-12-03: `pupil`, `headteacher`, `builder_member`, `builder_admin`, `analysis_member`, `analysis_admin`, `alice`, `bob`, `root`, `carol`, `amina` and `tutor_checker`. Removing them is a separate, confirmed step, because deleting rows from a database needs approval. The real accounts (`ltadmin`, `demo_student`) were not touched. The Redis keys the run wrote expire on their own.
+**Cleaned up afterwards (with approval).** The run that exposed the bug had left these in the Codespace's development database, all from 05:58 on 2026-12-03:
+- 12 test users and their rows: 12 sessions, 10 threads, 5 grants, 4 usage rows, 4 idempotency keys and 1 profile, with no saved checkpoints;
+- 56 audit rows (ids 25–80) at the end of the hash chain. One test deliberately alters audit rows to check that tampering is detected, so the chain reported "BROKEN at row 56".
+
+All of these were deleted in transactions. Afterwards, `manage_users audit --verify` reports "Audit log intact: 24 rows". The real accounts (`ltadmin`, `demo_student`) and the demo student's grant and profile are unchanged. The Redis keys the run wrote expire on their own.
 
 ## Before and after
 

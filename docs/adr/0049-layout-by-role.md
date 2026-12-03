@@ -8,7 +8,7 @@
 
 The code was arranged in the order it was learned:
 - `step4_agent.py` → `step5_agent.py` → `step7_agent.py` → `step9_agent.py`, each importing the one before;
-- 44 files flat in `engine/`;
+- 42 Python files flat in `engine/`;
 - a 975-line `api.py`;
 - a 424-line README that was a build diary.
 
@@ -46,7 +46,7 @@ Each step was run in the Codespace against the baseline taken at the tag `pre-re
 | Check | Before | After |
 | --- | --- | --- |
 | ruff | 0 findings | 0 findings |
-| Tests | 220 run, OK | 224 run, OK (the 4 new ones are the boundary tests) |
+| Tests | 220 run, OK | 230 run, OK, twice in a row; none of the 220 lost (10 new: layout, hooks, test isolation) |
 | API routes (method, path, handler name) | 21 under `/v1` and 21 without | the same 42, no difference |
 | Benchmarks needing no model (`bench_math_check`, `bench_arithmetic`, `bench_retrieval`) | baseline output | identical output (timings ignored) |
 | Saved conversations that store a module path | none (106 checkpoints, 263 writes scanned) | none, so old conversations still load |

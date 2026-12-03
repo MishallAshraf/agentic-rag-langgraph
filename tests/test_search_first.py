@@ -19,7 +19,7 @@ from langchain_core.runnables import RunnableLambda  # noqa: E402
 from langchain_core.tools import StructuredTool  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 
-from engine.search_first import ALREADY_SEARCHED, SearchQuery, make_query_writer  # noqa: E402
+from engine.tutoring.search_first import ALREADY_SEARCHED, SearchQuery, make_query_writer  # noqa: E402
 
 
 class Scripted(FakeMessagesListChatModel):
@@ -73,11 +73,11 @@ def run(graph, questions: list[str]) -> dict:
 
 class SearchFirstGraphTest(unittest.TestCase):
     def build(self, search_first: bool, replies: list, language: str | None = "English", **kw):
-        from engine import step7_agent
+        from engine.agent import fact_checked
 
         calls = []
         llm = Scripted(responses=replies, prompts=[], writer_inputs=[], **kw)
-        graph = step7_agent.build_graph(bot(search_first, language), [fake_search(calls)], llm, InMemorySaver())
+        graph = fact_checked.build_graph(bot(search_first, language), [fake_search(calls)], llm, InMemorySaver())
         return graph, llm, calls
 
     def test_code_searches_before_the_agents_first_call(self):

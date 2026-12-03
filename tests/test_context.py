@@ -14,12 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel  # noqa: E402
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage  # noqa: E402
 
-from engine.context import build_context, estimate  # noqa: E402
-from engine.step5_agent import make_compact  # noqa: E402
+from engine.agent.context import build_context, estimate  # noqa: E402
+from engine.agent.memory import make_compact  # noqa: E402
 
 
 def search_result(n: int, passage_chars: int) -> str:
-    """Shaped like engine/search_graph.py's output, marked as data as in Step 9."""
+    """Shaped like engine/search/graded.py's output, marked as data as in Step 9."""
     return (f'<tool_output tool="search_knowledge">\nSearch log:\n- searched "q{n}"\n\n'
             f"These passages answer the question.\n\n[1] Prealgebra 2e, page {100 + n}\n{'p' * passage_chars}\n\n"
             f"[2] Prealgebra 2e, page {200 + n}\n{'p' * passage_chars}\n</tool_output>")
@@ -142,7 +142,7 @@ class AgentUsesTheBuilderTest(unittest.TestCase):
 
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step7_agent
+        from engine.agent import fact_checked
         from engine.bot_config import BotConfig
 
         seen = []
@@ -158,7 +158,7 @@ class AgentUsesTheBuilderTest(unittest.TestCase):
         bot = BotConfig(id="ctx_bot", name="t", description="t", system_prompt="You are a tutor.", tools=[],
                         context_budget_tokens=1000)
         history = [m for n in range(1, 8) for m in turn(n)]
-        graph = step7_agent.build_graph(bot, [], Recording(responses=[AIMessage("answer 8")]), InMemorySaver(),
+        graph = fact_checked.build_graph(bot, [], Recording(responses=[AIMessage("answer 8")]), InMemorySaver(),
                                         summarise=False)
         config = {"configurable": {"thread_id": "ctx_bot:t1"}}
 
@@ -177,7 +177,7 @@ class AgentUsesTheBuilderTest(unittest.TestCase):
 
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step7_agent
+        from engine.agent import fact_checked
         from engine.bot_config import BotConfig
 
         seen = []
@@ -193,7 +193,7 @@ class AgentUsesTheBuilderTest(unittest.TestCase):
         bot = BotConfig(id="trim_bot", name="t", description="t", system_prompt="You are a tutor.", tools=[],
                         trim_old_passages=True)
         history = [m for n in range(1, 5) for m in turn(n)]
-        graph = step7_agent.build_graph(bot, [], Recording(responses=[AIMessage("answer 5")]), InMemorySaver(),
+        graph = fact_checked.build_graph(bot, [], Recording(responses=[AIMessage("answer 5")]), InMemorySaver(),
                                         summarise=False)
         config = {"configurable": {"thread_id": "trim_bot:t1"}}
 

@@ -10,7 +10,7 @@ Settings come from the .env file (see .env.example):
     OPENROUTER_MODEL     optional, defaults to DEFAULT_MODEL
     OPENROUTER_FALLBACK_MODELS  optional, comma-separated; "none" turns fallback off
     LLM_BASE_URL         optional, another OpenAI-compatible server instead of OpenRouter
-                         (the load tests point it at loadtest/mock_llm.py, a fake model)
+                         (the load tests point it at bench/mock_llm.py, a fake model)
 """
 
 import os

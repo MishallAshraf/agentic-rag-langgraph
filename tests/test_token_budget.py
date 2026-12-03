@@ -21,8 +21,8 @@ from langchain_core.outputs import ChatGeneration, LLMResult  # noqa: E402
 from langchain_core.runnables import RunnableLambda  # noqa: E402
 from langgraph.graph import END, START, MessagesState, StateGraph  # noqa: E402
 
-from engine.step5_agent import make_compact  # noqa: E402
-from engine.token_usage import NodeUsage, prompt_tokens  # noqa: E402
+from engine.agent.memory import make_compact  # noqa: E402
+from engine.agent.token_usage import NodeUsage, prompt_tokens  # noqa: E402
 
 
 def reply(text: str, tokens_in: int, tokens_out: int) -> AIMessage:
@@ -139,7 +139,7 @@ class SummaryIsSavedTest(unittest.TestCase):
         summary was redone on every turn."""
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step9_agent
+        from engine.agent import guarded as guarded_graph
         from engine.bot_config import BotConfig
 
         llm = ToolFreeFake(responses=[
@@ -148,7 +148,7 @@ class SummaryIsSavedTest(unittest.TestCase):
             reply("a3", 3000, 300), reply("a4", 3500, 300)])   # and then the prompt is small again
         bot = BotConfig(id="budget_bot", name="t", description="t", system_prompt="t", tools=[],
                         summarise_above_tokens=8000)
-        graph = step9_agent.build_graph(bot, [], llm, InMemorySaver())
+        graph = guarded_graph.build_graph(bot, [], llm, InMemorySaver())
         config = {"configurable": {"thread_id": "budget_bot:t1"}}
         summarised = {}
 

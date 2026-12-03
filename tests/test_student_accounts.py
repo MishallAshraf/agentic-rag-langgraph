@@ -20,10 +20,10 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import START, MessagesState, StateGraph
 
 import tests._env  # noqa: F401  (before the engine reads its settings)
-from engine import api
-from engine.auth import AuthStore
-from engine.manage_users import add_student
-from engine.profile import Profile
+from engine.api import app as api
+from engine.tutoring.profile import Profile
+from engine.users.auth import AuthStore
+from engine.users.manage_users import add_student
 from tests.test_auth import As
 from tests.test_student_view import sse
 

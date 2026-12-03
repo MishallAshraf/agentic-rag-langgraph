@@ -27,14 +27,12 @@ from langgraph.graph import END, START, StateGraph  # noqa: E402
 from langgraph.types import Command, interrupt  # noqa: E402
 
 import tests._env  # noqa: E402, F401  (before api.py reads its settings)
-from engine import (
-    api,  # noqa: E402
-    builds,  # noqa: E402
-    step10_builder,  # noqa: E402
-)
-from engine.auth import AuthStore  # noqa: E402
+from engine.api import app as api
 from engine.bot_config import ROOT  # noqa: E402
-from engine.step10_builder import BuildState, save_files  # noqa: E402
+from engine.builder import draft as builder_draft  # noqa: E402
+from engine.builder import service as builds  # noqa: E402
+from engine.builder.draft import BuildState, save_files  # noqa: E402
+from engine.users.auth import AuthStore  # noqa: E402
 
 
 class As:
@@ -131,8 +129,8 @@ class BuildTests(unittest.TestCase):
         asyncio.run(make_users())
         cls.client = TestClient(api.app).__enter__()
         # Saved bots and their tests go to a temporary folder, never into the project's bots/.
-        step10_builder.BOTS_DIR = api.BOTS_DIR = WORK / "bots"
-        step10_builder.BOT_EVALS_DIR = WORK / "evals"
+        builder_draft.BOTS_DIR = api.BOTS_DIR = WORK / "bots"
+        builder_draft.BOT_EVALS_DIR = WORK / "evals"
         builds.UPLOADS_DIR = UPLOADS
         api.app.state.builds.make_graph = fake_builder
         cls.anon = As(cls.client)
@@ -142,8 +140,8 @@ class BuildTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.client.__exit__(None, None, None)
         shutil.rmtree(WORK, ignore_errors=True)
-        step10_builder.BOTS_DIR = api.BOTS_DIR = ROOT / "bots"
-        step10_builder.BOT_EVALS_DIR = ROOT / "evals" / "bots"
+        builder_draft.BOTS_DIR = api.BOTS_DIR = ROOT / "bots"
+        builder_draft.BOT_EVALS_DIR = ROOT / "evals" / "bots"
         builds.UPLOADS_DIR = ROOT / "documents" / "uploads"
 
     @classmethod
@@ -279,7 +277,7 @@ class BuildTests(unittest.TestCase):
     def test_two_admins_deciding_at_once_one_wins(self):
         build_id = self.start("contested_bot").json()["id"]
         self.wait(build_id)
-        from engine.builds import UploadProblem
+        from engine.builder.service import UploadProblem
         manager = api.app.state.builds
 
         async def both():

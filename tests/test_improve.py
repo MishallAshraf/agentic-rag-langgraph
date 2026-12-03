@@ -21,12 +21,10 @@ import yaml  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.types import Command  # noqa: E402
 
-from engine import (
-    improve,  # noqa: E402
-    step10_builder,  # noqa: E402
-)
 from engine.bot_config import ROOT, BotConfig, load_bot, rule_problems  # noqa: E402
-from engine.improve import ArchitectReview, Attack, AttackPlan, Fix, ResearchNote, Verdict  # noqa: E402
+from engine.builder import draft as builder_draft  # noqa: E402
+from engine.quality import improve  # noqa: E402
+from engine.quality.improve import ArchitectReview, Attack, AttackPlan, Fix, ResearchNote, Verdict  # noqa: E402
 
 WORK = ROOT / "data" / "test_improve"  # inside the project, as bot files must be (data/ is gitignored)
 GOOD_RULE = "Never promise discounts or free items; explain the written policy and offer to pass it to the manager."
@@ -90,8 +88,8 @@ class ImproveTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         improve.document_excerpts = lambda bot, n=6: "(excerpts)"   # no index needed
-        step10_builder.BOTS_DIR = WORK / "bots"
-        step10_builder.BOT_EVALS_DIR = WORK / "evals"
+        builder_draft.BOTS_DIR = WORK / "bots"
+        builder_draft.BOT_EVALS_DIR = WORK / "evals"
         improve.REPORTS_DIR = WORK / "reports"
 
     def setUp(self):
@@ -103,8 +101,8 @@ class ImproveTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(WORK, ignore_errors=True)
-        step10_builder.BOTS_DIR = ROOT / "bots"
-        step10_builder.BOT_EVALS_DIR = ROOT / "evals" / "bots"
+        builder_draft.BOTS_DIR = ROOT / "bots"
+        builder_draft.BOT_EVALS_DIR = ROOT / "evals" / "bots"
 
     def run_loop(self, llm, decision=None):
         """Runs to the end, or to the human review (then resumes with decision, if given)."""

@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from engine.arithmetic import arithmetic_feedback, find_slips  # noqa: E402
+from engine.tutoring.arithmetic import arithmetic_feedback, find_slips  # noqa: E402
 
 SLIPS = [
     "- You pay = 800 − 200 = **Rs. 700**",  # real: glm-5.3-flash, passed the fact check in Step 14c
@@ -97,7 +97,7 @@ class GraphTest(unittest.TestCase):
         from langchain_core.runnables import RunnableLambda
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step7_agent
+        from engine.agent import fact_checked
         from engine.bot_config import BotConfig
 
         class Scripted(FakeMessagesListChatModel):
@@ -119,7 +119,7 @@ class GraphTest(unittest.TestCase):
                                   AIMessage("You pay 800 − 200 = 600 rupees.")], prompts=[])
         bot = BotConfig(id="sum_bot", name="t", description="t", system_prompt="t", tools=[],
                         verify_answers=True)
-        graph = step7_agent.build_graph(bot, [], llm, InMemorySaver())
+        graph = fact_checked.build_graph(bot, [], llm, InMemorySaver())
         config = {"configurable": {"thread_id": "sum_bot:t1"}}
 
         async def turn():

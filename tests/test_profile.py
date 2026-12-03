@@ -16,8 +16,8 @@ from langchain_core.messages import AIMessage, HumanMessage  # noqa: E402
 from psycopg import errors  # noqa: E402
 
 import tests._env  # noqa: E402, F401
-from engine.auth import AuthStore  # noqa: E402
-from engine.profile import Profile, student_note  # noqa: E402
+from engine.tutoring.profile import Profile, student_note  # noqa: E402
+from engine.users.auth import AuthStore  # noqa: E402
 
 
 class StudentNoteTest(unittest.TestCase):
@@ -64,7 +64,7 @@ class TheAgentSeesTheProfileTest(unittest.TestCase):
     def test_the_note_reaches_the_prompt_and_a_removed_profile_leaves_it(self):
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step7_agent
+        from engine.agent import fact_checked
         from engine.bot_config import BotConfig
 
         seen = []
@@ -78,7 +78,7 @@ class TheAgentSeesTheProfileTest(unittest.TestCase):
                 return super().invoke(messages, *args, **kwargs)
 
         bot = BotConfig(id="profile_bot", name="t", description="t", system_prompt="You are a tutor.", tools=[])
-        graph = step7_agent.build_graph(bot, [], Recording(responses=[AIMessage("a1"), AIMessage("a2")]),
+        graph = fact_checked.build_graph(bot, [], Recording(responses=[AIMessage("a1"), AIMessage("a2")]),
                                         InMemorySaver(), summarise=False)
         config = {"configurable": {"thread_id": "profile_bot:t1"}}
         note = student_note(Profile(6, "roman_urdu"))
@@ -94,9 +94,9 @@ class TheAgentSeesTheProfileTest(unittest.TestCase):
 
 class ApiPassesTheProfileTest(unittest.TestCase):
     def test_every_turn_gets_the_note_except_a_research_bot(self):
-        from engine.api import student_input
-        from engine.auth import User
+        from engine.api.app import student_input
         from engine.bot_config import BotConfig
+        from engine.users.auth import User
 
         class Auth:
             def __init__(self, profile):

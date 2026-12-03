@@ -4,7 +4,7 @@
 # can't silently change what is checked.
 target-version = "py311"
 line-length = 120
-extend-exclude = ["archive", "frontend", "chroma_db", "chunks", "chunks_clean", "data", "documents"]
+extend-exclude = ["dev", "frontend", "chroma_db", "chunks", "chunks_clean", "data", "documents"]
 
 [lint]
 select = [

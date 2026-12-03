@@ -21,8 +21,8 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.types import Command
 
 import tests._env  # noqa: F401  (before the engine reads its settings)
-from engine import api
-from engine.auth import AuthStore
+from engine.api import app as api
+from engine.users.auth import AuthStore
 from tests.test_auth import As
 
 DRAFT = "DRAFTWORD the answer is x equals 8"

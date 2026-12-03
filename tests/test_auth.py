@@ -19,8 +19,8 @@ import psycopg  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import tests._env  # noqa: E402, F401
-from engine import api  # noqa: E402
-from engine.auth import AuthStore, today  # noqa: E402
+from engine.api import app as api  # noqa: E402
+from engine.users.auth import AuthStore, today  # noqa: E402
 
 PASSWORDS = {name: secrets.token_urlsafe(16) for name in ("alice", "bob", "root")}
 
@@ -184,14 +184,14 @@ class AuthTests(unittest.TestCase):
         self.assertTrue(r.json()["chain"]["intact"])
 
     def test_notes_folders_are_per_user(self):
-        from engine.tool_registry import notes_dir
+        from engine.search.tool_registry import notes_dir
         bot = api.app.state.platform.bots["study_assistant"].config
         self.assertNotEqual(notes_dir(bot, "alice"), notes_dir(bot, "bob"))
         self.assertEqual(notes_dir(bot, "alice").parent, notes_dir(bot))
 
     def test_busy_conversation_refused_even_if_another_copy_holds_it(self):
         # The lock is in Redis, so a turn running on ANOTHER API copy blocks this one too.
-        from engine import shared
+        from engine.storage import shared
         thread = self.bob.post("/bots/architecture_guide/threads").json()["thread_id"]
         name = f"thread:architecture_guide:{thread}"
         token = asyncio.run(shared.acquire_lock(name, 30))  # "another copy" is mid-turn
@@ -236,7 +236,7 @@ class AuthTests(unittest.TestCase):
         self.assertEqual(bad.status_code, 400)
 
     def test_resent_message_is_played_back_not_run_again(self):
-        from engine.idempotency import request_hash
+        from engine.api.idempotency import request_hash
         thread = self.bob.post("/v1/bots/architecture_guide/threads").json()["thread_id"]
         path, key = f"/v1/bots/architecture_guide/threads/{thread}/messages", secrets.token_hex(8)
         # The first send of this message ran and was answered (stored as the app stores it).
@@ -256,7 +256,7 @@ class AuthTests(unittest.TestCase):
         self.assertEqual(self.bob.post(path, json={"text": "Other"}, headers={"Idempotency-Key": key}).status_code, 422)
 
     def test_a_message_still_running_or_refused(self):
-        from engine.idempotency import request_hash
+        from engine.api.idempotency import request_hash
         thread = self.bob.post("/v1/bots/architecture_guide/threads").json()["thread_id"]
         path, key = f"/v1/bots/architecture_guide/threads/{thread}/messages", secrets.token_hex(8)
         store = api.app.state.idempotency

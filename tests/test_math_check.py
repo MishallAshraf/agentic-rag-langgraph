@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from engine.math_check import Problem, check_math, check_step  # noqa: E402
+from engine.tutoring.math_check import Problem, check_math, check_step  # noqa: E402
 
 SET = Path(__file__).resolve().parent.parent / "lampus" / "evals" / "worked_steps.jsonl"
 
@@ -116,7 +116,7 @@ class LabelledSetTest(unittest.TestCase):
 class RegistryTest(unittest.TestCase):
     def test_a_bot_can_name_it_and_it_needs_no_approval(self):
         from engine.bot_config import BotConfig
-        from engine.tool_registry import _local_tool, check_policy
+        from engine.search.tool_registry import _local_tool, check_policy
 
         bot = BotConfig(id="math_bot", name="t", description="t", system_prompt="t", tools=["check_math"])
         self.assertEqual(check_policy(bot), [])

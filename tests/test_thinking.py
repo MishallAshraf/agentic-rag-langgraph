@@ -52,7 +52,7 @@ class ThinkingSettingTest(unittest.TestCase):
 
 class AgentThinksTest(unittest.TestCase):
     def test_each_setting(self):
-        from engine.difficulty import agent_thinks
+        from engine.tutoring.difficulty import agent_thinks
 
         self.assertTrue(agent_thinks("always", "easy"))
         self.assertFalse(agent_thinks("never", "hard"))
@@ -71,7 +71,7 @@ class ScriptedStructured(FakeMessagesListChatModel):
         return self
 
     def with_structured_output(self, schema, **kwargs):
-        from engine.difficulty import Difficulty
+        from engine.tutoring.difficulty import Difficulty
 
         async def answer(_messages):
             if schema is Difficulty:
@@ -91,9 +91,9 @@ class DifficultyCheckTest(unittest.TestCase):
         from langchain_core.messages import HumanMessage
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step9_agent
+        from engine.agent import guarded
 
-        graph = step9_agent.build_graph(bot, [], llm, InMemorySaver())
+        graph = guarded.build_graph(bot, [], llm, InMemorySaver())
         config = {"configurable": {"thread_id": "think_bot:t1"}}
 
         async def turn():
@@ -115,7 +115,7 @@ class DifficultyCheckTest(unittest.TestCase):
         self.assertIsNone(self.run_turn(self.bot("always"), llm).get("difficulty"))
 
     def test_a_failed_check_means_hard(self):
-        from engine.difficulty import make_difficulty_check
+        from engine.tutoring.difficulty import make_difficulty_check
 
         class Broken(ScriptedStructured):
             def with_structured_output(self, schema, **kwargs):

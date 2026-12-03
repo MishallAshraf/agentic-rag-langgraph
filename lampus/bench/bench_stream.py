@@ -37,7 +37,7 @@ def student_view(events: list[dict]) -> list[dict]:
     """The recorded events as api.for_students passes them on, with their original times."""
     from sse_starlette import ServerSentEvent
 
-    from engine.api import for_students
+    from engine.api.app import for_students
 
     async def replay():
         for i, e in enumerate(events):
@@ -65,19 +65,20 @@ async def live(label: str) -> None:
     from langchain_core.messages import HumanMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
-    from engine.api import stream_turn
+    from engine.agent import guarded
+    from engine.api.app import stream_turn
     from engine.llm import get_llm
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
     from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot(hints="check")
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
     messages = [json.loads(line) for line in SET.read_text(encoding="utf-8").splitlines() if line.strip()]
 
     async def one(m):
-        config = step9_agent.turn_config(bot, uuid.uuid4().hex[:8])
+        config = guarded.turn_config(bot, uuid.uuid4().hex[:8])
 
         async def release():
             pass

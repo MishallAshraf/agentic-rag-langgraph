@@ -39,13 +39,13 @@ class AgentModelTest(unittest.TestCase):
     def test_the_tutor_answers_with_its_own_model_and_the_checks_stay_on_the_main_one(self):
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step9_agent
+        from engine.agent import guarded
         from engine.bot_config import BotConfig
 
         main = Recording(responses=[AIMessage("from the main model")], schemas=[])
         tutor = Recording(responses=[AIMessage("from the tutor's model")], schemas=[])
         bot = BotConfig(id="model_bot", name="t", description="t", system_prompt="t", tools=[])
-        graph = step9_agent.build_graph(bot, [], main, InMemorySaver(), agent_llm=tutor)
+        graph = guarded.build_graph(bot, [], main, InMemorySaver(), agent_llm=tutor)
         config = {"configurable": {"thread_id": "model_bot:t1"}}
 
         async def turn():
@@ -61,12 +61,12 @@ class AgentModelTest(unittest.TestCase):
     def test_without_one_the_agent_uses_the_main_model(self):
         from langgraph.checkpoint.memory import InMemorySaver
 
-        from engine import step9_agent
+        from engine.agent import guarded
         from engine.bot_config import BotConfig
 
         main = Recording(responses=[AIMessage("from the main model")], schemas=[])
         bot = BotConfig(id="model_bot", name="t", description="t", system_prompt="t", tools=[])
-        graph = step9_agent.build_graph(bot, [], main, InMemorySaver())
+        graph = guarded.build_graph(bot, [], main, InMemorySaver())
         config = {"configurable": {"thread_id": "model_bot:t2"}}
 
         async def turn():

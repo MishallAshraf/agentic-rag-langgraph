@@ -78,23 +78,24 @@ async def live(label: str) -> None:
     from langchain_core.messages import AIMessage, HumanMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.profile import Profile, student_note
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
+    from engine.tutoring.profile import Profile, student_note
     from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot()
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
     messages = [json.loads(line) for line in SET.read_text(encoding="utf-8").splitlines()]
     rows, summary = [], {}
     for arm, profile in PROFILES.items():
         note = student_note(Profile(grade=profile[1], language=profile[0]) if profile else None)
         for m in messages:
             usage = NodeUsage()
-            config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
+            config = {**guarded_graph.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
             started = time.perf_counter()
             await graph.ainvoke({"messages": [HumanMessage(m["text"])], "student": note}, config)
             answer = (await graph.aget_state(config)).values["messages"][-1]

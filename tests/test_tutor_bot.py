@@ -14,9 +14,9 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 import tests._env  # noqa: F401  (before the engine reads its settings)
-from engine import api
-from engine.auth import AuthStore
+from engine.api import app as api
 from engine.bot_config import load_bot
+from engine.users.auth import AuthStore
 from lampus.bench.bench_tokens import CHECK_MATH_RULE, HINT_RULE, TUTOR_PROMPT
 from tests.test_auth import As
 

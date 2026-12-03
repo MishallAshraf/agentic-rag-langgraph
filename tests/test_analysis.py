@@ -17,11 +17,10 @@ from fastapi.testclient import TestClient  # noqa: E402
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage  # noqa: E402
 
 import tests._env  # noqa: E402, F401  (before api.py reads its settings)
-from engine import (
-    analysis,  # noqa: E402
-    api,  # noqa: E402
-)
-from engine.analysis import (  # noqa: E402
+from engine.api import app as api  # noqa: E402
+from engine.bot_config import ROOT  # noqa: E402
+from engine.quality import analysis  # noqa: E402
+from engine.quality.analysis import (  # noqa: E402
     Assignment,
     Mode,
     TaxonomyDraft,
@@ -33,8 +32,7 @@ from engine.analysis import (  # noqa: E402
     sample_profiles,
     trace_steps,
 )
-from engine.auth import AuthStore  # noqa: E402
-from engine.bot_config import ROOT  # noqa: E402
+from engine.users.auth import AuthStore  # noqa: E402
 
 WORK = ROOT / "data" / "test_analysis"
 DIMS = {"persona": ["regular", "tourist", "parent"], "intent": ["menu", "allergens", "booking", "refund"],

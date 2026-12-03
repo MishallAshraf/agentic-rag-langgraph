@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import tests._env  # noqa: E402, F401  (unique REDIS_PREFIX)
-from engine import shared  # noqa: E402
+from engine.storage import shared  # noqa: E402
 
 
 def run(coro):

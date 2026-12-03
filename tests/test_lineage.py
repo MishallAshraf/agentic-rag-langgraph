@@ -19,8 +19,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from langchain_core.documents import Document  # noqa: E402
 
 import tests._env  # noqa: E402, F401  (throwaway schema)
-from engine import lineage, vectorstore  # noqa: E402
-from engine.vectorstore import ROOT, VectorStore  # noqa: E402
+from engine.ingest import lineage  # noqa: E402
+from engine.storage import vectorstore
+from engine.storage.vectorstore import ROOT, VectorStore  # noqa: E402
 
 
 class FakeEmbeddings:

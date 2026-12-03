@@ -18,7 +18,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-ROOT = Path(__file__).resolve().parent.parent
+from engine import ROOT
+
 ID_PATTERN = re.compile(r"^[a-z][a-z0-9_]{2,39}$")
 COLOR_PATTERN = re.compile(r"^#[0-9a-fA-F]{6}$")
 AVATARS = {"bot", "owl", "book", "compass", "leaf", "spark", "shield", "chat"}
@@ -137,24 +138,24 @@ class BotConfig(BaseModel):
     tools: list[str]
     approval_required: list[str] = []
     # Lampus Phase 2, Step 13: summarise older turns when the agent's prompt would be bigger
-    # than this many real tokens. None: the engine default (step5_agent.SUMMARISE_ABOVE_TOKENS).
+    # than this many real tokens. None: the engine default (engine.agent.memory.SUMMARISE_ABOVE_TOKENS).
     summarise_above_tokens: int | None = Field(default=None, ge=1000)
     # Lampus Phase 2, Step 14: when the agent reasons before answering. always: every turn (the
     # model's default); hard_only: only when a small check finds the question hard; never.
     thinking: Literal["always", "hard_only", "never"] = "always"
     # Lampus Phase 2, Step 15: code searches the knowledge before the agent's first call, instead
-    # of the model deciding to (engine/search_first.py). Needs search_knowledge or
+    # of the model deciding to (engine/tutoring/search_first.py). Needs search_knowledge or
     # search_course_material in tools.
     search_first: bool = False
     # Lampus Phase 2, Step 15d: the agent's prompt is fitted to this many tokens (estimated, erring
-    # high) by engine/context.py: the system prompt and this turn always, then the student, the
+    # high) by engine/agent/context.py: the system prompt and this turn always, then the student, the
     # summary and earlier turns, newest first, while they fit. None: no limit (as before).
     context_budget_tokens: int | None = Field(default=None, ge=1000)
     # Lampus Phase 2, Step 15e: search results from earlier turns keep only their passages' headings
     # in the agent's prompt (the saved conversation keeps them whole); they can be searched again.
     trim_old_passages: bool = False
     # Lampus Phase 2, Step 16: a tutor's final reply is checked for the answer to the student's
-    # exercise, and rewritten as a hint if it gives it away (engine/hints.py).
+    # exercise, and rewritten as a hint if it gives it away (engine/tutoring/hints.py).
     hints_not_answers: bool = False
     # Step 7: fact-check final answers against the sources found in the same turn.
     verify_answers: bool = False

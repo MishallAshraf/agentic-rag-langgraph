@@ -25,7 +25,7 @@ import statistics
 import time
 from pathlib import Path
 
-from engine.retrieval import get_retriever
+from engine.search.retrieval import get_retriever
 from lampus.ingest_textbook import CHAPTERS, COLLECTION, FIXED_COLLECTION, fixed_ranges, pdf_pages
 from lampus.textbook import words
 

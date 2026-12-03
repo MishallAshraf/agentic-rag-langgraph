@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import tests._env  # noqa: E402, F401  (throwaway schema)
-from engine.vectorstore import VectorStore  # noqa: E402
+from engine.storage.vectorstore import VectorStore  # noqa: E402
 
 DIM = 384
 
@@ -56,7 +56,7 @@ class VectorStoreTest(unittest.TestCase):
         self.assertEqual(self.b.count(), 1)
 
     def test_searches_on_a_replica_and_falls_back_to_the_primary(self):
-        from engine import vectorstore
+        from engine.storage import vectorstore
         primary = self.a.similarity_search_by_vector(unit(1), k=3)
         # The "replica" here is the same database through the read pool: the results
         # must be the same as from the primary.

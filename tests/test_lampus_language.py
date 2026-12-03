@@ -15,9 +15,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from engine import search_graph  # noqa: E402
 from engine.bot_config import Knowledge  # noqa: E402
-from engine.search_graph import SearchArgs, make_search_tool, search_args  # noqa: E402
+from engine.search import graded as search_graph  # noqa: E402
+from engine.search.graded import SearchArgs, make_search_tool, search_args  # noqa: E402
 
 
 def query_description(tool) -> str:

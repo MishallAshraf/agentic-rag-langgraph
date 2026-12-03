@@ -17,7 +17,7 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from engine import webhooks  # noqa: E402
+from engine.api import webhooks  # noqa: E402
 
 SECRET = webhooks.new_secret()
 BODY = json.dumps({"type": "build.finished", "data": {"bot_id": "cafe"}}).encode()

@@ -21,8 +21,8 @@ from psycopg.conninfo import make_conninfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import tests._env  # noqa: E402, F401  (throwaway schema; QUOTA_TURNS_PER_DAY=3)
-from engine import auth  # noqa: E402
-from engine.auth import AuthStore  # noqa: E402
+from engine.users import auth  # noqa: E402
+from engine.users.auth import AuthStore  # noqa: E402
 
 PASSWORD = "concurrency-test-password"
 

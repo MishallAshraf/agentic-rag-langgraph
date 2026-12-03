@@ -8,7 +8,7 @@ on answers it hasn't seen. `live` runs 60 new tutor turns (the tutor on <name>, 
 bench_models.CANDIDATES; the checks on Haiku 5.5) through the guarded graph with the check on,
 and records every draft it sent back, with the sum it named, and the final answer.
 
-The default command uses engine/arithmetic.py on answers already written:
+The default command uses engine/tutoring/arithmetic.py on answers already written:
 
 - planted: the 34 answers of the Step 14a set (lampus/evals/fact_check_set.jsonl, synthetic).
   The model fact check missed both planted arithmetic slips there, with thinking on or off.
@@ -23,7 +23,7 @@ Writes lampus/bench/results/arithmetic.json.
 import json
 from pathlib import Path
 
-from engine.arithmetic import find_slips
+from engine.tutoring.arithmetic import find_slips
 
 HERE = Path(__file__).parent
 EVALS = HERE.parent / "evals"
@@ -101,10 +101,11 @@ async def live(name: str) -> None:
     from langchain_core.messages import AIMessage, HumanMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
     from lampus.bench.bench_models import CANDIDATES, only
     from lampus.bench.bench_retrieval import load
     from lampus.bench.bench_tokens import FILES, tutor_bot
@@ -128,13 +129,13 @@ async def live(name: str) -> None:
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot()
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver(),
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver(),
                                     agent_llm=only(CANDIDATES[name]))
     rows = []
     for lang, file in FILES.items():
         for q in load(file):
             usage, sent = NodeUsage(), SentBack()
-            config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage, sent]}
+            config = {**guarded_graph.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage, sent]}
             started = time.perf_counter()
             await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, config)
             answer = (await graph.aget_state(config)).values["messages"][-1]

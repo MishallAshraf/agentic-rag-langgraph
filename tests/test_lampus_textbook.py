@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from bs4 import BeautifulSoup  # noqa: E402
 
-from engine.step1_ingest import format_page  # noqa: E402
+from engine.ingest.loaders import format_page  # noqa: E402
 from lampus.textbook import PdfPages, answer_blocks, load_page, math_text, section_blocks  # noqa: E402
 
 

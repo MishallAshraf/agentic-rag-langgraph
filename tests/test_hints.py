@@ -11,8 +11,8 @@ from fractions import Fraction
 
 from langchain_core.messages import AIMessage
 
-from engine.hints import GivesAway, code_exercise, given, make_hint_check
-from engine.math_check import answer_given, answer_values, find_exercise
+from engine.tutoring.hints import GivesAway, code_exercise, given, make_hint_check
+from engine.tutoring.math_check import answer_given, answer_values, find_exercise
 
 
 class StandInLLM:

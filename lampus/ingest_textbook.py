@@ -3,7 +3,7 @@
     python -m lampus.ingest_textbook            # web text + printed pages, cut by the book's structure
     python -m lampus.ingest_textbook --fixed    # the engine's PDF loader and 1,000-character chunks (the "before")
 
-Uses the Step 6 lineage sync (engine/lineage.py): run it again and only edited
+Uses the Step 6 lineage sync (engine/ingest/lineage.py): run it again and only edited
 files are re-chunked, only changed chunks embedded. Download the book first:
 python -m lampus.textbooks.fetch
 """
@@ -15,10 +15,10 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
-from engine.ingest import chunk_id as engine_chunk_id
-from engine.lineage import sync
-from engine.step1_ingest import split_documents
-from engine.step6_ingest import load_pdf
+from engine.ingest.clean import load_pdf
+from engine.ingest.lineage import sync
+from engine.ingest.loaders import split_documents
+from engine.ingest.pipeline import chunk_id as engine_chunk_id
 from lampus.textbook import FOLDER, PDF, WEB, PdfPages, load_page
 
 COLLECTION = "prealgebra"

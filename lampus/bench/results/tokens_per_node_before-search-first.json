@@ -1,0 +1,2434 @@
+{
+  "bot": {
+    "knowledge": {
+      "folder": "lampus",
+      "collection": "prealgebra",
+      "subject": "the textbook Prealgebra 2e (fractions, decimals, percents)",
+      "language": "English"
+    },
+    "system_prompt": "You are a math tutor for school students in Pakistan, teaching from the textbook Prealgebra 2e.\n- For any math question, call search_knowledge with the student's question and a short search query before answering.\n- Answer from what the search returns, and cite the page like (Prealgebra 2e, page 123).\n- Reply in the language the student wrote in: Roman Urdu if they wrote Roman Urdu.\n- Keep it short: a step-by-step explanation a student can follow.",
+    "search_first": false,
+    "verify_answers": true
+  },
+  "languages": {
+    "english": {
+      "turns": 30,
+      "tokens_per_turn_median": 9281.5,
+      "page_found": 23,
+      "searches": 31,
+      "seconds_per_turn_median": 15.4,
+      "nodes": {
+        "agent": {
+          "calls": 72,
+          "input": 101763,
+          "output": 18537,
+          "reasoning": 4411,
+          "seconds": 167.0,
+          "share_of_tokens_pct": 42.2
+        },
+        "check_answer": {
+          "calls": 30,
+          "input": 49496,
+          "output": 17240,
+          "reasoning": 14685,
+          "seconds": 135.7,
+          "share_of_tokens_pct": 23.4
+        },
+        "grade": {
+          "calls": 36,
+          "input": 63810,
+          "output": 2763,
+          "reasoning": 1442,
+          "seconds": 72.4,
+          "share_of_tokens_pct": 23.3
+        },
+        "guard_input": {
+          "calls": 30,
+          "input": 30416,
+          "output": 1297,
+          "reasoning": 0,
+          "seconds": 61.5,
+          "share_of_tokens_pct": 11.1
+        }
+      },
+      "per_turn": [
+        {
+          "id": "q01",
+          "seconds": 20.1,
+          "tokens": 12003,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 5412,
+              "output": 523,
+              "reasoning": 216,
+              "seconds": 6.72
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1865,
+              "output": 554,
+              "reasoning": 441,
+              "seconds": 3.92
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2554,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 2.27
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1017,
+              "output": 45,
+              "reasoning": 0,
+              "seconds": 2.98
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 265
+        },
+        {
+          "id": "q02",
+          "seconds": 13.8,
+          "tokens": 6910,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2152,
+              "output": 464,
+              "reasoning": 80,
+              "seconds": 4.64
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1185,
+              "output": 476,
+              "reasoning": 460,
+              "seconds": 3.67
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1540,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 2.04
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1016,
+              "output": 47,
+              "reasoning": 0,
+              "seconds": 2.87
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 365
+        },
+        {
+          "id": "q03",
+          "seconds": 16.6,
+          "tokens": 8741,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2562,
+              "output": 564,
+              "reasoning": 86,
+              "seconds": 4.71
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1663,
+              "output": 660,
+              "reasoning": 644,
+              "seconds": 4.46
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2000,
+              "output": 235,
+              "reasoning": 205,
+              "seconds": 4.41
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1017,
+              "output": 40,
+              "reasoning": 0,
+              "seconds": 1.69
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 453
+        },
+        {
+          "id": "q04",
+          "seconds": 25.2,
+          "tokens": 13849,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2877,
+              "output": 705,
+              "reasoning": 121,
+              "seconds": 5.47
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2096,
+              "output": 1066,
+              "reasoning": 1050,
+              "seconds": 6.47
+            },
+            "grade": {
+              "calls": 3,
+              "input": 5562,
+              "output": 484,
+              "reasoning": 294,
+              "seconds": 6.79
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1018,
+              "output": 41,
+              "reasoning": 0,
+              "seconds": 2.13
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 601
+        },
+        {
+          "id": "q05",
+          "seconds": 12.9,
+          "tokens": 9210,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 3132,
+              "output": 376,
+              "reasoning": 44,
+              "seconds": 4.03
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2113,
+              "output": 505,
+              "reasoning": 489,
+              "seconds": 3.64
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1994,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 2.12
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1014,
+              "output": 40,
+              "reasoning": 0,
+              "seconds": 1.9
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 275
+        },
+        {
+          "id": "q06",
+          "seconds": 12.6,
+          "tokens": 8762,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2946,
+              "output": 497,
+              "reasoning": 45,
+              "seconds": 4.39
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2093,
+              "output": 303,
+              "reasoning": 287,
+              "seconds": 2.9
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1831,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.53
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1007,
+              "output": 49,
+              "reasoning": 0,
+              "seconds": 2.43
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 412
+        },
+        {
+          "id": "q07",
+          "seconds": 18.2,
+          "tokens": 10126,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4341,
+              "output": 954,
+              "reasoning": 284,
+              "seconds": 7.63
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1503,
+              "output": 942,
+              "reasoning": 688,
+              "seconds": 5.42
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1299,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 2.19
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1007,
+              "output": 44,
+              "reasoning": 0,
+              "seconds": 1.75
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 536
+        },
+        {
+          "id": "q08",
+          "seconds": 11.9,
+          "tokens": 8409,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2870,
+              "output": 398,
+              "reasoning": 45,
+              "seconds": 4.03
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1875,
+              "output": 344,
+              "reasoning": 328,
+              "seconds": 3.22
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1825,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.3
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1015,
+              "output": 49,
+              "reasoning": 0,
+              "seconds": 2.07
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 279
+        },
+        {
+          "id": "q09",
+          "seconds": 15.8,
+          "tokens": 9456,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4196,
+              "output": 684,
+              "reasoning": 138,
+              "seconds": 6.73
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1360,
+              "output": 737,
+              "reasoning": 556,
+              "seconds": 4.66
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1391,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.56
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1014,
+              "output": 44,
+              "reasoning": 0,
+              "seconds": 1.84
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 341
+        },
+        {
+          "id": "q10",
+          "seconds": 18.0,
+          "tokens": 9894,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4213,
+              "output": 1204,
+              "reasoning": 479,
+              "seconds": 8.87
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1439,
+              "output": 687,
+              "reasoning": 501,
+              "seconds": 4.08
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1260,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.55
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1011,
+              "output": 44,
+              "reasoning": 0,
+              "seconds": 2.35
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 688
+        },
+        {
+          "id": "q11",
+          "seconds": 22.4,
+          "tokens": 10952,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 3830,
+              "output": 1151,
+              "reasoning": 458,
+              "seconds": 9.09
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1209,
+              "output": 766,
+              "reasoning": 423,
+              "seconds": 4.37
+            },
+            "grade": {
+              "calls": 2,
+              "input": 2629,
+              "output": 309,
+              "reasoning": 228,
+              "seconds": 4.3
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1009,
+              "output": 49,
+              "reasoning": 0,
+              "seconds": 1.75
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 549
+        },
+        {
+          "id": "q12",
+          "seconds": 17.1,
+          "tokens": 9389,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2248,
+              "output": 417,
+              "reasoning": 19,
+              "seconds": 4.7
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1311,
+              "output": 633,
+              "reasoning": 617,
+              "seconds": 4.48
+            },
+            "grade": {
+              "calls": 2,
+              "input": 3644,
+              "output": 85,
+              "reasoning": 0,
+              "seconds": 3.64
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1011,
+              "output": 40,
+              "reasoning": 0,
+              "seconds": 1.84
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 321
+        },
+        {
+          "id": "q13",
+          "seconds": 11.5,
+          "tokens": 6616,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2258,
+              "output": 438,
+              "reasoning": 29,
+              "seconds": 4.07
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1288,
+              "output": 191,
+              "reasoning": 175,
+              "seconds": 2.18
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1345,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.88
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1022,
+              "output": 44,
+              "reasoning": 0,
+              "seconds": 1.78
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 331
+        },
+        {
+          "id": "q14",
+          "seconds": 26.5,
+          "tokens": 17883,
+          "nodes": {
+            "agent": {
+              "calls": 4,
+              "input": 6645,
+              "output": 952,
+              "reasoning": 365,
+              "seconds": 8.66
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1131,
+              "output": 657,
+              "reasoning": 413,
+              "seconds": 4.94
+            },
+            "grade": {
+              "calls": 3,
+              "input": 7183,
+              "output": 261,
+              "reasoning": 139,
+              "seconds": 6.47
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1016,
+              "output": 38,
+              "reasoning": 0,
+              "seconds": 1.75
+            }
+          },
+          "guard": "ok",
+          "searches": 2,
+          "page_found": true,
+          "answer_tokens": 213
+        },
+        {
+          "id": "q15",
+          "seconds": 14.6,
+          "tokens": 7781,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2442,
+              "output": 462,
+              "reasoning": 60,
+              "seconds": 4.54
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1486,
+              "output": 766,
+              "reasoning": 750,
+              "seconds": 5.17
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1449,
+              "output": 111,
+              "reasoning": 81,
+              "seconds": 2.2
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1016,
+              "output": 49,
+              "reasoning": 0,
+              "seconds": 1.76
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 339
+        },
+        {
+          "id": "q16",
+          "seconds": 12.4,
+          "tokens": 8504,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2880,
+              "output": 449,
+              "reasoning": 56,
+              "seconds": 4.19
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1918,
+              "output": 425,
+              "reasoning": 409,
+              "seconds": 3.81
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1740,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.58
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1016,
+              "output": 40,
+              "reasoning": 0,
+              "seconds": 1.85
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 348
+        },
+        {
+          "id": "q17",
+          "seconds": 18.5,
+          "tokens": 8774,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 3655,
+              "output": 988,
+              "reasoning": 326,
+              "seconds": 8.06
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1229,
+              "output": 774,
+              "reasoning": 634,
+              "seconds": 5.06
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1050,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 2.03
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1013,
+              "output": 35,
+              "reasoning": 0,
+              "seconds": 1.84
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 477
+        },
+        {
+          "id": "q18",
+          "seconds": 15.9,
+          "tokens": 7348,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2315,
+              "output": 401,
+              "reasoning": 28,
+              "seconds": 3.94
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1377,
+              "output": 626,
+              "reasoning": 610,
+              "seconds": 6.0
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1541,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 2.08
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1008,
+              "output": 50,
+              "reasoning": 0,
+              "seconds": 2.63
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 314
+        },
+        {
+          "id": "q19",
+          "seconds": 22.0,
+          "tokens": 9437,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 3182,
+              "output": 430,
+              "reasoning": 50,
+              "seconds": 4.1
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2248,
+              "output": 427,
+              "reasoning": 411,
+              "seconds": 12.96
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2063,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.84
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1009,
+              "output": 42,
+              "reasoning": 0,
+              "seconds": 1.92
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 322
+        },
+        {
+          "id": "q20",
+          "seconds": 17.5,
+          "tokens": 10740,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4768,
+              "output": 943,
+              "reasoning": 197,
+              "seconds": 7.36
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1730,
+              "output": 690,
+              "reasoning": 479,
+              "seconds": 5.25
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1524,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.9
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1011,
+              "output": 38,
+              "reasoning": 0,
+              "seconds": 1.7
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 511
+        },
+        {
+          "id": "q21",
+          "seconds": 13.3,
+          "tokens": 9046,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2963,
+              "output": 615,
+              "reasoning": 31,
+              "seconds": 4.8
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2204,
+              "output": 338,
+              "reasoning": 322,
+              "seconds": 2.94
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1829,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.43
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1014,
+              "output": 47,
+              "reasoning": 0,
+              "seconds": 2.79
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 518
+        },
+        {
+          "id": "q22",
+          "seconds": 13.2,
+          "tokens": 9838,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 3210,
+              "output": 407,
+              "reasoning": 48,
+              "seconds": 3.93
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2257,
+              "output": 564,
+              "reasoning": 548,
+              "seconds": 4.08
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2195,
+              "output": 151,
+              "reasoning": 121,
+              "seconds": 2.3
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1008,
+              "output": 46,
+              "reasoning": 0,
+              "seconds": 1.81
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 292
+        },
+        {
+          "id": "q23",
+          "seconds": 14.8,
+          "tokens": 8530,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2658,
+              "output": 329,
+              "reasoning": 56,
+              "seconds": 3.7
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1538,
+              "output": 588,
+              "reasoning": 572,
+              "seconds": 4.01
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2101,
+              "output": 251,
+              "reasoning": 223,
+              "seconds": 3.32
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1024,
+              "output": 41,
+              "reasoning": 0,
+              "seconds": 2.34
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 217
+        },
+        {
+          "id": "q24",
+          "seconds": 11.9,
+          "tokens": 8606,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2905,
+              "output": 454,
+              "reasoning": 37,
+              "seconds": 4.27
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1947,
+              "output": 442,
+              "reasoning": 426,
+              "seconds": 3.16
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1755,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.46
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1021,
+              "output": 46,
+              "reasoning": 0,
+              "seconds": 1.86
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 348
+        },
+        {
+          "id": "q25",
+          "seconds": 17.1,
+          "tokens": 9396,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 3895,
+              "output": 884,
+              "reasoning": 272,
+              "seconds": 7.46
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1241,
+              "output": 709,
+              "reasoning": 455,
+              "seconds": 5.16
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1590,
+              "output": 28,
+              "reasoning": 0,
+              "seconds": 1.55
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1011,
+              "output": 38,
+              "reasoning": 0,
+              "seconds": 1.78
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 490
+        },
+        {
+          "id": "q26",
+          "seconds": 15.0,
+          "tokens": 9353,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4060,
+              "output": 648,
+              "reasoning": 289,
+              "seconds": 6.33
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1215,
+              "output": 647,
+              "reasoning": 490,
+              "seconds": 4.57
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1702,
+              "output": 28,
+              "reasoning": 0,
+              "seconds": 1.51
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1011,
+              "output": 42,
+              "reasoning": 0,
+              "seconds": 1.69
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 368
+        },
+        {
+          "id": "q27",
+          "seconds": 18.2,
+          "tokens": 11212,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4855,
+              "output": 1054,
+              "reasoning": 333,
+              "seconds": 8.54
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1787,
+              "output": 720,
+              "reasoning": 552,
+              "seconds": 5.19
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1709,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.44
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1015,
+              "output": 39,
+              "reasoning": 0,
+              "seconds": 1.82
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 541
+        },
+        {
+          "id": "q28",
+          "seconds": 12.7,
+          "tokens": 8662,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2942,
+              "output": 489,
+              "reasoning": 146,
+              "seconds": 4.45
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1933,
+              "output": 344,
+              "reasoning": 328,
+              "seconds": 3.31
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1857,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.49
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1015,
+              "output": 49,
+              "reasoning": 0,
+              "seconds": 2.02
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 361
+        },
+        {
+          "id": "q29",
+          "seconds": 14.1,
+          "tokens": 9412,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 3156,
+              "output": 374,
+              "reasoning": 54,
+              "seconds": 3.84
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2107,
+              "output": 458,
+              "reasoning": 442,
+              "seconds": 3.87
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2068,
+              "output": 184,
+              "reasoning": 151,
+              "seconds": 2.45
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1021,
+              "output": 44,
+              "reasoning": 0,
+              "seconds": 2.01
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 271
+        },
+        {
+          "id": "q30",
+          "seconds": 11.9,
+          "tokens": 6483,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2195,
+              "output": 283,
+              "reasoning": 19,
+              "seconds": 3.79
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1148,
+              "output": 201,
+              "reasoning": 185,
+              "seconds": 2.73
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1580,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.75
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1009,
+              "output": 37,
+              "reasoning": 0,
+              "seconds": 2.53
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 197
+        }
+      ]
+    },
+    "roman_urdu": {
+      "turns": 30,
+      "tokens_per_turn_median": 8662.5,
+      "page_found": 23,
+      "searches": 32,
+      "seconds_per_turn_median": 14.8,
+      "nodes": {
+        "agent": {
+          "calls": 73,
+          "input": 106058,
+          "output": 25564,
+          "reasoning": 7587,
+          "seconds": 214.4,
+          "share_of_tokens_pct": 43.4
+        },
+        "grade": {
+          "calls": 39,
+          "input": 71825,
+          "output": 3853,
+          "reasoning": 2261,
+          "seconds": 81.8,
+          "share_of_tokens_pct": 24.9
+        },
+        "check_answer": {
+          "calls": 29,
+          "input": 47880,
+          "output": 15818,
+          "reasoning": 13464,
+          "seconds": 120.7,
+          "share_of_tokens_pct": 21.0
+        },
+        "guard_input": {
+          "calls": 30,
+          "input": 30600,
+          "output": 1890,
+          "reasoning": 384,
+          "seconds": 64.6,
+          "share_of_tokens_pct": 10.7
+        }
+      },
+      "per_turn": [
+        {
+          "id": "q01",
+          "seconds": 12.0,
+          "tokens": 7576,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2367,
+              "output": 415,
+              "reasoning": 90,
+              "seconds": 4.31
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1278,
+              "output": 124,
+              "reasoning": 108,
+              "seconds": 2.25
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2160,
+              "output": 157,
+              "reasoning": 130,
+              "seconds": 2.09
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1028,
+              "output": 47,
+              "reasoning": 0,
+              "seconds": 1.86
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 249
+        },
+        {
+          "id": "q02",
+          "seconds": 11.4,
+          "tokens": 6582,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2158,
+              "output": 369,
+              "reasoning": 45,
+              "seconds": 4.06
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1122,
+              "output": 290,
+              "reasoning": 274,
+              "seconds": 2.71
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1542,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.95
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1018,
+              "output": 53,
+              "reasoning": 0,
+              "seconds": 2.13
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 268
+        },
+        {
+          "id": "q03",
+          "seconds": 20.0,
+          "tokens": 11593,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4987,
+              "output": 1563,
+              "reasoning": 505,
+              "seconds": 11.23
+            },
+            "grade": {
+              "calls": 2,
+              "input": 3860,
+              "output": 111,
+              "reasoning": 0,
+              "seconds": 2.92
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1020,
+              "output": 52,
+              "reasoning": 0,
+              "seconds": 2.47
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 825
+        },
+        {
+          "id": "q04",
+          "seconds": 47.5,
+          "tokens": 29180,
+          "nodes": {
+            "agent": {
+              "calls": 4,
+              "input": 8505,
+              "output": 2003,
+              "reasoning": 540,
+              "seconds": 15.24
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2074,
+              "output": 1042,
+              "reasoning": 814,
+              "seconds": 6.91
+            },
+            "grade": {
+              "calls": 6,
+              "input": 13496,
+              "output": 974,
+              "reasoning": 560,
+              "seconds": 14.44
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1036,
+              "output": 50,
+              "reasoning": 0,
+              "seconds": 2.22
+            }
+          },
+          "guard": "ok",
+          "searches": 2,
+          "page_found": true,
+          "answer_tokens": 754
+        },
+        {
+          "id": "q05",
+          "seconds": 14.5,
+          "tokens": 8367,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2663,
+              "output": 438,
+              "reasoning": 106,
+              "seconds": 5.08
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1603,
+              "output": 547,
+              "reasoning": 531,
+              "seconds": 4.39
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2011,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.99
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1020,
+              "output": 52,
+              "reasoning": 0,
+              "seconds": 1.68
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 290
+        },
+        {
+          "id": "q06",
+          "seconds": 12.3,
+          "tokens": 8986,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2960,
+              "output": 573,
+              "reasoning": 62,
+              "seconds": 4.88
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2149,
+              "output": 316,
+              "reasoning": 300,
+              "seconds": 2.71
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1836,
+              "output": 32,
+              "reasoning": 0,
+              "seconds": 1.63
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1010,
+              "output": 110,
+              "reasoning": 61,
+              "seconds": 2.02
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 455
+        },
+        {
+          "id": "q07",
+          "seconds": 19.4,
+          "tokens": 10347,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4189,
+              "output": 1356,
+              "reasoning": 458,
+              "seconds": 9.92
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1495,
+              "output": 888,
+              "reasoning": 676,
+              "seconds": 5.54
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1334,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.43
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1009,
+              "output": 43,
+              "reasoning": 0,
+              "seconds": 1.95
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 772
+        },
+        {
+          "id": "q08",
+          "seconds": 12.5,
+          "tokens": 7793,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2581,
+              "output": 416,
+              "reasoning": 72,
+              "seconds": 4.82
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1575,
+              "output": 299,
+              "reasoning": 283,
+              "seconds": 2.74
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1823,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.77
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1018,
+              "output": 51,
+              "reasoning": 0,
+              "seconds": 1.92
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 276
+        },
+        {
+          "id": "q09",
+          "seconds": 12.5,
+          "tokens": 7236,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2429,
+              "output": 527,
+              "reasoning": 118,
+              "seconds": 4.79
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1426,
+              "output": 323,
+              "reasoning": 307,
+              "seconds": 3.27
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1416,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.85
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1025,
+              "output": 57,
+              "reasoning": 0,
+              "seconds": 1.73
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 362
+        },
+        {
+          "id": "q10",
+          "seconds": 25.4,
+          "tokens": 15276,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 3034,
+              "output": 581,
+              "reasoning": 38,
+              "seconds": 4.96
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2218,
+              "output": 744,
+              "reasoning": 728,
+              "seconds": 4.59
+            },
+            "grade": {
+              "calls": 3,
+              "input": 6752,
+              "output": 887,
+              "reasoning": 711,
+              "seconds": 9.33
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1018,
+              "output": 42,
+              "reasoning": 0,
+              "seconds": 1.96
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 480
+        },
+        {
+          "id": "q11",
+          "seconds": 26.4,
+          "tokens": 12543,
+          "nodes": {
+            "agent": {
+              "calls": 4,
+              "input": 5382,
+              "output": 1443,
+              "reasoning": 470,
+              "seconds": 11.18
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1217,
+              "output": 641,
+              "reasoning": 438,
+              "seconds": 4.29
+            },
+            "grade": {
+              "calls": 2,
+              "input": 2379,
+              "output": 410,
+              "reasoning": 347,
+              "seconds": 6.17
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1015,
+              "output": 56,
+              "reasoning": 0,
+              "seconds": 2.47
+            }
+          },
+          "guard": "ok",
+          "searches": 2,
+          "page_found": true,
+          "answer_tokens": 475
+        },
+        {
+          "id": "q12",
+          "seconds": 14.4,
+          "tokens": 7084,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2233,
+              "output": 317,
+              "reasoning": 24,
+              "seconds": 3.96
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1171,
+              "output": 555,
+              "reasoning": 539,
+              "seconds": 4.59
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1717,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.47
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1017,
+              "output": 44,
+              "reasoning": 0,
+              "seconds": 2.69
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 217
+        },
+        {
+          "id": "q13",
+          "seconds": 12.8,
+          "tokens": 6520,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2266,
+              "output": 432,
+              "reasoning": 106,
+              "seconds": 4.52
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1206,
+              "output": 164,
+              "reasoning": 148,
+              "seconds": 2.49
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1343,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.87
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1027,
+              "output": 52,
+              "reasoning": 0,
+              "seconds": 3.17
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 248
+        },
+        {
+          "id": "q14",
+          "seconds": 15.1,
+          "tokens": 8342,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2214,
+              "output": 528,
+              "reasoning": 170,
+              "seconds": 4.8
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1181,
+              "output": 919,
+              "reasoning": 903,
+              "seconds": 5.5
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2407,
+              "output": 27,
+              "reasoning": 0,
+              "seconds": 1.57
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1018,
+              "output": 48,
+              "reasoning": 0,
+              "seconds": 1.77
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 346
+        },
+        {
+          "id": "q15",
+          "seconds": 22.9,
+          "tokens": 11161,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 4307,
+              "output": 1633,
+              "reasoning": 607,
+              "seconds": 11.89
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1606,
+              "output": 918,
+              "reasoning": 761,
+              "seconds": 6.1
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1451,
+              "output": 171,
+              "reasoning": 141,
+              "seconds": 2.2
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1020,
+              "output": 55,
+              "reasoning": 0,
+              "seconds": 1.71
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 1042
+        },
+        {
+          "id": "q16",
+          "seconds": 25.9,
+          "tokens": 13215,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 5656,
+              "output": 1396,
+              "reasoning": 502,
+              "seconds": 11.08
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2121,
+              "output": 966,
+              "reasoning": 791,
+              "seconds": 10.33
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1968,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.79
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1019,
+              "output": 53,
+              "reasoning": 0,
+              "seconds": 1.68
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 866
+        },
+        {
+          "id": "q17",
+          "seconds": 19.1,
+          "tokens": 8644,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 3488,
+              "output": 1283,
+              "reasoning": 356,
+              "seconds": 10.45
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1183,
+              "output": 449,
+              "reasoning": 274,
+              "seconds": 3.45
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1050,
+              "output": 122,
+              "reasoning": 92,
+              "seconds": 2.04
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1021,
+              "output": 48,
+              "reasoning": 0,
+              "seconds": 1.76
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 665
+        },
+        {
+          "id": "q18",
+          "seconds": 13.8,
+          "tokens": 7392,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2321,
+              "output": 460,
+              "reasoning": 66,
+              "seconds": 4.8
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1396,
+              "output": 589,
+              "reasoning": 573,
+              "seconds": 3.75
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1541,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.83
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1011,
+              "output": 44,
+              "reasoning": 0,
+              "seconds": 2.19
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 345
+        },
+        {
+          "id": "q19",
+          "seconds": 13.9,
+          "tokens": 9684,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 3208,
+              "output": 553,
+              "reasoning": 130,
+              "seconds": 5.14
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2275,
+              "output": 460,
+              "reasoning": 444,
+              "seconds": 3.31
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2079,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.71
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1014,
+              "output": 59,
+              "reasoning": 0,
+              "seconds": 2.55
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 395
+        },
+        {
+          "id": "q20",
+          "seconds": 13.0,
+          "tokens": 7660,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2622,
+              "output": 498,
+              "reasoning": 80,
+              "seconds": 4.82
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1687,
+              "output": 258,
+              "reasoning": 242,
+              "seconds": 2.61
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1495,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.84
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1012,
+              "output": 52,
+              "reasoning": 0,
+              "seconds": 1.75
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 340
+        },
+        {
+          "id": "q21",
+          "seconds": 13.1,
+          "tokens": 8805,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2959,
+              "output": 601,
+              "reasoning": 103,
+              "seconds": 5.3
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2119,
+              "output": 200,
+              "reasoning": 184,
+              "seconds": 2.16
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1823,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.78
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1017,
+              "output": 50,
+              "reasoning": 0,
+              "seconds": 2.06
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": false,
+          "answer_tokens": 458
+        },
+        {
+          "id": "q22",
+          "seconds": 12.4,
+          "tokens": 7353,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2174,
+              "output": 456,
+              "reasoning": 68,
+              "seconds": 4.83
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1194,
+              "output": 157,
+              "reasoning": 141,
+              "seconds": 2.08
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2213,
+              "output": 26,
+              "reasoning": 0,
+              "seconds": 2.08
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1018,
+              "output": 115,
+              "reasoning": 69,
+              "seconds": 2.34
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 310
+        },
+        {
+          "id": "q23",
+          "seconds": 22.2,
+          "tokens": 12848,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 5448,
+              "output": 1610,
+              "reasoning": 893,
+              "seconds": 11.7
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1977,
+              "output": 818,
+              "reasoning": 610,
+              "seconds": 4.97
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1822,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.52
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1038,
+              "output": 99,
+              "reasoning": 52,
+              "seconds": 2.64
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 1079
+        },
+        {
+          "id": "q24",
+          "seconds": 13.5,
+          "tokens": 8681,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2932,
+              "output": 557,
+              "reasoning": 103,
+              "seconds": 5.12
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1978,
+              "output": 326,
+              "reasoning": 310,
+              "seconds": 2.68
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1761,
+              "output": 36,
+              "reasoning": 0,
+              "seconds": 1.63
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1031,
+              "output": 60,
+              "reasoning": 0,
+              "seconds": 2.89
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 380
+        },
+        {
+          "id": "q25",
+          "seconds": 20.6,
+          "tokens": 10115,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 3848,
+              "output": 1299,
+              "reasoning": 411,
+              "seconds": 10.09
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1366,
+              "output": 918,
+              "reasoning": 720,
+              "seconds": 6.23
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1590,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 1.51
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1014,
+              "output": 50,
+              "reasoning": 0,
+              "seconds": 1.69
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 718
+        },
+        {
+          "id": "q26",
+          "seconds": 15.5,
+          "tokens": 7575,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2353,
+              "output": 450,
+              "reasoning": 164,
+              "seconds": 4.61
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1269,
+              "output": 487,
+              "reasoning": 471,
+              "seconds": 3.73
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1721,
+              "output": 30,
+              "reasoning": 0,
+              "seconds": 2.37
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1015,
+              "output": 250,
+              "reasoning": 202,
+              "seconds": 2.81
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 280
+        },
+        {
+          "id": "q27",
+          "seconds": 16.1,
+          "tokens": 8604,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2803,
+              "output": 607,
+              "reasoning": 115,
+              "seconds": 5.85
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1913,
+              "output": 515,
+              "reasoning": 499,
+              "seconds": 3.64
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1659,
+              "output": 32,
+              "reasoning": 0,
+              "seconds": 1.9
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1022,
+              "output": 53,
+              "reasoning": 0,
+              "seconds": 2.41
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 458
+        },
+        {
+          "id": "q28",
+          "seconds": 21.9,
+          "tokens": 13058,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 5385,
+              "output": 1580,
+              "reasoning": 673,
+              "seconds": 11.03
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2138,
+              "output": 996,
+              "reasoning": 762,
+              "seconds": 6.0
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1855,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.67
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1024,
+              "output": 47,
+              "reasoning": 0,
+              "seconds": 1.79
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 877
+        },
+        {
+          "id": "q29",
+          "seconds": 22.4,
+          "tokens": 13760,
+          "nodes": {
+            "agent": {
+              "calls": 3,
+              "input": 5996,
+              "output": 1175,
+              "reasoning": 455,
+              "seconds": 9.44
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 2285,
+              "output": 766,
+              "reasoning": 506,
+              "seconds": 5.39
+            },
+            "grade": {
+              "calls": 1,
+              "input": 2139,
+              "output": 313,
+              "reasoning": 280,
+              "seconds": 3.71
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1034,
+              "output": 52,
+              "reasoning": 0,
+              "seconds": 2.17
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 630
+        },
+        {
+          "id": "q30",
+          "seconds": 11.9,
+          "tokens": 7508,
+          "nodes": {
+            "agent": {
+              "calls": 2,
+              "input": 2590,
+              "output": 445,
+              "reasoning": 57,
+              "seconds": 4.49
+            },
+            "check_answer": {
+              "calls": 1,
+              "input": 1658,
+              "output": 143,
+              "reasoning": 127,
+              "seconds": 2.24
+            },
+            "grade": {
+              "calls": 1,
+              "input": 1582,
+              "output": 33,
+              "reasoning": 0,
+              "seconds": 1.7
+            },
+            "guard_input": {
+              "calls": 1,
+              "input": 1011,
+              "output": 46,
+              "reasoning": 0,
+              "seconds": 2.15
+            }
+          },
+          "guard": "ok",
+          "searches": 1,
+          "page_found": true,
+          "answer_tokens": 299
+        }
+      ]
+    }
+  }
+}

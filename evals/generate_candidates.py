@@ -19,9 +19,8 @@ import random
 
 import yaml
 from common import CANDIDATES_FILE, get_judge_llm, load_cases
-from pydantic import BaseModel, Field
-
 from langchain_core.messages import HumanMessage, SystemMessage  # noqa: E402
+from pydantic import BaseModel, Field
 
 PROMPT = """You write test questions for a study assistant that answers from course material on counselling and psychotherapy.
 Given one passage, write a question a student might really ask that the passage answers.
@@ -43,7 +42,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
-    from engine.retrieval import get_retriever
+    from engine.search.retrieval import get_retriever
 
     existing = yaml.safe_load(CANDIDATES_FILE.read_text(encoding="utf-8")) if CANDIDATES_FILE.exists() else []
     existing = existing or []

@@ -1,10 +1,10 @@
 # Local services for the engine (Lampus Phase 1). Run in a Codespace or anywhere with Docker:
 #
 #   docker compose up -d db redis  # Postgres on localhost:5432, Redis on localhost:6379
-#   python -m engine.api           # the API, using DATABASE_URL from .env (or the default below)
+#   python -m engine.api.app           # the API, using DATABASE_URL from .env (or the default below)
 #
 # Scaled out (Phase 1, Step 9): nginx on port 8000 in front of API copies on 8001-8003,
-# and a read replica of Postgres on 5433. loadtest/start_copies.sh starts them with the copies:
+# and a read replica of Postgres on 5433. bench/start_copies.sh starts them with the copies:
 #
 #   docker compose --profile scale up -d nginx db-replica
 

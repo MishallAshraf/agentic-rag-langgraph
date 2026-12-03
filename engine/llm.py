@@ -10,7 +10,7 @@ Settings come from the .env file (see .env.example):
     OPENROUTER_MODEL     optional, defaults to DEFAULT_MODEL
     OPENROUTER_FALLBACK_MODELS  optional, comma-separated; "none" turns fallback off
     LLM_BASE_URL         optional, another OpenAI-compatible server instead of OpenRouter
-                         (the load tests point it at loadtest/mock_llm.py, a fake model)
+                         (the load tests point it at bench/mock_llm.py, a fake model)
 """
 
 import os
@@ -33,13 +33,57 @@ DEFAULT_FALLBACK_MODELS = "openai/gpt-4o-mini"
 
 load_dotenv()
 
+# Gemini 3 and newer reject a tool call in the current turn that lacks the model's "thought signature"
+# (a 400). Google's documented value for calls the model didn't make, such as the search that code
+# writes first (Step 15b): https://aistudio.google.com/docs/thought-signatures?generate-content=true#openai
+GEMINI_HOST = "generativelanguage.googleapis.com"
+UNSIGNED_CALL = {"google": {"thought_signature": "skip_thought_signature_validator"}}
+_SIGNATURES = "tool_call_extra_content"  # where a reply's signatures are kept, by tool call id
 
-def get_llm(temperature: float = 0, model: str | None = None) -> ChatOpenAI:
-    api_key = os.getenv("OPENROUTER_API_KEY")
+
+class GeminiChat(ChatOpenAI):
+    """ChatOpenAI for Gemini's OpenAI-compatible endpoint. It keeps the signature Gemini puts on a
+    tool call (extra_content, which ChatOpenAI drops) and sends it back with that call, as Gemini
+    requires; a call with none gets UNSIGNED_CALL. Found in Lampus Phase 2, Step 15d, when the
+    benchmarks moved to Gemini's free tier. Streamed replies keep no signature (UNSIGNED_CALL is used),
+    which Google says may make the model's tool use worse."""
+
+    def _create_chat_result(self, response, generation_info=None):
+        result = super()._create_chat_result(response, generation_info)
+        raw = response if isinstance(response, dict) else response.model_dump()
+        for generation, choice in zip(result.generations, raw.get("choices", []), strict=False):
+            signed = {c["id"]: c["extra_content"] for c in (choice.get("message") or {}).get("tool_calls") or []
+                      if c.get("extra_content")}
+            if signed:
+                generation.message.additional_kwargs[_SIGNATURES] = signed
+        return result
+
+    def _get_request_payload(self, input_, *, stop=None, **kwargs):
+        payload = super()._get_request_payload(input_, stop=stop, **kwargs)
+        signed = {}
+        for message in self._convert_input(input_).to_messages():
+            signed |= message.additional_kwargs.get(_SIGNATURES, {})
+        for message in payload.get("messages", []):
+            calls = message.get("tool_calls") or []
+            if calls and not any(c["id"] in signed for c in calls):
+                calls[0]["extra_content"] = UNSIGNED_CALL  # only the first of parallel calls carries one
+            for call in calls:
+                if call["id"] in signed:
+                    call["extra_content"] = signed[call["id"]]
+        return payload
+
+
+def get_llm(temperature: float = 0, model: str | None = None, reasoning: dict | None = None) -> ChatOpenAI:
+    """reasoning: OpenRouter's reasoning setting, passed as is, e.g. {"enabled": False} or
+    {"max_tokens": 200}. None leaves the model's default: Claude Haiku 5.5 thinks before
+    answering, which Step 13 found was most of the fact check's output (Lampus Phase 2, Step 14)."""
+    # LLM_API_KEY is for another server (LLM_BASE_URL); OpenRouter's key stays the default.
+    api_key = os.getenv("LLM_API_KEY") or os.getenv("OPENROUTER_API_KEY")
     if not api_key:
         raise SystemExit(
             "OPENROUTER_API_KEY is not set. Copy .env.example to .env and put your key in it."
         )
+    base_url = os.getenv("LLM_BASE_URL", OPENROUTER_BASE_URL)
     # An explicit model wins (the eval judge uses a stronger one), then .env, then the default.
     model = model or os.getenv("OPENROUTER_MODEL", DEFAULT_MODEL)
     fallbacks = os.getenv("OPENROUTER_FALLBACK_MODELS", DEFAULT_FALLBACK_MODELS)
@@ -47,11 +91,15 @@ def get_llm(temperature: float = 0, model: str | None = None) -> ChatOpenAI:
         fallbacks = []
     else:
         fallbacks = [m.strip() for m in fallbacks.split(",") if m.strip() and m.strip() != model]
-    return ChatOpenAI(
+    # "models" and "reasoning" are OpenRouter's own fields. Another server (Gemini's OpenAI-compatible
+    # endpoint, the load test's fake model) gets a plain request: no fallback list, the model's own thinking.
+    extra_body = ({"models": [model, *fallbacks]} if fallbacks else {}) | ({"reasoning": reasoning} if reasoning else {})
+    chat = GeminiChat if GEMINI_HOST in base_url else ChatOpenAI
+    return chat(
         model=model,
         # OpenRouter's "models" list: the first is tried first, the rest on failure.
-        extra_body={"models": [model, *fallbacks]} if fallbacks else None,
-        base_url=os.getenv("LLM_BASE_URL", OPENROUTER_BASE_URL),
+        extra_body=(extra_body if base_url == OPENROUTER_BASE_URL else {}) or None,
+        base_url=base_url,
         api_key=api_key,
         temperature=temperature,
         # Without a timeout, a request the provider never answers blocks forever
@@ -66,3 +114,16 @@ def get_llm(temperature: float = 0, model: str | None = None) -> ChatOpenAI:
         # Ask for token counts on streamed responses too, so we can show them.
         stream_usage=True,
     )
+
+
+def without_thinking(llm):
+    """The same model with its reasoning turned off. Models that aren't OpenRouter clients
+    (test fakes) are returned unchanged.
+
+    Not used for the fact check (Lampus Phase 2, Step 14). On planted errors it looked free:
+    31 of 34 caught without thinking, 30 with it. But on 60 real first drafts labelled by
+    Sonnet 5.5, it caught 20 of 30 problems against 29 with thinking
+    (lampus/bench/bench_fact_check.py). Measure on real outputs before turning it on anywhere."""
+    if not isinstance(llm, ChatOpenAI) or str(llm.openai_api_base).rstrip("/") != OPENROUTER_BASE_URL:
+        return llm
+    return llm.model_copy(update={"extra_body": (llm.extra_body or {}) | {"reasoning": {"enabled": False}}})

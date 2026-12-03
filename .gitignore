@@ -19,5 +19,18 @@ documents/uploads/*
 !documents/uploads/customer_handbook/
 evals/results/
 
-# Local tool settings
-.claude/
+# Local tool settings stay private; the shared Claude Code setup is committed: settings and hooks,
+# path rules, skills and subagents (CLAUDE.md lists them)
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+!.claude/rules/
+!.claude/skills/
+!.claude/agents/
+
+# Lampus textbooks: downloaded by lampus/textbooks/fetch.py, never committed
+lampus/textbooks/*/
+
+# Coverage data from local runs (CI makes its own)
+.coverage
+lampus/bench/cache/

@@ -1,0 +1,1239 @@
+{
+  "before": {
+    "english": {
+      "first_summary_turn": 5,
+      "summaries": 4,
+      "agent_prompt_max": 4324,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 789,
+          "history_estimate": 994,
+          "tokens": 8852
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2264,
+          "history_estimate": 1499,
+          "tokens": 13645
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3079,
+          "history_estimate": 2073,
+          "tokens": 11711
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 4052,
+          "history_estimate": 4130,
+          "tokens": 34515
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4324,
+          "history_estimate": 4917,
+          "tokens": 16247
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 2390,
+          "history_estimate": 5618,
+          "tokens": 12589
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 24,
+          "messages_after": 28,
+          "agent_prompt_tokens": 2417,
+          "history_estimate": 6297,
+          "tokens": 17309
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 28,
+          "messages_after": 32,
+          "agent_prompt_tokens": 2356,
+          "history_estimate": 7365,
+          "tokens": 15097
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 5,
+      "summaries": 4,
+      "agent_prompt_max": 4882,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 800,
+          "history_estimate": 809,
+          "tokens": 8181
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2046,
+          "history_estimate": 1325,
+          "tokens": 9471
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2939,
+          "history_estimate": 2450,
+          "tokens": 22556
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 4882,
+          "history_estimate": 4355,
+          "tokens": 33876
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4443,
+          "history_estimate": 5229,
+          "tokens": 17640
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 2660,
+          "history_estimate": 5938,
+          "tokens": 14440
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 24,
+          "messages_after": 28,
+          "agent_prompt_tokens": 2518,
+          "history_estimate": 6651,
+          "tokens": 18982
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 28,
+          "messages_after": 32,
+          "agent_prompt_tokens": 2489,
+          "history_estimate": 7476,
+          "tokens": 15723
+        }
+      ]
+    }
+  },
+  "after": {
+    "english": {
+      "first_summary_turn": 7,
+      "summaries": 1,
+      "agent_prompt_max": 5958,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 792,
+          "history_estimate": 644,
+          "tokens": 9967
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 1712,
+          "history_estimate": 1144,
+          "tokens": 8393
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2532,
+          "history_estimate": 1707,
+          "tokens": 10621
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 3452,
+          "history_estimate": 2496,
+          "tokens": 24906
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": false,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4868,
+          "history_estimate": 3183,
+          "tokens": 15349
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": false,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 5958,
+          "history_estimate": 3852,
+          "tokens": 17609
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 24,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2252,
+          "history_estimate": 1400,
+          "tokens": 16272
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3385,
+          "history_estimate": 2227,
+          "tokens": 13229
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 5,
+      "summaries": 3,
+      "agent_prompt_max": 4953,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 803,
+          "history_estimate": 658,
+          "tokens": 7727
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 1790,
+          "history_estimate": 1183,
+          "tokens": 11823
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2683,
+          "history_estimate": 2208,
+          "tokens": 15447
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 18,
+          "agent_prompt_tokens": 4422,
+          "history_estimate": 3991,
+          "tokens": 43738
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 18,
+          "messages_after": 10,
+          "agent_prompt_tokens": 3928,
+          "history_estimate": 3021,
+          "tokens": 24232
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 10,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3151,
+          "history_estimate": 2136,
+          "tokens": 21170
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 4953,
+          "history_estimate": 3192,
+          "tokens": 24905
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 12,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3076,
+          "history_estimate": 1875,
+          "tokens": 14653
+        }
+      ]
+    }
+  },
+  "before-15d": {
+    "model": "anthropic/claude-haiku-5.5",
+    "context_budget_tokens": null,
+    "trim_old_passages": false,
+    "english": {
+      "first_summary_turn": 6,
+      "summaries": 2,
+      "agent_prompt_max": 6469,
+      "agent_prompt_turns_5_to_8": 18978,
+      "tokens_total": 94614,
+      "page_found": 6,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 1944,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 730,
+          "tokens": 12852
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2544,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 1275,
+          "tokens": 8104
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 4020,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 2141,
+          "tokens": 12352
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 4950,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2706,
+          "tokens": 10741
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": false,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 6469,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 3590,
+          "tokens": 12071
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 20,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3940,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1693,
+          "tokens": 11619
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 5259,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2329,
+          "tokens": 16144
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 12,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3310,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1446,
+          "tokens": 10731
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 5,
+      "summaries": 3,
+      "agent_prompt_max": 6575,
+      "agent_prompt_turns_5_to_8": 18487,
+      "tokens_total": 119211,
+      "page_found": 5,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 1707,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 783,
+          "tokens": 7895
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2392,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 1119,
+          "tokens": 7211
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3972,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 2012,
+          "tokens": 15009
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 6575,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 3571,
+          "tokens": 29491
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 16,
+          "messages_after": 8,
+          "agent_prompt_tokens": 5245,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2561,
+          "tokens": 18783
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 4092,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1850,
+          "tokens": 12331
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 5641,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2529,
+          "tokens": 17104
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 12,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3509,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1572,
+          "tokens": 11387
+        }
+      ]
+    }
+  },
+  "budget-3000": {
+    "model": "anthropic/claude-haiku-5.5",
+    "context_budget_tokens": 3000,
+    "trim_old_passages": false,
+    "english": {
+      "first_summary_turn": 3,
+      "summaries": 6,
+      "agent_prompt_max": 2577,
+      "agent_prompt_turns_5_to_8": 10000,
+      "tokens_total": 91740,
+      "page_found": 6,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 1906,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 753,
+          "tokens": 11913
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 1682,
+          "earlier_turns_left_out": 1,
+          "page_found": false,
+          "history_estimate": 1255,
+          "tokens": 10268
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2197,
+          "earlier_turns_left_out": 1,
+          "page_found": false,
+          "history_estimate": 1400,
+          "tokens": 11186
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2001,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1631,
+          "tokens": 16615
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2449,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1673,
+          "tokens": 9389
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2577,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1774,
+          "tokens": 10347
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2516,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1568,
+          "tokens": 12423
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2458,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1543,
+          "tokens": 9599
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 3,
+      "summaries": 5,
+      "agent_prompt_max": 3113,
+      "agent_prompt_turns_5_to_8": 9829,
+      "tokens_total": 93566,
+      "page_found": 6,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 2276,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1090,
+          "tokens": 8875
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 1366,
+          "earlier_turns_left_out": 1,
+          "page_found": false,
+          "history_estimate": 1401,
+          "tokens": 7809
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2705,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 1156,
+          "tokens": 9436
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3113,
+          "earlier_turns_left_out": 2,
+          "page_found": true,
+          "history_estimate": 2645,
+          "tokens": 21250
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 12,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2640,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 2454,
+          "tokens": 13057
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2493,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1811,
+          "tokens": 10734
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2410,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1614,
+          "tokens": 12517
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 8,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2286,
+          "earlier_turns_left_out": 1,
+          "page_found": true,
+          "history_estimate": 1625,
+          "tokens": 9888
+        }
+      ]
+    }
+  },
+  "trimmed": {
+    "model": "anthropic/claude-haiku-5.5",
+    "context_budget_tokens": null,
+    "trim_old_passages": true,
+    "english": {
+      "first_summary_turn": null,
+      "summaries": 0,
+      "agent_prompt_max": 4969,
+      "agent_prompt_turns_5_to_8": 17357,
+      "tokens_total": 87407,
+      "page_found": 6,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 1759,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 680,
+          "tokens": 11815
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 1860,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 1205,
+          "tokens": 7238
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2856,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 2085,
+          "tokens": 11562
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 2980,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2547,
+          "tokens": 11796
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": false,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 3696,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 3421,
+          "tokens": 9269
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": false,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 4170,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 4219,
+          "tokens": 10377
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": false,
+          "messages_before": 24,
+          "messages_after": 28,
+          "agent_prompt_tokens": 4522,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 4980,
+          "tokens": 14778
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": false,
+          "messages_before": 28,
+          "messages_after": 32,
+          "agent_prompt_tokens": 4969,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 5781,
+          "tokens": 10572
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 8,
+      "summaries": 1,
+      "agent_prompt_max": 5339,
+      "agent_prompt_turns_5_to_8": 17750,
+      "tokens_total": 95207,
+      "page_found": 6,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 2284,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1085,
+          "tokens": 8828
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 8,
+          "agent_prompt_tokens": 2245,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 1774,
+          "tokens": 7953
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 8,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3018,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 2664,
+          "tokens": 9295
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 3410,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 3288,
+          "tokens": 18328
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": false,
+          "messages_before": 16,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4304,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 4206,
+          "tokens": 10186
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": false,
+          "messages_before": 20,
+          "messages_after": 24,
+          "agent_prompt_tokens": 4881,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 5051,
+          "tokens": 11510
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": false,
+          "messages_before": 24,
+          "messages_after": 28,
+          "agent_prompt_tokens": 5339,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 5763,
+          "tokens": 16575
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": true,
+          "messages_before": 28,
+          "messages_after": 8,
+          "agent_prompt_tokens": 3226,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1807,
+          "tokens": 12532
+        }
+      ]
+    }
+  },
+  "tutor-file": {
+    "model": "anthropic/claude-haiku-5.5",
+    "context_budget_tokens": 6000,
+    "trim_old_passages": true,
+    "bot": "lampus_tutor",
+    "english": {
+      "first_summary_turn": 6,
+      "summaries": 1,
+      "agent_prompt_max": 5658,
+      "agent_prompt_turns_5_to_8": 19185,
+      "tokens_total": 178316,
+      "page_found": 6,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 2266,
+          "rewritten_as_hint": true,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 790,
+          "tokens": 12949
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2063,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 1456,
+          "tokens": 13864
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 20,
+          "agent_prompt_tokens": 3947,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 2617,
+          "tokens": 29219
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 20,
+          "messages_after": 28,
+          "agent_prompt_tokens": 5049,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 3705,
+          "tokens": 34902
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": false,
+          "messages_before": 28,
+          "messages_after": 36,
+          "agent_prompt_tokens": 5658,
+          "rewritten_as_hint": true,
+          "earlier_turns_left_out": 2,
+          "page_found": true,
+          "history_estimate": 4895,
+          "tokens": 29883
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": true,
+          "messages_before": 36,
+          "messages_after": 14,
+          "agent_prompt_tokens": 3935,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2148,
+          "tokens": 17787
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": false,
+          "messages_before": 14,
+          "messages_after": 20,
+          "agent_prompt_tokens": 4319,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 3015,
+          "tokens": 21769
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": false,
+          "messages_before": 20,
+          "messages_after": 26,
+          "agent_prompt_tokens": 5273,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 4008,
+          "tokens": 17943
+        }
+      ]
+    },
+    "roman_urdu": {
+      "first_summary_turn": 5,
+      "summaries": 2,
+      "agent_prompt_max": 5478,
+      "agent_prompt_turns_5_to_8": 17899,
+      "tokens_total": 159952,
+      "page_found": 5,
+      "turns": [
+        {
+          "turn": 1,
+          "id": "q01",
+          "summarised": false,
+          "messages_before": 0,
+          "messages_after": 4,
+          "agent_prompt_tokens": 2114,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 732,
+          "tokens": 9496
+        },
+        {
+          "turn": 2,
+          "id": "q02",
+          "summarised": false,
+          "messages_before": 4,
+          "messages_after": 12,
+          "agent_prompt_tokens": 2294,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 1348,
+          "tokens": 16399
+        },
+        {
+          "turn": 3,
+          "id": "q03",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 18,
+          "agent_prompt_tokens": 4086,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": false,
+          "history_estimate": 2386,
+          "tokens": 16807
+        },
+        {
+          "turn": 4,
+          "id": "q04",
+          "summarised": false,
+          "messages_before": 18,
+          "messages_after": 26,
+          "agent_prompt_tokens": 5373,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 2,
+          "page_found": false,
+          "history_estimate": 4339,
+          "tokens": 40452
+        },
+        {
+          "turn": 5,
+          "id": "q05",
+          "summarised": true,
+          "messages_before": 26,
+          "messages_after": 14,
+          "agent_prompt_tokens": 3988,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2749,
+          "tokens": 22386
+        },
+        {
+          "turn": 6,
+          "id": "q06",
+          "summarised": false,
+          "messages_before": 14,
+          "messages_after": 20,
+          "agent_prompt_tokens": 5478,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 3759,
+          "tokens": 19563
+        },
+        {
+          "turn": 7,
+          "id": "q07",
+          "summarised": true,
+          "messages_before": 20,
+          "messages_after": 12,
+          "agent_prompt_tokens": 3647,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 1920,
+          "tokens": 22940
+        },
+        {
+          "turn": 8,
+          "id": "q08",
+          "summarised": false,
+          "messages_before": 12,
+          "messages_after": 16,
+          "agent_prompt_tokens": 4786,
+          "rewritten_as_hint": false,
+          "earlier_turns_left_out": 0,
+          "page_found": true,
+          "history_estimate": 2779,
+          "tokens": 11909
+        }
+      ]
+    }
+  }
+}

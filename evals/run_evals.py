@@ -24,18 +24,27 @@ Without keys it runs the same way and only writes evals/results/.
 
 import argparse
 import asyncio
-import json
 import importlib
+import json
 import os
 import re
 import time
-from pathlib import Path
 import uuid
 from datetime import datetime
+from pathlib import Path
 
-from common import (JUDGE_MODEL, dataset_name, langfuse_item_id, RESULTS_DIR, cost_usd, get_judge_llm, get_langfuse,
-                    langfuse_enabled, load_cases, to_item)
-
+from common import (
+    JUDGE_MODEL,
+    RESULTS_DIR,
+    cost_usd,
+    dataset_name,
+    get_judge_llm,
+    get_langfuse,
+    langfuse_enabled,
+    langfuse_item_id,
+    load_cases,
+    to_item,
+)
 from langchain_core.callbacks import UsageMetadataCallbackHandler  # noqa: E402
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage  # noqa: E402
 from langfuse import Evaluation  # noqa: E402
@@ -252,7 +261,7 @@ def print_report(summary, previous):
     print(f"\n{'case':34} {'category':15} correct faithful traject. pages  cost$   secs")
     for row in summary["cases"]:
         s = row["scores"]
-        fmt = lambda k: "  -  " if k not in s else (" yes " if s[k] == 1 else "  NO ")  # noqa: E731
+        fmt = lambda k, s=s: "  -  " if k not in s else (" yes " if s[k] == 1 else "  NO ")  # noqa: E731
         cost = row["output"].get("cost_usd")
         print(f"{row['id']:34} {row['category']:15} {fmt('judge_correct')}   {fmt('judge_faithful')}   "
               f"{fmt('trajectory')}   {fmt('page_hit' if 'page_hit' in s else 'source_hit')} {'-' if cost is None else f'{cost:.4f}':>7} "
@@ -305,13 +314,14 @@ def main():
     if args.model:
         os.environ["OPENROUTER_MODEL"] = args.model  # read by llm.get_llm()
 
-    from engine import retrieval as retrieval_module
-    from engine import search_graph
-    from engine.bot_config import load_bot
     from judge import make_judge
+
+    from engine.bot_config import load_bot
     from engine.llm import get_llm
+    from engine.search import graded as search_graph
+    from engine.search import retrieval as retrieval_module
     build_graph = importlib.import_module(f"engine.{args.agent}_agent").build_graph
-    from engine.tool_registry import load_tools
+    from engine.search.tool_registry import load_tools
 
     retrieval_module.DEFAULT_MODE = args.retrieval_mode
     search_graph.VERBOSE = False

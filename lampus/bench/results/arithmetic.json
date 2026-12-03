@@ -1,0 +1,66 @@
+{
+  "planted": {
+    "items": 34,
+    "flagged": {
+      "english-q09-number": [
+        "3 + 1 = 5 is wrong: the left side is 4, not 5."
+      ]
+    },
+    "clean": "0/17 flagged",
+    "number": "1/6 flagged",
+    "claim": "0/6 flagged",
+    "citation": "0/5 flagged"
+  },
+  "real": {
+    "answers": 412,
+    "with_a_written_sum": 335,
+    "flagged": 1,
+    "judged_by_sonnet": 120,
+    "sonnet_math_wrong": 1,
+    "sonnet_math_wrong_flagged": 1,
+    "flagged_answers": [
+      {
+        "source": "models_turns_glm-5.3-flash",
+        "id": "english-q29",
+        "slips": [
+          "800 - 200 = 700 is wrong: the left side is 600, not 700."
+        ],
+        "sonnet_math_correct": false
+      }
+    ]
+  },
+  "live": {
+    "glm-5.3-flash, run 1 (before the fraction-character fix)": {
+      "turns": 60,
+      "turns_sent_back_for_arithmetic": 2,
+      "turns_sent_back_in_all": 23,
+      "final_answers_with_a_slip_found": 0,
+      "sent_back_for_arithmetic": {
+        "english-q11": [
+          "- + 3/6 = 5/6 is wrong: the left side is 1/2 (about 0.5), not 5/6 (about 0.8333)."
+        ],
+        "roman_urdu-q04": [
+          "- 2 = 8 is wrong: the left side is 2, not 8."
+        ]
+      }
+    },
+    "haiku, run 1": {
+      "turns": 60,
+      "turns_sent_back_for_arithmetic": 0,
+      "turns_sent_back_in_all": 25,
+      "final_answers_with_a_slip_found": 0,
+      "sent_back_for_arithmetic": {}
+    },
+    "glm-5.3-flash": {
+      "turns": 60,
+      "turns_sent_back_for_arithmetic": 1,
+      "turns_sent_back_in_all": 26,
+      "final_answers_with_a_slip_found": 0,
+      "sent_back_for_arithmetic": {
+        "english-q29": [
+          "- 1200 - 300 = 600 is wrong: the left side is 900, not 600."
+        ]
+      }
+    }
+  }
+}

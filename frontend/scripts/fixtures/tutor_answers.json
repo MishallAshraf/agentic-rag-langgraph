@@ -1,0 +1,22 @@
+[
+ {
+  "case": "display",
+  "answer": "Yeh sawal **unlike denominators** (alag alag neechay wali numbers) ka hai, to pehle common denominator banana zaroori hai. Textbook mein likha hai ke fractions ko jama ya minus karne se pehle unhein barabar denominator wale equivalent fractions mein badalna hota hai (Prealgebra 2e, page 320-321). Aap ke sawal mein denominators 6 aur 3 hain.\n\n**Pehla step:** Sirf $\\frac{1}{3}$ ko denominator 6 wali shakal mein badlein. Upar aur neechay dono ko 2 se zarb dein:\n\n$$\\frac{1}{3} = \\frac{1 \\times 2}{3 \\times 2} = \\frac{?}{6}$$\n\nAb sawal ye hai: upar wala number kya hoga?\n\nApna jawab mujhe bhejein. Phir hum agla step karenge, jismein numerators ko minus karna hai aur denominator wahi rakhna hai (Prealgebra 2e, page 316)."
+ },
+ {
+  "case": "italic",
+  "answer": "Yeh sawaal \"3/8 of 48\" ka hai, yani 48 ka 3/8 hissa. Method yeh hai:\n\n**Step 1:** Poore number 48 ko fraction ki shakal mein likhein. Koi bhi integer *a* ko *a*/1 likha ja sakta hai, to 48 = 48/1 (Prealgebra 2e, page 281).\n\n**Step 2:** Ab do fractions ko multiply karein: 3/8 × 48/1. Fraction multiplication ka rule yeh hai ke numerators ko aapas mein multiply karein aur denominators ko bhi. Phir jawab ko simplify karein (Prealgebra 2e, page 279).\n\nAb aap Step 2 khud karein: 3 × 48 kitna hai, aur 8 × 1 kitna hai? Phir nateeja simplify karke mujhe bhejein, main check kar dunga."
+ },
+ {
+  "case": "fence",
+  "answer": "**Step 1: Line up the decimal points.** Write the numbers one above the other so the decimal points are in the same column.\n\n**Step 2: Add zeros as placeholders.** 4.2 has one decimal place and 3.85 has two, so write 4.2 as 4.20.\n\n```\n  4.20\n+ 3.85\n------\n```\n\n**Step 3: Add as if they were whole numbers.** 420 + 385 = 805.\n\n**Step 4: Place the decimal point.** Put it under the decimal points in the numbers you added, so the answer has two decimal places: **8.05**\n\nSo 4.2 + 3.85 = **8.05**\n\n(Prealgebra 2e, page 384; the same method is used in Example 5.12 on pages 384-385.)"
+ },
+ {
+  "case": "money",
+  "answer": "Here is how to find 25% of 1200 using a proportion, the method in your textbook (Prealgebra 2e, page 525).\n\n1. **Let n = the number we want.** We are asking \"what number is 25% of 1200?\"\n2. **Write the proportion:** $\\frac{n}{1200} = \\frac{25}{100}$\n3. **Cross-multiply:** $100n = 25 \\times 1200$\n4. **Simplify the right side:** $100n = 30000$\n5. **Divide both sides by 100:** $n = 300$\n\n**Answer: 25% of 1200 is 300.**\n\n**Check:** 25% is one quarter, and one quarter of 1200 is 1200 ÷ 4 = 300. Also, $0.25 \\times 1200 = 300$."
+ },
+ {
+  "case": "spaced",
+  "answer": "Yeh subtraction ka sawal hai, to main aapko tareeqa bata deta hoon aur pehla qadam karwa deta hoon.\n\n**Tareeqa:** Fractions ko subtract karne se pehle unke denominators barabar karne hote hain. Iske liye hum Least Common Denominator (LCD) dhoondhte hain. Phir numerators ko subtract karte hain aur denominator wahi rakhte hain (Prealgebra 2e, page 316).\n\n**Qadam 1 (ho chuka hai):** Denominators 6 aur 3 hain. Inka LCD 6 hai, kyunke 6, 3 ka multiple hai (Prealgebra 2e, page 312, 314).\n\n**Aapka kaam:**\n1. $\\frac{1}{3}$ ko aise fraction mein badlein jiska denominator 6 ho. Yaad rakhein ke numerator aur denominator dono ko same number se multiply karna hai.\n2. Phir $\\frac{5}{6} - $ (naya fraction) nikaalein, numerators subtract karein aur denominator 6 rakhein.\n\nApna jawab bhejein, main check kar dunga."
+ }
+]

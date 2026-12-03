@@ -1,0 +1,148 @@
+{
+  "judge": "anthropic/claude-sonnet-5.5",
+  "prices": {
+    "fetched": "2026-11-30",
+    "source": "https://openrouter.ai/api/v1/models",
+    "usd_per_million_tokens": {
+      "anthropic/claude-haiku-5.5": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "openai/gpt-5-nano": {
+        "input": 0.05,
+        "output": 0.4
+      },
+      "z-ai/glm-5.3-flash": {
+        "input": 0.0356,
+        "output": 0.0815
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "input": 2.0,
+        "output": 10.0
+      }
+    }
+  },
+  "fact_check": {
+    "haiku": {
+      "model": "anthropic/claude-haiku-5.5",
+      "checks": 120,
+      "failed_when_reference_failed": "27/30",
+      "failed_when_reference_passed": "10/90",
+      "unparsed_or_error": 0,
+      "answered_by": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "cut_off_at_length_limit": 0,
+      "output_tokens_median": 466.5,
+      "seconds_median": 3.575,
+      "usd_per_1000_checks": 0.424
+    },
+    "gpt-5-nano": {
+      "model": "openai/gpt-5-nano",
+      "checks": 120,
+      "failed_when_reference_failed": "25/30",
+      "failed_when_reference_passed": "57/90",
+      "unparsed_or_error": 80,
+      "answered_by": [
+        "-",
+        "openai/gpt-5-nano"
+      ],
+      "cut_off_at_length_limit": 80,
+      "output_tokens_median": 1984.0,
+      "seconds_median": 33.91,
+      "usd_per_1000_checks": 0.758
+    },
+    "glm-5.3-flash": {
+      "model": "z-ai/glm-5.3-flash",
+      "checks": 120,
+      "failed_when_reference_failed": "22/30",
+      "failed_when_reference_passed": "8/90",
+      "unparsed_or_error": 11,
+      "answered_by": [
+        "-",
+        "z-ai/glm-5.3-flash"
+      ],
+      "cut_off_at_length_limit": 11,
+      "output_tokens_median": 987.5,
+      "seconds_median": 4.55,
+      "usd_per_1000_checks": 0.113
+    }
+  },
+  "tutor": {
+    "haiku": {
+      "english": {
+        "turns": 30,
+        "errors": 0,
+        "answered_by_agent": [
+          "anthropic/claude-haiku-5.5"
+        ],
+        "tokens_per_turn_median": 8896.0,
+        "seconds_per_turn_median": 12.2,
+        "revisions": 9,
+        "usd_per_1000_turns": 1.455,
+        "agent_usd_per_1000_turns": 0.647,
+        "supported": 28,
+        "math_correct": 30,
+        "both": 28,
+        "problems": {
+          "q10": "Step 2 says to multiply the top and bottom of each fraction by the same number, but the cited page 312 only says to convert to equivalent fractions with a common denominator. It does not describe that method. Step 4 (simplify the result) appears in none of the passages. The 8/15 + 11/24 addition, including the conversions to 64/120 and 55/120, is the tutor's own work and is not in the passages. The passages only give the LCD of 120 for that pair. The arithmetic itself is correct.",
+          "q29": "The \"Shortcut\" (pay 100% − 25% = 75% of the price, so 0.75 × $40) is not in any of the passages. The passages only give the two-step method of discount amount, then subtraction. The answer presents the shortcut without saying it comes from outside the textbook. All the other claims and page citations are supported: the two-step formula on page 499, and Example 6.30 on pages 500–501 with its $49 discount and $91 sale price. All the arithmetic is correct: 0.25 × 40 = 10, 40 − 10 = 30, 0.35 × 140 = 49, 140 − 49 = 91, and 0.75 × 40 = 30."
+        }
+      },
+      "roman_urdu": {
+        "turns": 30,
+        "errors": 0,
+        "answered_by_agent": [
+          "anthropic/claude-haiku-5.5"
+        ],
+        "tokens_per_turn_median": 9170.5,
+        "seconds_per_turn_median": 13.350000000000001,
+        "revisions": 11,
+        "usd_per_1000_turns": 1.635,
+        "agent_usd_per_1000_turns": 0.77,
+        "supported": 30,
+        "math_correct": 30,
+        "both": 30,
+        "problems": {}
+      }
+    },
+    "glm-5.3-flash": {
+      "english": {
+        "turns": 30,
+        "errors": 0,
+        "answered_by_agent": [
+          "z-ai/glm-5.3-flash"
+        ],
+        "tokens_per_turn_median": 6766.0,
+        "seconds_per_turn_median": 11.6,
+        "revisions": 7,
+        "usd_per_1000_turns": 0.964,
+        "agent_usd_per_1000_turns": 0.113,
+        "supported": 28,
+        "math_correct": 29,
+        "both": 27,
+        "problems": {
+          "q04": "The passages never say to compare numerators once denominators match, and they never show a worked comparison with < or >. Step 3 (the larger numerator means the larger fraction) is therefore unsupported. So is the instruction in Step 4 to write the smaller fraction first, then the symbol, then the larger one. The search logs show that the like-denominator comparison searches returned 0 relevant results. The tutor's comparison example (1/4 vs 1/6) and the three-fraction tip (2/12 < 3/12 < 5/12) are the tutor's own, not from the passages. The passages only cover the number line idea (page 270), finding the LCD (pages 312-314) and converting to equivalent fractions with the LCD (page 315). The answer does not say that the textbook passages leave out the comparison step. The arithmetic is correct: 1/4 = 3/12, 1/6 = 2/12, and 3/12 > 2/12.",
+          "q23": "The Bob example (525 miles in 9 hours, which simplifies to 175 miles in 3 hours) is in Example 5.63 of passage [2], and the tutor cites it as page 438. The passages support that page number (both are labeled page 438). The unit rate definition and the 'divide numerator by denominator' step are also supported. The one unsupported claim is the formula 'Speed = distance ÷ time' being tied to page 438; the passage never states this formula, though it does describe converting a rate to a unit rate by dividing. The math is correct: 175 ÷ 3 = 58 1/3 ≈ 58.3.",
+          "q29": "The worked example has an arithmetic error. With the shirt at Rs. 800, the discount is 0.25 × 800 = Rs. 200, which is correct. But 800 − 200 = 600, not 700, so the stated sale price of Rs. 700 is wrong. The formulas, the 0.75 × P shortcut and the page 499 citation are fine."
+        }
+      },
+      "roman_urdu": {
+        "turns": 30,
+        "errors": 0,
+        "answered_by_agent": [
+          "z-ai/glm-5.3-flash"
+        ],
+        "tokens_per_turn_median": 7627.0,
+        "seconds_per_turn_median": 12.95,
+        "revisions": 10,
+        "usd_per_1000_turns": 1.123,
+        "agent_usd_per_1000_turns": 0.137,
+        "supported": 30,
+        "math_correct": 30,
+        "both": 30,
+        "problems": {}
+      }
+    }
+  }
+}

@@ -1,5 +1,26 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Edit(./.env)",
+      "Read(./.env.local)",
+      "Bash(cat .env)",
+      "Bash(cat ./.env)"
+    ]
+  },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && py=.venv/Scripts/python.exe; [ -x \"$py\" ] || py=.venv/bin/python; [ -x \"$py\" ] || py=python3; \"$py\" .claude/hooks/no_ai_attribution.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",

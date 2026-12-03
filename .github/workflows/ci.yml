@@ -45,11 +45,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt -r requirements-dev.txt
       # Lint first: it takes a second and catches undefined names, unused imports and likely bugs
-      # (rules in ruff.toml) before the slower tests start.
+      # (rules in pyproject.toml) before the slower tests start.
       - name: Lint
         run: ruff check --output-format github .
       # Coverage measures which lines of engine/ and lampus/ the tests run. The report shows
-      # the untested lines; it fails the build only if coverage drops below the floor in .coveragerc.
+      # the untested lines; it fails the build only if coverage drops below the floor in pyproject.toml.
       - name: Run tests with coverage
         run: coverage run -m unittest discover -s tests -t . -v
       - name: Coverage report

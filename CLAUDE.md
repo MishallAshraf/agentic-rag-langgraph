@@ -4,7 +4,7 @@ A bot-builder engine (`engine/`) and Lampus, the tutoring product built on it (`
 
 ## Checking work
 
-- **Lint:** `ruff check .` (rules in `ruff.toml`). A Claude Code hook runs it after every edit (`.claude/settings.json`).
+- **Lint:** `ruff check .` (rules in `pyproject.toml`). A Claude Code hook runs it after every edit (`.claude/settings.json`).
 - **Tests:** `python -m unittest discover -s tests -t . -v`. Needs Postgres and Redis (`docker compose up -d --wait db redis`), plus `OPENROUTER_API_KEY=placeholder-not-a-key LLM_BASE_URL=http://127.0.0.1:9/v1` so no test can call a real model. The suites that need no database run in a Stop hook before a turn ends; CI runs everything with coverage on every push.
 - A weak laptop runs only the no-database suites. The full suite and benchmarks run in the GitHub Codespace.
 

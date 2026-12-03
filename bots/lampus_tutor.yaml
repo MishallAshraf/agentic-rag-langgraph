@@ -1,6 +1,6 @@
 # The Lampus tutor (Lampus Phase 2, "Tutor bot file"). Every setting here was measured on the
 # benchmarks' stand-in (lampus/bench/bench_tokens.tutor_bot); the ADR for each is named beside it.
-# tests/test_tutor_bot.py checks that this file and the measured settings stay the same.
+# tests/lampus/test_tutor_bot.py checks that this file and the measured settings stay the same.
 
 id: lampus_tutor
 name: Lampus Math Tutor

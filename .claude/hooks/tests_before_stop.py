@@ -25,7 +25,8 @@ if not any(line.rstrip().endswith(".py") for line in changed.splitlines()):
 
 # Suites that import tests._env need Postgres; the rest run anywhere. Found each time,
 # so a new test file is included without editing this hook.
-suites = [f"tests.{p.stem}" for p in sorted(Path("tests").glob("test_*.py"))
+# Tests live in folders that mirror the code (tests/engine/<area>/, tests/lampus/), so search them all.
+suites = [".".join(p.with_suffix("").parts) for p in sorted(Path("tests").rglob("test_*.py"))
           if "tests._env" not in p.read_text(encoding="utf-8")]
 
 # The tests never call a real model: a placeholder key and a closed port, as in CI.

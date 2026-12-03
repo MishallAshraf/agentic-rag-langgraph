@@ -1,7 +1,7 @@
 """Claude Code hook (PostToolUse on Edit/Write): lint the Python file Claude just changed.
 
 Claude Code sends the tool call as JSON on stdin. If ruff finds a problem, exit code 2
-sends its output back to Claude, which then fixes it in the same turn. Rules: ruff.toml.
+sends its output back to Claude, which then fixes it in the same turn. Rules: [tool.ruff] in pyproject.toml.
 """
 
 import json

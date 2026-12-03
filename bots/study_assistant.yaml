@@ -1,5 +1,5 @@
 # A bot definition. Everything that makes this bot "a counselling study
-# assistant" is in this file; the engine (step4_agent.py) is generic.
+# assistant" is in this file; the engine (engine/agent/approval.py) is generic.
 
 id: study_assistant
 name: Counselling Study Assistant

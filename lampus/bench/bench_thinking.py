@@ -7,7 +7,7 @@
 
 The 30 questions in English and in Roman Urdu, one turn each, through the guarded tutor graph
 with the bot's thinking setting: always (the model's default), hard_only (a small check
-decides per question, engine/difficulty.py) or never. Per turn: tokens, reasoning tokens and
+decides per question, engine/tutoring/difficulty.py) or never. Per turn: tokens, reasoning tokens and
 seconds per agent, the difficulty the check chose, and the final answer with its passages.
 
 judge: a stronger model reads each final answer with the passages the tutor found. It answers
@@ -53,19 +53,20 @@ async def turns(setting: str) -> None:
     os.environ["SEARCH_CACHE"] = "0"
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot().model_copy(update={"thinking": setting})
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
     rows = []
     for lang, file in FILES.items():
         for q in load(file):
             usage = NodeUsage()
-            config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
+            config = {**guarded_graph.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
             started = time.perf_counter()
             await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, config)
             seconds = time.perf_counter() - started

@@ -316,12 +316,12 @@ def main():
 
     from judge import make_judge
 
-    from engine import retrieval as retrieval_module
-    from engine import search_graph
     from engine.bot_config import load_bot
     from engine.llm import get_llm
+    from engine.search import graded as search_graph
+    from engine.search import retrieval as retrieval_module
     build_graph = importlib.import_module(f"engine.{args.agent}_agent").build_graph
-    from engine.tool_registry import load_tools
+    from engine.search.tool_registry import load_tools
 
     retrieval_module.DEFAULT_MODE = args.retrieval_mode
     search_graph.VERBOSE = False

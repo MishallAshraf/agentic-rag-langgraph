@@ -1,6 +1,6 @@
 # Step 14: a multi-agent bot. It has no documents of its own: a planner splits each
 # question, researchers search the source bots' collections in parallel, a writer
-# combines their findings and a reviewer checks the result (step14_research.py).
+# combines their findings and a reviewer checks the result (engine/agent/research.py).
 id: research_assistant
 name: Research Assistant
 description: Answers broad questions that span several knowledge bases, by researching each part in parallel and writing one cited answer.

@@ -13,7 +13,7 @@ count: what one question costs. turns: where a whole tutor turn's tokens go, per
 (writes lampus/bench/results/tokens_per_node.json).
 
 The engine estimates tokens as characters / 4 (LangChain's count_tokens_approximately).
-It uses that estimate to decide when to summarise a conversation (engine/step5_agent.py).
+It uses that estimate to decide when to summarise a conversation (engine/agent/memory.py).
 This measures the real count: each question is sent to the model with max_tokens=1,
 and the input tokens the provider reports, minus the same call's fixed overhead,
 are the question's tokens.
@@ -141,7 +141,7 @@ def tutor_bot(check_math: bool = True, hints: str = "off"):
     compare like with like. check_math: the Step 15c tool and its prompt line, on since ADR 0040's
     live measure (2026-12-02); earlier results were measured without it.
     hints (Step 16): "off", as before; "rule", HINT_RULE in the prompt; "check", the rule and
-    engine/hints.py's output check (hints_not_answers)."""
+    engine/tutoring/hints.py's output check (hints_not_answers)."""
     from engine.bot_config import BotConfig
 
     return BotConfig(
@@ -168,21 +168,22 @@ async def turns(label: str = "", search_first: bool = True) -> None:
     from langchain_core.messages import AIMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot().model_copy(update={"search_first": search_first})
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
     out = {"bot": bot.model_dump(include={"knowledge", "system_prompt", "verify_answers", "search_first"}),
            "languages": {}}
     for lang, file in FILES.items():
         per_turn, nodes = [], {}
         for q in load(file):
             usage = NodeUsage()
-            config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
+            config = {**guarded_graph.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
             started = time.perf_counter()
             await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, config)
             seconds = time.perf_counter() - started
@@ -252,10 +253,11 @@ async def conversation(label: str, budget: int | None = None, trim: bool = False
     from langchain_core.messages import AIMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
 
     search_graph.CACHE_ENABLED = False
     if bot_file:  # the bot file itself, as the app runs it (Lampus Phase 2, "Tutor bot file")
@@ -265,10 +267,10 @@ async def conversation(label: str, budget: int | None = None, trim: bool = False
         budget, trim = bot.context_budget_tokens, bot.trim_old_passages
     else:
         bot = tutor_bot().model_copy(update={"context_budget_tokens": budget, "trim_old_passages": trim})
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
     run = {"model": get_llm().model_name, "context_budget_tokens": budget, "trim_old_passages": trim, "bot": bot_file or "tutor_bot() stand-in"}
     for lang, file in FILES.items():
-        config = step9_agent.turn_config(bot, uuid.uuid4().hex[:8])
+        config = guarded_graph.turn_config(bot, uuid.uuid4().hex[:8])
         turns_out = []
         for n, q in enumerate(load(file)[:CONVERSATION_TURNS], 1):
             usage, agent_call = NodeUsage(), FirstAgentCall()

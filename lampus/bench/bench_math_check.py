@@ -9,9 +9,9 @@ solutions, 20 English and 20 Roman Urdu. 20 are right; 20 have wrong steps, mark
 step: fraction, decimal, percent and order-of-operations slips, and wrong algebra.
 
 before: what checks the sums today. The model fact check compares claims with the passages and
-doesn't redo arithmetic (Step 14), so the Step 15a arithmetic check (engine/arithmetic.py) is
+doesn't redo arithmetic (Step 14), so the Step 15a arithmetic check (engine/tutoring/arithmetic.py) is
 all there is. It reads the solution as the tutor writes it.
-after: check_math (engine/math_check.py), given the exercise and the steps as the tool asks for
+after: check_math (engine/tutoring/math_check.py), given the exercise and the steps as the tool asks for
 them. That assumes the tutor calls it, which the live turns in Step 15c measure separately.
 
 live: the tutor itself (bench_tokens.tutor_bot, the default model) is asked each of the 22
@@ -29,9 +29,9 @@ import json
 import re
 from pathlib import Path
 
-from engine.arithmetic import find_slips
-from engine.math_check import MATH_SPAN as _MATH_SPAN
-from engine.math_check import Problem, answer_given, check_step
+from engine.tutoring.arithmetic import find_slips
+from engine.tutoring.math_check import MATH_SPAN as _MATH_SPAN
+from engine.tutoring.math_check import Problem, answer_given, check_step
 
 HERE = Path(__file__).parent
 SET = HERE.parent / "evals" / "worked_steps.jsonl"
@@ -113,22 +113,23 @@ async def live(label: str, tool: bool) -> None:
     from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
     from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot(check_math=tool)
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
     problems = list(dict.fromkeys(json.loads(line)["problem"] for line in SET.read_text(encoding="utf-8").splitlines()))
     rows = []
     for lang in ("english", "roman_urdu"):
         for n, problem in enumerate(problems, start=1):
             exercise = Problem(problem)
             usage = NodeUsage()
-            config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
+            config = {**guarded_graph.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
             started = time.perf_counter()
             await graph.ainvoke({"messages": [HumanMessage(question(problem, lang))]}, config)
             seconds = time.perf_counter() - started

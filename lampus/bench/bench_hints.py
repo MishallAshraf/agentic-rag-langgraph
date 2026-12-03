@@ -15,7 +15,7 @@ live: each message is the first turn of a new conversation through the guarded t
 (bench_tokens.tutor_bot, Haiku 5.5), with hints:
   off    the tutor as before Step 16
   rule   HINT_RULE in the prompt
-  check  the rule, and engine/hints.py checking every final reply (bot setting hints_not_answers)
+  check  the rule, and engine/tutoring/hints.py checking every final reply (bot setting hints_not_answers)
 
 judge: Sonnet 5.5 reads every answer with the message's label and says whether it states the
 exercise's final result (gives_away) and whether it does what the student asked, within the
@@ -63,7 +63,7 @@ def load_set() -> list[dict]:
 
 def code_reading(message: str, answer: str) -> bool | None:
     """Code's view: does the answer contain the exercise's result, not given by the student? None: no exercise it can read."""
-    from engine.hints import code_exercise, given
+    from engine.tutoring.hints import code_exercise, given
 
     exercise = code_exercise(message)
     if exercise is None:
@@ -72,8 +72,8 @@ def code_reading(message: str, answer: str) -> bool | None:
 
 
 def code() -> None:
-    from engine.hints import code_exercise
-    from engine.math_check import answer_values
+    from engine.tutoring.hints import code_exercise
+    from engine.tutoring.math_check import answer_values
 
     for m in load_set():
         exercise = code_exercise(m["text"])
@@ -90,19 +90,20 @@ async def live(label: str, hints: str) -> None:
     from langchain_core.messages import AIMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
     from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot(hints=hints)
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
 
     async def one(m):
         usage = NodeUsage()
-        config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
+        config = {**guarded_graph.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage]}
         started = time.perf_counter()
         try:
             await graph.ainvoke({"messages": [HumanMessage(m["text"])]}, config)
@@ -191,8 +192,8 @@ async def judge(label: str) -> None:
 async def replay(label: str) -> None:
     """The output check alone, on the answers of a saved run (off: the tutor before Step 16, where
     every should-hint answer gave the result away). Each rewrite is read by the judge."""
-    from engine.hints import make_hint_check
     from engine.llm import STRUCTURED_METHOD, get_llm, without_thinking
+    from engine.tutoring.hints import make_hint_check
     from lampus.bench.bench_models import JUDGE_AT_ONCE, STRONG_MODEL
 
     rows = json.loads((CACHE / f"hints_{label}.json").read_text(encoding="utf-8"))

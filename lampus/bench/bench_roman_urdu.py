@@ -15,7 +15,7 @@ that page. Compared, for each search mode:
   translate first         the LLM turns the question into English, then today's search
   agent query             what the product actually searches: the query the agent writes
                           when it calls the search tool, without and with the tool's
-                          language hint (engine/search_graph.py, knowledge.language)
+                          language hint (engine/search/graded.py, knowledge.language)
   <multilingual model>    the same chunks embedded in memory by a multilingual model
                           (nothing in the database changes)
 
@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 from fastembed import TextEmbedding
 
-from engine.retrieval import Retriever, get_retriever
+from engine.search.retrieval import Retriever, get_retriever
 from lampus.bench.bench_retrieval import MODES, K, cited, expected_pages, load
 from lampus.ingest_textbook import COLLECTION
 
@@ -84,7 +84,7 @@ def queries() -> None:
     from langchain_core.messages import HumanMessage, SystemMessage
 
     from engine.llm import get_llm
-    from engine.search_graph import make_search_tool
+    from engine.search.graded import make_search_tool
 
     llm = get_llm()
     out = {}
@@ -103,11 +103,11 @@ def queries() -> None:
 
 
 def first_queries() -> None:
-    """Step 15: the query code writes before the agent's first call (engine/search_first.py), for
+    """Step 15: the query code writes before the agent's first call (engine/tutoring/search_first.py), for
     the tutor bot, added next to the agent's saved queries so `run` scores both.
     --no-thinking: the writer without reasoning, kept as its own row."""
     from engine.llm import get_llm
-    from engine.search_first import make_query_writer
+    from engine.tutoring.search_first import make_query_writer
     from lampus.bench.bench_tokens import tutor_bot
 
     thinking = "--no-thinking" not in sys.argv

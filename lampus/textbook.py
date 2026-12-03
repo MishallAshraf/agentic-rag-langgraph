@@ -2,7 +2,7 @@
 
 Course topics 18 (document ingestion) and 41 (chunking). Lampus Phase 2, Step 11.
 
-The engine's PDF loader (engine/step6_ingest.py) works for ordinary PDFs, but an
+The engine's PDF loader (engine/ingest/clean.py) works for ordinary PDFs, but an
 OpenStax math book defeats it twice:
 
   1. Every formula is drawn as vector shapes, not text. Extracting the text of

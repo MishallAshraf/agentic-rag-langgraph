@@ -96,8 +96,8 @@ def prices() -> None:
 
 
 async def check(name: str) -> None:
+    from engine.agent.fact_checked import CHECKER_PROMPT, Verdict
     from engine.llm import STRUCTURED_METHOD
-    from engine.step7_agent import CHECKER_PROMPT, Verdict
 
     checker = only(CANDIDATES[name]).with_structured_output(Verdict, method=STRUCTURED_METHOD, include_raw=True)
     items = [json.loads(line) for line in DRAFTS.read_text(encoding="utf-8").splitlines()]
@@ -134,21 +134,22 @@ async def turns(name: str) -> None:
     os.environ["SEARCH_CACHE"] = "0"
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded as guarded_graph
+    from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
-    from engine.token_usage import NodeUsage
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
     from lampus.bench.bench_tokens import FILES, tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot()
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver(),
+    graph = guarded_graph.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver(),
                                     agent_llm=only(CANDIDATES[name]))
     rows = []
     for lang, file in FILES.items():
         for q in load(file):
             usage, answered = NodeUsage(), AnsweredBy()
-            config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage, answered]}
+            config = {**guarded_graph.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [usage, answered]}
             started = time.perf_counter()
             error = None
             try:

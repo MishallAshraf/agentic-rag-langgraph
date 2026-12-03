@@ -71,15 +71,16 @@ async def build() -> None:
     os.environ["SEARCH_CACHE"] = "0"
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded
+    from engine.agent.fact_checked import CHECKER_PROMPT, Verdict
     from engine.llm import STRUCTURED_METHOD, get_llm
-    from engine.step7_agent import CHECKER_PROMPT, Verdict
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
     from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot()
-    graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+    graph = guarded.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
     strong = get_llm(model=STRONG_MODEL)
     judge = strong.with_structured_output(Verdict, method=STRUCTURED_METHOD)
     planter = strong.with_structured_output(Planted, method=STRUCTURED_METHOD)
@@ -90,7 +91,7 @@ async def build() -> None:
         questions = load(file)
         for i in picks:
             q = questions[i]
-            config = step9_agent.turn_config(bot, uuid.uuid4().hex[:8])
+            config = guarded.turn_config(bot, uuid.uuid4().hex[:8])
             await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, config)
             messages = (await graph.aget_state(config)).values["messages"]
             sources = "\n\n".join(m.text for m in messages if isinstance(m, ToolMessage))
@@ -124,8 +125,8 @@ async def build() -> None:
 
 
 async def run() -> None:
+    from engine.agent.fact_checked import CHECKER_PROMPT, Verdict
     from engine.llm import STRUCTURED_METHOD, get_llm
-    from engine.step7_agent import CHECKER_PROMPT, Verdict
 
     items = [json.loads(line) for line in SET.read_text(encoding="utf-8").splitlines()]
     out = {"items": len(items), "repeats": REPEATS, "settings": {}}
@@ -185,16 +186,17 @@ async def drafts() -> None:
     from langchain_core.callbacks import BaseCallbackHandler
     from langgraph.checkpoint.memory import InMemorySaver
 
-    from engine import search_graph, step9_agent
+    from engine.agent import guarded
+    from engine.agent.fact_checked import CHECKER_PROMPT, Verdict
     from engine.llm import STRUCTURED_METHOD, get_llm
-    from engine.step7_agent import CHECKER_PROMPT, Verdict
-    from engine.tool_registry import load_tools
+    from engine.search import graded as search_graph
+    from engine.search.tool_registry import load_tools
     from lampus.bench.bench_tokens import FILES, tutor_bot
 
     if not DRAFTS.exists():
         search_graph.CACHE_ENABLED = False
         bot = tutor_bot()
-        graph = step9_agent.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
+        graph = guarded.build_graph(bot, await load_tools(bot.tools, bot), get_llm(), InMemorySaver())
         found = []
 
         class FirstCheck(BaseCallbackHandler):
@@ -207,7 +209,7 @@ async def drafts() -> None:
             for q in load(file):
                 capture = FirstCheck()
                 capture.seen = None
-                config = {**step9_agent.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [capture]}
+                config = {**guarded.turn_config(bot, uuid.uuid4().hex[:8]), "callbacks": [capture]}
                 await graph.ainvoke({"messages": [HumanMessage(q["question"])]}, config)
                 if capture.seen:
                     rows.append({"id": f"{lang}-{q['id']}", "lang": lang, "check_input": capture.seen})

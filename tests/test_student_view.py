@@ -22,6 +22,7 @@ from langgraph.types import Command
 
 import tests._env  # noqa: F401  (before the engine reads its settings)
 from engine.api import app as api
+from engine.api import streaming
 from engine.users.auth import AuthStore
 from tests.test_auth import As
 
@@ -128,10 +129,10 @@ class ForStudents(unittest.TestCase):
                                ("status", {"stage": "something_new", "secret": "x"}),
                                ("sources_preview", {"text": "x"}),
                                ("done", {"answer": "ok", "sources": [], "guard": "ok"})]:
-                yield api.event(name, data)
+                yield streaming.event(name, data)
 
         async def collect():
-            return [(e.event, json.loads(e.data)) for e in [x async for x in api.for_students(stream())]]
+            return [(e.event, json.loads(e.data)) for e in [x async for x in streaming.for_students(stream())]]
         self.assertEqual(asyncio.run(collect()), [("status", {"stage": "received"}), ("status", {"stage": "working"}),
                                                   ("status", {"stage": "checking"}),
                                                   ("done", {"answer": "ok", "sources": [], "guard": "ok"})])

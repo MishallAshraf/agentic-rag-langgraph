@@ -94,7 +94,7 @@ class TheAgentSeesTheProfileTest(unittest.TestCase):
 
 class ApiPassesTheProfileTest(unittest.TestCase):
     def test_every_turn_gets_the_note_except_a_research_bot(self):
-        from engine.api.app import student_input
+        from engine.api.deps import student_input
         from engine.bot_config import BotConfig
         from engine.users.auth import User
 

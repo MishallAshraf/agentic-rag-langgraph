@@ -7,7 +7,7 @@ conversation through the tutor (bench_tokens.tutor_bot(hints="check"): the fact 
 and the hint check), streamed by the API's own stream_turn, every event timed from the send.
 
 Before Step 16, every user got that whole stream. Now a student gets it through
-api.for_students; the same recorded events are passed through it, so both views come from one run.
+engine.api.streaming.for_students; the same recorded events are passed through it, so both views come from one run.
   first visible text  before: the first draft token; after: the final, checked answer
   draft or step events  token events and status events that show the agent's work
   unchecked text shown  turns where a draft streamed to the screen is not the final answer
@@ -34,10 +34,10 @@ MENTIONS_A_DRAFT = re.compile(r"previous answer|earlier answer|my mistake|pichle
 
 
 def student_view(events: list[dict]) -> list[dict]:
-    """The recorded events as api.for_students passes them on, with their original times."""
+    """The recorded events as engine.api.streaming.for_students passes them on, with their original times."""
     from sse_starlette import ServerSentEvent
 
-    from engine.api.app import for_students
+    from engine.api.streaming import for_students
 
     async def replay():
         for i, e in enumerate(events):
@@ -66,7 +66,7 @@ async def live(label: str) -> None:
     from langgraph.checkpoint.memory import InMemorySaver
 
     from engine.agent import guarded
-    from engine.api.app import stream_turn
+    from engine.api.streaming import stream_turn
     from engine.llm import get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools

@@ -27,7 +27,8 @@ from langgraph.graph import END, START, StateGraph  # noqa: E402
 from langgraph.types import Command, interrupt  # noqa: E402
 
 import tests._env  # noqa: E402, F401  (before api.py reads its settings)
-from engine.api import app as api
+from engine.api import app as api  # noqa: E402
+from engine.api import platform as api_platform  # noqa: E402
 from engine.bot_config import ROOT  # noqa: E402
 from engine.builder import draft as builder_draft  # noqa: E402
 from engine.builder import service as builds  # noqa: E402
@@ -129,7 +130,7 @@ class BuildTests(unittest.TestCase):
         asyncio.run(make_users())
         cls.client = TestClient(api.app).__enter__()
         # Saved bots and their tests go to a temporary folder, never into the project's bots/.
-        builder_draft.BOTS_DIR = api.BOTS_DIR = WORK / "bots"
+        builder_draft.BOTS_DIR = api_platform.BOTS_DIR = WORK / "bots"
         builder_draft.BOT_EVALS_DIR = WORK / "evals"
         builds.UPLOADS_DIR = UPLOADS
         api.app.state.builds.make_graph = fake_builder
@@ -140,7 +141,7 @@ class BuildTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.client.__exit__(None, None, None)
         shutil.rmtree(WORK, ignore_errors=True)
-        builder_draft.BOTS_DIR = api.BOTS_DIR = ROOT / "bots"
+        builder_draft.BOTS_DIR = api_platform.BOTS_DIR = ROOT / "bots"
         builder_draft.BOT_EVALS_DIR = ROOT / "evals" / "bots"
         builds.UPLOADS_DIR = ROOT / "documents" / "uploads"
 

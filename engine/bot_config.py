@@ -63,7 +63,7 @@ class Knowledge(BaseModel):
     folder: str = Field(description="Folder of documents, relative to the project root.")
     collection: str = Field(description="Name tagging this bot's chunks in the vector store.")
     subject: str = Field(description="What the documents are, e.g. 'the course material on counselling'.")
-    # Lampus Phase 2, Step 12: set it when users may ask in another language (a student writing
+    # Camillo Phase 2, Step 12: set it when users may ask in another language (a student writing
     # in Roman Urdu about an English textbook). The search tool then asks for queries in it.
     language: str | None = Field(None, description="Language the documents are written in, e.g. 'English'.")
 
@@ -137,24 +137,24 @@ class BotConfig(BaseModel):
     system_prompt: str
     tools: list[str]
     approval_required: list[str] = []
-    # Lampus Phase 2, Step 13: summarise older turns when the agent's prompt would be bigger
+    # Camillo Phase 2, Step 13: summarise older turns when the agent's prompt would be bigger
     # than this many real tokens. None: the engine default (engine.agent.memory.SUMMARISE_ABOVE_TOKENS).
     summarise_above_tokens: int | None = Field(default=None, ge=1000)
-    # Lampus Phase 2, Step 14: when the agent reasons before answering. always: every turn (the
+    # Camillo Phase 2, Step 14: when the agent reasons before answering. always: every turn (the
     # model's default); hard_only: only when a small check finds the question hard; never.
     thinking: Literal["always", "hard_only", "never"] = "always"
-    # Lampus Phase 2, Step 15: code searches the knowledge before the agent's first call, instead
+    # Camillo Phase 2, Step 15: code searches the knowledge before the agent's first call, instead
     # of the model deciding to (engine/tutoring/search_first.py). Needs search_knowledge or
     # search_course_material in tools.
     search_first: bool = False
-    # Lampus Phase 2, Step 15d: the agent's prompt is fitted to this many tokens (estimated, erring
+    # Camillo Phase 2, Step 15d: the agent's prompt is fitted to this many tokens (estimated, erring
     # high) by engine/agent/context.py: the system prompt and this turn always, then the student, the
     # summary and earlier turns, newest first, while they fit. None: no limit (as before).
     context_budget_tokens: int | None = Field(default=None, ge=1000)
-    # Lampus Phase 2, Step 15e: search results from earlier turns keep only their passages' headings
+    # Camillo Phase 2, Step 15e: search results from earlier turns keep only their passages' headings
     # in the agent's prompt (the saved conversation keeps them whole); they can be searched again.
     trim_old_passages: bool = False
-    # Lampus Phase 2, Step 16: a tutor's final reply is checked for the answer to the student's
+    # Camillo Phase 2, Step 16: a tutor's final reply is checked for the answer to the student's
     # exercise, and rewritten as a hint if it gives it away (engine/tutoring/hints.py).
     hints_not_answers: bool = False
     # Step 7: fact-check final answers against the sources found in the same turn.

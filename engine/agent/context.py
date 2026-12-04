@@ -1,4 +1,4 @@
-"""The context builder: what the agent sees, built in one place (Lampus Phase 2, Step 15d; topic 39).
+"""The context builder: what the agent sees, built in one place (Camillo Phase 2, Step 15d; topic 39).
 
 Before this step the agent's prompt was the system prompt, the summary and every saved message,
 in whatever size they had grown to, with a few instructions appended in the agent node. Now

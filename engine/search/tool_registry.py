@@ -38,7 +38,7 @@ TOOL_POLICY = {
     "save_note": {"writes": True, "needs": set(),
                   "about": "Save a Markdown note for the user. Always requires the user's approval."},
     "list_notes": {"writes": False, "needs": set(), "about": "List the titles of the user's saved notes."},
-    # Lampus Phase 2, Step 15c: code computes, the model explains.
+    # Camillo Phase 2, Step 15c: code computes, the model explains.
     "check_math": {"writes": False, "needs": set(),
                    "about": "Solve a math exercise exactly (SymPy) and check each step of a worked solution."},
     # Earlier steps' tools, kept for the study assistant and older scripts.

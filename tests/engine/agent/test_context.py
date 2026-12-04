@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 15d - the context builder (course topic 39).
+"""Camillo Phase 2, Step 15d - the context builder (course topic 39).
 
     python -m unittest tests.engine.agent.test_context -v
 

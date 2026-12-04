@@ -2,11 +2,11 @@
 
 - Status: Accepted
 - Date: 2026-11-25
-- Step: Lampus Phase 1, Step 6
+- Step: Camillo Phase 1, Step 6
 
 ## Context
 
-After Step 5 the same bot held 142 chunks on one machine and 224 in the Codespace, and nothing in the database could say why. Neither copy recorded which files, which file versions, which settings or which code had produced its chunks. For Lampus that matters in two ways:
+After Step 5 the same bot held 142 chunks on one machine and 224 in the Codespace, and nothing in the database could say why. Neither copy recorded which files, which file versions, which settings or which code had produced its chunks. For Camillo that matters in two ways:
 
 - **Trust:** when a student or teacher questions an answer, we must be able to show exactly which document, and which version of it, the cited chunk came from.
 - **Cost:** every ingest deleted the whole collection and embedded every chunk again. Re-indexing a school's materials after one teacher fixes one typo should not redo the rest.

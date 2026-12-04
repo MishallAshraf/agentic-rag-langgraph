@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 3 - The auth store under concurrent requests (course topics 4 and 6).
+"""Camillo Phase 1, Step 3 - The auth store under concurrent requests (course topics 4 and 6).
 
     python -m unittest tests.engine.users.test_store_concurrency -v
 

@@ -1,4 +1,4 @@
-"""Gemini's OpenAI-compatible endpoint: thought signatures on tool calls (Lampus Phase 2, Step 15d).
+"""Gemini's OpenAI-compatible endpoint: thought signatures on tool calls (Camillo Phase 2, Step 15d).
 
     python -m unittest tests.engine.test_gemini -v
 

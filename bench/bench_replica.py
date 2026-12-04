@@ -1,4 +1,4 @@
-"""Where do searches run, and how far behind is the read replica? (Lampus Phase 1, Step 9)
+"""Where do searches run, and how far behind is the read replica? (Camillo Phase 1, Step 9)
 
     python bench/bench_replica.py --label "..."   # while or after a load test
 

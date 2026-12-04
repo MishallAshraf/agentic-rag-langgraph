@@ -9,7 +9,7 @@ Events in a stream, in order:
 
 Tokens are a preview. The fact check can reject a draft after it was streamed; the next draft then
 streams under a new message_id, and "done" carries the answer that was actually kept. A student sees
-neither tokens nor steps (for_students, Lampus Phase 2, Step 16)."""
+neither tokens nor steps (for_students, Camillo Phase 2, Step 16)."""
 
 import asyncio
 import json
@@ -103,7 +103,7 @@ async def stream_turn(graph, config, graph_input, release, on_end):
     The caller holds the conversation's lock; release() frees it when the turn
     ends. on_end(tokens, result, nodes) runs however the turn ends, to record usage and audit it.
     """
-    usage = NodeUsage()  # tokens of every model call in the turn, per graph node (Lampus Step 13)
+    usage = NodeUsage()  # tokens of every model call in the turn, per graph node (Camillo Step 13)
     config = {**config, "callbacks": [usage]}
     result = "done"
     try:
@@ -174,7 +174,7 @@ async def replay_reply(stored: dict):
     yield ServerSentEvent(event=stored["event"], data=stored["data"])
 
 
-# Lampus Phase 2, Step 16: nothing unchecked on screen. The draft streams token by token before the
+# Camillo Phase 2, Step 16: nothing unchecked on screen. The draft streams token by token before the
 # fact check and the hint check have read it, and the steps show the agent's searches. A student
 # sees neither: only that the message arrived, two progress events with no content, and the final
 # answer once every check has passed. Admins trying a bot still see everything.

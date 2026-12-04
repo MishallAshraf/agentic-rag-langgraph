@@ -2,7 +2,7 @@
 
 - Status: Accepted (done, checked against a baseline)
 - Date: 2026-12-03
-- Step: the restructure between Lampus Phase 2 and Phase 3 ([restructure.md](../restructure.md))
+- Step: the restructure between Camillo Phase 2 and Phase 3 ([restructure.md](../restructure.md))
 
 ## Context
 
@@ -22,17 +22,17 @@ To find the fact check or the memory, a reader (a recruiter, a new contributor, 
 - The build diary becomes `docs/history.md`, and the README fits on one screen.
 
 **Layout from Karpathy's repos** (nanochat, nanoGPT):
-- the library (`engine/`, `lampus/`) is kept apart from things you run (`scripts/`), things that measure (`bench/`, `evals/`) and the lab bench (`dev/`);
+- the library (`engine/`, `camillo/`) is kept apart from things you run (`scripts/`), things that measure (`bench/`, `evals/`) and the lab bench (`dev/`);
 - the old learning steps move to `dev/early_steps/` and still run. Nothing shipped imports them.
 
 **Rules in code, not prose.** `tests/test_boundaries.py` fails if:
-- `engine/` imports `lampus/`, or anything shipped imports `dev/`, `bench/`, `evals/`, `tests/` or `scripts/`;
+- `engine/` imports `camillo/`, or anything shipped imports `dev/`, `bench/`, `evals/`, `tests/` or `scripts/`;
 - a file is named `step…`;
 - a module is added at `engine/`'s top level.
 
 **The tutoring features stay in the engine, in `engine/tutoring/`.** Arithmetic and math checks, hints, difficulty, search-first and the learner profile are each switched on by a field in a bot's YAML (`search_first`, `thinking`, `hints_not_answers`, the `check_math` tool). A bot that doesn't set the field never reaches the code.
-- Moving them into `lampus/` would need one of two things. Either the engine imports `lampus` (breaking the rule above), or a plug-in registry that nothing else needs yet.
-- **Revisit** when a second product uses the engine and must not ship these features. Then the registry earns its keep, and `engine/tutoring/` moves to `lampus/tutoring/`.
+- Moving them into `camillo/` would need one of two things. Either the engine imports `camillo` (breaking the rule above), or a plug-in registry that nothing else needs yet.
+- **Revisit** when a second product uses the engine and must not ship these features. Then the registry earns its keep, and `engine/tutoring/` moves to `camillo/tutoring/`.
 
 **No logic change.**
 - Every move is `git mv`, so `git log --follow` keeps each file's history.
@@ -54,7 +54,7 @@ Each step was run in the Codespace against the baseline taken at the tag `pre-re
 ## Alternatives
 
 - **Leave the files where they were and only rewrite the README.** Cheaper, but the file names would still mislead every reader, and Claude would keep copying the step-by-step pattern.
-- **Move the tutoring code into `lampus/` with a plug-in registry now.** Correct in the long run, but a registry with one user is speculation. Its revisit trigger is recorded above.
+- **Move the tutoring code into `camillo/` with a plug-in registry now.** Correct in the long run, but a registry with one user is speculation. Its revisit trigger is recorded above.
 - **Split the large quality files too** (`quality/analysis.py`, 723 lines; `quality/improve.py`, 638 lines). Each is one pipeline that reads top to bottom. Splitting them would be churn without a reader's question it answers. Revisit if either grows a second job.
 
 ## Consequences

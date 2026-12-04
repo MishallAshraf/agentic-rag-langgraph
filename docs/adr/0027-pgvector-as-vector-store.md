@@ -2,20 +2,20 @@
 
 - Status: Accepted
 - Date: 2026-11-25
-- Step: Lampus Phase 1, Step 5
+- Step: Camillo Phase 1, Step 5
 - Supersedes: [0001](0001-chroma-as-vector-store.md)
 
 ## Context
 
-Each bot's document chunks and their embeddings lived in Chroma, embedded in the Python process and saved to the `chroma_db/` folder. ADR 0001 already named the limit: it suits one process. In Step 9 Lampus runs several API copies, which must all search the same documents, and everything else the engine stores is already in Postgres (ADRs 0025 and 0026).
+Each bot's document chunks and their embeddings lived in Chroma, embedded in the Python process and saved to the `chroma_db/` folder. ADR 0001 already named the limit: it suits one process. In Step 9 Camillo runs several API copies, which must all search the same documents, and everything else the engine stores is already in Postgres (ADRs 0025 and 0026).
 
-Course topic 20 (vector databases and ANN indexes) also asked a question this step had to answer with numbers: does Lampus need an approximate index such as HNSW?
+Course topic 20 (vector databases and ANN indexes) also asked a question this step had to answer with numbers: does Camillo need an approximate index such as HNSW?
 
 ## Decision
 
 - Store chunks in one Postgres table, `chunks` (`engine/store/vectors.sql`): the bot's collection name, the chunk id, text, metadata as JSONB, and the 384-number embedding as a pgvector `vector(384)`. The primary key `(collection, id)` is also the index that finds one bot's chunks.
 - `engine/vectorstore.py` now holds a small `VectorStore` class with the methods the engine used from Chroma (`reset_collection`, `add_documents`, `similarity_search`, `get`, `count`). Retrieval (BM25, hybrid, reranking) is unchanged.
-- **No HNSW index for now: every search is exact, inside one bot.** Measured below: at Lampus's size an exact search is as fast as Chroma's and never misses, while an HNSW index on a table shared by many bots silently lost most results.
+- **No HNSW index for now: every search is exact, inside one bot.** Measured below: at Camillo's size an exact search is as fast as Chroma's and never misses, while an HNSW index on a table shared by many bots silently lost most results.
 - Install the extension in the `public` schema, so a throwaway test schema can be dropped without removing it.
 - `engine/migrate_chroma.py` copies every Chroma collection with its stored embeddings (no re-embedding) and checks the counts.
 

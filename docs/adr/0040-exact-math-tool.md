@@ -2,7 +2,7 @@
 
 - Status: Accepted (the tool, its offline measure, and the live measure on the tutor, 2026-12-02)
 - Date: 2026-12-01
-- Step: Lampus Phase 2, Step 15c (course topic 61, guardrails: deterministic and model-based)
+- Step: Camillo Phase 2, Step 15c (course topic 61, guardrails: deterministic and model-based)
 
 ## Context
 
@@ -24,13 +24,13 @@ The rule for a tutor that explains math: the model explains, code computes.
 - It is registered in `engine/tool_registry.py` as a read-only tool any bot may name (no knowledge, no approval).
 - sympy 1.14.0 and mpmath 1.3.0 are pinned in `requirements.txt`.
 
-**The tutor gets it** (decided after the live measure below): `check_math` in its tools, and one line in its prompt (`CHECK_MATH_RULE` in `lampus/bench/bench_tokens.py`, where the tutor is defined until it has a bot file): when an answer works out a calculation or solves an equation, call `check_math` first with the exercise and every step that has an "=", fix what it marks wrong, and use its exact answer.
+**The tutor gets it** (decided after the live measure below): `check_math` in its tools, and one line in its prompt (`CHECK_MATH_RULE` in `camillo/bench/bench_tokens.py`, where the tutor is defined until it has a bot file): when an answer works out a calculation or solves an equation, call `check_math` first with the exercise and every step that has an "=", fix what it marks wrong, and use its exact answer.
 
 **A fix from the live turns:** the tutor worked "25% of 1200" as a proportion with its own letter, "n/1200 = 25/100". The exercise has no letter, so the tool read the step as an identity and marked it wrong: a false alarm, in 3 of 44 turns. Now a single letter the exercise doesn't have stands for the exercise's answer ("n = 300" is right, "n = 250" is wrong). A test covers it, and the offline numbers below are unchanged.
 
 ## Measured
 
-`lampus/bench/bench_math_check.py`, `results/math_check.json`, on `lampus/evals/worked_steps.jsonl`: 40 worked solutions (20 English, 20 Roman Urdu), **synthetic**, written for this step and labelled step by step by hand. 20 are right; 20 have 25 wrong steps between them (fractions, decimals, percent, order of operations, powers, equations).
+`camillo/bench/bench_math_check.py`, `results/math_check.json`, on `camillo/evals/worked_steps.jsonl`: 40 worked solutions (20 English, 20 Roman Urdu), **synthetic**, written for this step and labelled step by step by hand. 20 are right; 20 have 25 wrong steps between them (fractions, decimals, percent, order of operations, powers, equations).
 
 - **Before:** what checks sums today is the 15a check, reading the solution as the tutor writes it (the model fact check doesn't redo arithmetic, ADR 0037).
 - **After:** `check_math`, given the exercise and the steps as the tool asks for them.
@@ -48,7 +48,7 @@ The rule for a tutor that explains math: the model explains, code computes.
 
 ### Live: the tutor with and without the tool
 
-`python -m lampus.bench.bench_math_check live without-tool` and `live with-tool --tool`, then `rescore <label>` (`results/math_check.json`, "live"; the answers in `lampus/bench/cache/math_live_*.json`). The tutor (Haiku 5.5, thinking on, search first, fact check on) is asked each of the 22 exercises in the set once in English ("Solve x/4 = 3 step by step.") and once in Roman Urdu: 44 turns per run, 2026-12-02.
+`python -m camillo.bench.bench_math_check live without-tool` and `live with-tool --tool`, then `rescore <label>` (`results/math_check.json`, "live"; the answers in `camillo/bench/cache/math_live_*.json`). The tutor (Haiku 5.5, thinking on, search first, fact check on) is asked each of the 22 exercises in the set once in English ("Solve x/4 = 3 step by step.") and once in Roman Urdu: 44 turns per run, 2026-12-02.
 
 Every "=" in each final answer was checked with `check_step`, then every flagged equation was read by hand.
 

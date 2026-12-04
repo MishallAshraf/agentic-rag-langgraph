@@ -89,7 +89,7 @@ def main():
     save_chunks(chunks, CHUNKS_DIR)
     print(f"Saved chunks to {CHUNKS_DIR}")
 
-    # Only new and edited files are stored again (lineage, Lampus Phase 1 Step 6).
+    # Only new and edited files are stored again (lineage, Camillo Phase 1 Step 6).
     stats = sync(CLEAN_COLLECTION, DOCUMENTS_DIR, files, chunk_file, chunk_id, loader="engine.ingest.clean")
     print(f"Stored {stats['chunks']} chunks in collection '{CLEAN_COLLECTION}' (run {stats['run']}: "
           f"{stats['files_changed']} files changed, {stats['chunks_embedded']} chunks embedded, "

@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 15 - search as a workflow step (course topic 39).
+"""Camillo Phase 2, Step 15 - search as a workflow step (course topic 39).
 
     python -m unittest tests.engine.tutoring.test_search_first -v
 
@@ -57,7 +57,7 @@ def bot(search_first: bool, language: str | None = "English"):
     from engine.bot_config import BotConfig, Knowledge
 
     return BotConfig(id="first_bot", name="t", description="t", system_prompt="t", tools=["search_knowledge"],
-                     knowledge=Knowledge(folder="lampus", collection="prealgebra", subject="Prealgebra 2e", language=language),
+                     knowledge=Knowledge(folder="camillo", collection="prealgebra", subject="Prealgebra 2e", language=language),
                      search_first=search_first)
 
 
@@ -115,7 +115,7 @@ class QueryWriterTest(unittest.TestCase):
         from engine.bot_config import Knowledge
 
         llm = Scripted(responses=[], prompts=[], writer_inputs=[])
-        write = make_query_writer(llm, Knowledge(folder="lampus", collection="docs", subject="the handbook"))
+        write = make_query_writer(llm, Knowledge(folder="camillo", collection="docs", subject="the handbook"))
         self.assertEqual(write("how do refunds work"), "how do refunds work")
         self.assertEqual(llm.writer_inputs, [])
 

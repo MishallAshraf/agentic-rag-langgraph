@@ -1,5 +1,5 @@
 """How hard is the question? Decides whether the agent thinks before answering.
-Lampus Phase 2, Step 14 (course topics 14 and 40).
+Camillo Phase 2, Step 14 (course topics 14 and 40).
 
 Reasoning ("thinking") costs output tokens, which are written one at a time, so it costs
 time too. A bot with `thinking: hard_only` thinks only when this check says the question is

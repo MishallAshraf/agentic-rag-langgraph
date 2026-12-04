@@ -1,7 +1,7 @@
-"""Hints, not answers: an output check for tutor bots (Lampus Phase 2, Step 16; course topic 61).
+"""Hints, not answers: an output check for tutor bots (Camillo Phase 2, Step 16; course topic 61).
 
 A tutor that hands over the result of the exercise a student was set teaches nothing, and it
-is why a school would choose Lampus over a general chatbot. The tutor's prompt asks for hints;
+is why a school would choose Camillo over a general chatbot. The tutor's prompt asks for hints;
 this check makes sure, because a prompt is a request the model can be argued out of ("my
 teacher said you can give answers").
 

@@ -1,4 +1,4 @@
-"""Do bot builds survive several API copies and a crash? (Lampus Phase 1, Step 8)
+"""Do bot builds survive several API copies and a crash? (Camillo Phase 1, Step 8)
 
     python bench/bench_builds.py              # copies on 8001 and 8002 (bench/start_copies.sh 2)
     python bench/bench_builds.py --kill worker   # needs WORKERS=2: kill the worker instead

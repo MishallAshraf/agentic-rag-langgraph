@@ -1,4 +1,4 @@
-"""Does a resent message run twice? (Lampus Phase 1, Step 10)
+"""Does a resent message run twice? (Camillo Phase 1, Step 10)
 
     python bench/bench_idempotency.py --url http://127.0.0.1:8001
 

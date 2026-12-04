@@ -1,9 +1,9 @@
-"""Does search find the right textbook page? Lampus Phase 2, Step 11 (topics 18, 41).
+"""Does search find the right textbook page? Camillo Phase 2, Step 11 (topics 18, 41).
 
-    python -m lampus.ingest_textbook --fixed && python -m lampus.ingest_textbook
-    python -m lampus.bench.bench_retrieval
+    python -m camillo.ingest_textbook --fixed && python -m camillo.ingest_textbook
+    python -m camillo.bench.bench_retrieval
 
-For each of 30 student questions (lampus/evals/questions.jsonl), the page that
+For each of 30 student questions (camillo/evals/questions.jsonl), the page that
 answers it is found independently of either loader: the question carries a
 phrase from the book, and the expected pages are the printed pages of the PDF
 where that phrase appears (chapters 4-6). A question counts as found when one
@@ -17,7 +17,7 @@ Compared, for each search mode (vector, keyword, hybrid, rerank):
   after           web text with math, cut by the book's structure, printed pages
 
 Also: how often the top 5 for 5 answer-seeking questions include answer-key text.
-Writes lampus/bench/results/retrieval.json.
+Writes camillo/bench/results/retrieval.json.
 """
 
 import json
@@ -25,9 +25,9 @@ import statistics
 import time
 from pathlib import Path
 
+from camillo.ingest_textbook import CHAPTERS, COLLECTION, FIXED_COLLECTION, fixed_ranges, pdf_pages
+from camillo.textbook import words
 from engine.search.retrieval import get_retriever
-from lampus.ingest_textbook import CHAPTERS, COLLECTION, FIXED_COLLECTION, fixed_ranges, pdf_pages
-from lampus.textbook import words
 
 HERE = Path(__file__).parent
 EVALS = HERE.parent / "evals"

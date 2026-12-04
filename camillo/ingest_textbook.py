@@ -1,11 +1,11 @@
 """Ingest the tutor's textbook into the vector store.
 
-    python -m lampus.ingest_textbook            # web text + printed pages, cut by the book's structure
-    python -m lampus.ingest_textbook --fixed    # the engine's PDF loader and 1,000-character chunks (the "before")
+    python -m camillo.ingest_textbook            # web text + printed pages, cut by the book's structure
+    python -m camillo.ingest_textbook --fixed    # the engine's PDF loader and 1,000-character chunks (the "before")
 
 Uses the Step 6 lineage sync (engine/ingest/lineage.py): run it again and only edited
 files are re-chunked, only changed chunks embedded. Download the book first:
-python -m lampus.textbooks.fetch
+python -m camillo.textbooks.fetch
 """
 
 import argparse
@@ -15,15 +15,15 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
+from camillo.textbook import FOLDER, PDF, WEB, PdfPages, load_page
 from engine.ingest.clean import load_pdf
 from engine.ingest.lineage import sync
 from engine.ingest.loaders import split_documents
 from engine.ingest.pipeline import chunk_id as engine_chunk_id
-from lampus.textbook import FOLDER, PDF, WEB, PdfPages, load_page
 
 COLLECTION = "prealgebra"
 FIXED_COLLECTION = "prealgebra_fixed"
-CHAPTERS = (4, 5, 6)  # the chapters fetched; see lampus/textbooks/fetch.py
+CHAPTERS = (4, 5, 6)  # the chapters fetched; see camillo/textbooks/fetch.py
 
 
 @lru_cache(maxsize=1)
@@ -64,10 +64,10 @@ def main():
     parser.add_argument("--fixed", action="store_true", help="the engine's PDF loader and fixed-size chunks")
     args = parser.parse_args()
     if not PDF.exists():
-        raise SystemExit("The textbook isn't downloaded. Run: python -m lampus.textbooks.fetch")
+        raise SystemExit("The textbook isn't downloaded. Run: python -m camillo.textbooks.fetch")
     started = time.perf_counter()
     if args.fixed:
-        stats = sync(FIXED_COLLECTION, FOLDER, [PDF], fixed_chunks, engine_chunk_id, loader="lampus.ingest_textbook --fixed")
+        stats = sync(FIXED_COLLECTION, FOLDER, [PDF], fixed_chunks, engine_chunk_id, loader="camillo.ingest_textbook --fixed")
     else:
         files = sorted(WEB.glob("*.html"))
 
@@ -77,7 +77,7 @@ def main():
                 doc.metadata["slug"] = file.stem
             return docs
 
-        stats = sync(COLLECTION, FOLDER, files, chunk_file, sections_id, loader="lampus.ingest_textbook")
+        stats = sync(COLLECTION, FOLDER, files, chunk_file, sections_id, loader="camillo.ingest_textbook")
     print(f"{stats['chunks']} chunks in '{FIXED_COLLECTION if args.fixed else COLLECTION}' "
           f"({stats['files_changed']} files changed, {stats['chunks_embedded']} chunks embedded, "
           f"{stats['chunks_reused']} reused) in {time.perf_counter() - started:.0f} s")

@@ -2,7 +2,7 @@
 
 - Status: Accepted (built, tested and measured)
 - Date: 2026-12-02
-- Step: Lampus Phase 2, Step 16 and "Student view" (course topic 61, guardrails)
+- Step: Camillo Phase 2, Step 16 and "Student view" (course topic 61, guardrails)
 
 ## Context
 
@@ -30,13 +30,13 @@ Nothing else is passed on: no tokens, no search queries, no tool names. **Deny b
 
 ## Measured
 
-`python -m lampus.bench.bench_stream live student-view`, on `lampus/evals/hint_set.jsonl` (40 first messages, English and Roman Urdu, **synthetic**, ADR 0044).
+`python -m camillo.bench.bench_stream live student-view`, on `camillo/evals/hint_set.jsonl` (40 first messages, English and Roman Urdu, **synthetic**, ADR 0044).
 - **Setup:** each message is the first turn of a new conversation through the tutor as configured after ADR 0044: search first, the fact check, `check_math`, the hint rule and the hint check. Haiku 5.5, 2026-12-02.
 - **How it is streamed:** by the API's own `stream_turn`, every event timed from the send, 3 turns at a time.
 - **Before:** what every user got until now.
 - **After:** the same recorded events passed through `for_students`, so both views come from one run.
 
-Results are in `results/stream.json`, the events in `lampus/bench/cache/stream_student-view.json`.
+Results are in `results/stream.json`, the events in `camillo/bench/cache/stream_student-view.json`.
 
 | | Before | After (student) |
 | --- | --- | --- |

@@ -1,9 +1,9 @@
-"""Does the learner profile make the first answer come in the student's language? Lampus Phase 2, Step 15f (topic 39).
+"""Does the learner profile make the first answer come in the student's language? Camillo Phase 2, Step 15f (topic 39).
 
-    python -m lampus.bench.bench_profile detector     # check the language detector on saved answers (no model calls)
-    python -m lampus.bench.bench_profile live <label> # 60 first turns (LLM calls)
+    python -m camillo.bench.bench_profile detector     # check the language detector on saved answers (no model calls)
+    python -m camillo.bench.bench_profile live <label> # 60 first turns (LLM calls)
 
-lampus/evals/first_turns.jsonl (synthetic, written for this step): 20 first messages from a
+camillo/evals/first_turns.jsonl (synthetic, written for this step): 20 first messages from a
 student who prefers Roman Urdu. 16 show no language: a bare exercise ("3/4 + 1/6") or a few
 English textbook words ("what is a mixed number"). 4 are in Roman Urdu, as a control.
 
@@ -14,11 +14,11 @@ live: each message is the first turn of a new conversation, through the guarded 
   english     profile: grade 6, English (a check that the profile isn't just pushing Roman Urdu)
 Each answer's language is read by reply_language(), a word count with no model call.
 
-detector: reply_language() on the answers saved by earlier runs (lampus/bench/cache), where the
+detector: reply_language() on the answers saved by earlier runs (camillo/bench/cache), where the
 question's language is known. Agreement there is how far the detector can be trusted; every
 disagreement is listed to read.
 
-Writes lampus/bench/results/profile.json ("live", per label) and lampus/bench/cache/profile_live_<label>.json
+Writes camillo/bench/results/profile.json ("live", per label) and camillo/bench/cache/profile_live_<label>.json
 (the answers). Labels so far: profile-wins (the profile's language over the student's own),
 message-wins (the student's own language first; the profile's for messages that show none).
 """
@@ -78,13 +78,13 @@ async def live(label: str) -> None:
     from langchain_core.messages import AIMessage, HumanMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
+    from camillo.bench.bench_tokens import tutor_bot
     from engine.agent import guarded as guarded_graph
     from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools
     from engine.tutoring.profile import Profile, student_note
-    from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot()

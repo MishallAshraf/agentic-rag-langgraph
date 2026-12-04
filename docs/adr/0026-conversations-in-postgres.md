@@ -2,12 +2,12 @@
 
 - Status: Accepted
 - Date: 2026-11-25
-- Step: Lampus Phase 1, Step 4
+- Step: Camillo Phase 1, Step 4
 - Supersedes the storage part of: [0009](0009-sqlite-checkpoints-and-summary-compaction.md) (summary compaction is unchanged)
 
 ## Context
 
-LangGraph saves a checkpoint of each conversation after every step, so a conversation can resume after a restart, or after a pause for human approval. The checkpoints lived in `data/checkpoints.sqlite` through `AsyncSqliteSaver`, which uses one connection guarded by a lock. Two problems for Lampus:
+LangGraph saves a checkpoint of each conversation after every step, so a conversation can resume after a restart, or after a pause for human approval. The checkpoints lived in `data/checkpoints.sqlite` through `AsyncSqliteSaver`, which uses one connection guarded by a lock. Two problems for Camillo:
 
 - **Concurrency:** every conversation's reads and writes queue for that one connection. A benchmark of the store alone stayed flat at about 465 operations per second however many conversations ran, and one turn's saving grew from 11 ms (1 conversation) to 550 ms (50).
 - **Several API copies (Step 9):** a SQLite file on one machine can't be shared, so a student whose next message reached another copy would lose the conversation.

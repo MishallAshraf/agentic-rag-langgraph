@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 14 - thinking only where it helps (course topic 14).
+"""Camillo Phase 2, Step 14 - thinking only where it helps (course topic 14).
 
     python -m unittest tests.engine.tutoring.test_thinking -v
 

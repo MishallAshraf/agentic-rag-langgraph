@@ -2,17 +2,17 @@
 
 - Status: Accepted
 - Date: 2026-11-26
-- Step: Lampus Phase 1, Step 10
+- Step: Camillo Phase 1, Step 10
 
 ## Context
 
-Lampus's API was written for its own web app. Two kinds of new client are coming: phone apps on unreliable connections, and the schools' own systems.
+Camillo's API was written for its own web app. Two kinds of new client are coming: phone apps on unreliable connections, and the schools' own systems.
 
 Three problems follow (course topic 9, API design):
 
 1. **Paths without a version.** The first incompatible change to a route would break every client at once.
 2. **A resent message runs twice.** A phone sends a message, the answer comes back, the connection drops before the app sees the end of it, and the app sends the message again. The server can't tell a resend from a new message. Measured with 10 students who each resend one message (`loadtest/bench_idempotency.py`): all 10 messages ran twice, 20 turns were charged for 10 questions, and each question sits in its conversation twice.
-3. **Schools must poll.** A school that wants to know when a bot is ready, or that a student's message was flagged as a crisis, has to keep asking. An HTTP POST from Lampus to the school (a webhook) fixes that. But the school's endpoint is public, so it must be able to tell Lampus's messages from anyone else's.
+3. **Schools must poll.** A school that wants to know when a bot is ready, or that a student's message was flagged as a crisis, has to keep asking. An HTTP POST from Camillo to the school (a webhook) fixes that. But the school's endpoint is public, so it must be able to tell Camillo's messages from anyone else's.
 
 ## Decision
 
@@ -82,7 +82,7 @@ GitHub Codespace (2 cores), one API copy and one worker, the fake model.
 
 ## Alternatives considered
 
-- **Version in a header** (`Accept: application/vnd.lampus.v1+json`): keeps URLs clean, but it is invisible in logs, harder to try in a browser, and easy for a client to forget. A path prefix is what most public APIs use.
+- **Version in a header** (`Accept: application/vnd.camillo.v1+json`): keeps URLs clean, but it is invisible in logs, harder to try in a browser, and easy for a client to forget. A path prefix is what most public APIs use.
 - **No versioning, only additive changes:** works until the first change that isn't additive, and then every client breaks at once.
 - **Idempotency keys in Redis:** faster, but Redis here keeps nothing on disk (Step 7). A key lost in a restart would let a resend run twice, the exact failure this prevents. Postgres also makes the claim and its outcome durable together.
 - **Deduplicating on the message text** instead of a key: a student may honestly ask the same question twice ("and again?"). Only the client knows whether a request is a resend.

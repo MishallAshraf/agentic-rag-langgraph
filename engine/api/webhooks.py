@@ -1,8 +1,8 @@
-"""Lampus Phase 1, Step 10 - Signed webhooks to a school's own systems (course topic 9).
+"""Camillo Phase 1, Step 10 - Signed webhooks to a school's own systems (course topic 9).
 
     python -m engine.api.webhooks secret        # print a new signing secret for WEBHOOK_SECRET
 
-A webhook is an HTTP POST that Lampus sends to a school's server when something
+A webhook is an HTTP POST that Camillo sends to a school's server when something
 happens, so the school doesn't have to keep asking. Events (ids only, never
 message text):
 

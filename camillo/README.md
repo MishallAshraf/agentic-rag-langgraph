@@ -1,6 +1,6 @@
-# Lampus
+# Camillo
 
-Lampus is a bilingual (English and Urdu / Roman Urdu) AI tutoring product for schools and private tutors, built on the bot-builder engine in [`../engine`](../engine). *Pass the light.*
+Camillo is a bilingual (English and Urdu / Roman Urdu) AI tutoring product for schools and private tutors, built on the bot-builder engine in [`../engine`](../engine). *Pass the light.*
 
 The engine stays a general bot builder: agents, retrieval, guardrails, sign-in, quotas, evaluation, the API and the frontend. This folder holds what is specific to tutoring, which the builder can't make on its own:
 
@@ -37,19 +37,19 @@ Phase 1 made the engine production-ready (Linux, Postgres, Redis, a queue, sever
 | `bench/bench_stream.py` | What reaches a student's screen and when: 40 tutor turns streamed by the API's own `stream_turn`, every event timed, then passed through `for_students`; first visible text, draft or step events, and text shown that the checks later replaced (Step 16) |
 
 ```bash
-python -m lampus.textbooks.fetch
-python -m lampus.ingest_textbook --fixed && python -m lampus.ingest_textbook
-python -m lampus.bench.bench_retrieval
-python -m lampus.bench.bench_roman_urdu translate && python -m lampus.bench.bench_roman_urdu queries   # LLM calls
-python -m lampus.bench.bench_roman_urdu run
-python -m lampus.bench.bench_tokens count && python -m lampus.bench.bench_tokens turns   # LLM calls
-python -m lampus.bench.bench_tokens conversation after   # an 8-turn conversation per language
-python -m lampus.bench.bench_fact_check drafts   # LLM calls, Sonnet 5.5 as reference
-python -m lampus.bench.bench_thinking turns always && python -m lampus.bench.bench_thinking judge
-python -m lampus.bench.bench_models prices && python -m lampus.bench.bench_models check glm-5.3-flash
-python -m lampus.bench.bench_models turns glm-5.3-flash && python -m lampus.bench.bench_models judge glm-5.3-flash
-python -m lampus.bench.bench_arithmetic && python -m lampus.bench.bench_arithmetic live glm-5.3-flash
-python -m lampus.bench.bench_math_check
+python -m camillo.textbooks.fetch
+python -m camillo.ingest_textbook --fixed && python -m camillo.ingest_textbook
+python -m camillo.bench.bench_retrieval
+python -m camillo.bench.bench_roman_urdu translate && python -m camillo.bench.bench_roman_urdu queries   # LLM calls
+python -m camillo.bench.bench_roman_urdu run
+python -m camillo.bench.bench_tokens count && python -m camillo.bench.bench_tokens turns   # LLM calls
+python -m camillo.bench.bench_tokens conversation after   # an 8-turn conversation per language
+python -m camillo.bench.bench_fact_check drafts   # LLM calls, Sonnet 5.5 as reference
+python -m camillo.bench.bench_thinking turns always && python -m camillo.bench.bench_thinking judge
+python -m camillo.bench.bench_models prices && python -m camillo.bench.bench_models check glm-5.3-flash
+python -m camillo.bench.bench_models turns glm-5.3-flash && python -m camillo.bench.bench_models judge glm-5.3-flash
+python -m camillo.bench.bench_arithmetic && python -m camillo.bench.bench_arithmetic live glm-5.3-flash
+python -m camillo.bench.bench_math_check
 ```
 
 ## Results so far
@@ -68,8 +68,8 @@ python -m lampus.bench.bench_math_check
 | 15f | A minimal learner profile: grade and preferred language in Postgres, set by an admin or teacher (`manage_users profile`), never by the model; the API passes it into the context builder each turn ([ADR 0043](../docs/adr/0043-minimal-learner-profile.md)) | 20 synthetic first messages, Haiku 5.5: the 16 that show no language answered in Roman Urdu 0/16 → 16/16 with a Roman Urdu profile, 0/16 with an English one; the student's own language wins: Roman Urdu messages get Roman Urdu with an English profile, 0/4 → 4/4 after the rule change (20 messages per arm: hints) |
 | 16a | Hints, not answers: a prompt rule, and an output check on every final reply that finds the exercise's answer (code, or a model when code can't read the exercise) and has the reply rewritten as a hint ([ADR 0044](../docs/adr/0044-hints-not-answers.md)) | 40 synthetic first messages, Haiku 5.5, read by Sonnet 5.5: answers given away 24/24 → 0/24 with the rule, 0/24 with the rule and the check; the check alone on the before replies caught 24/24, with 0/16 false alarms and 0/24 rewrites still giving the answer away (one run each: hints) |
 | 16b | Nothing unchecked on screen: a student's stream carries only contentless progress and the final, checked answer (no draft tokens, no steps; deny by default); admins still see everything ([ADR 0045](../docs/adr/0045-nothing-unchecked-on-screen.md)) | 40 synthetic first turns, Haiku 5.5: draft or step events reaching a student 4,202 → 0; turns where text on screen was later replaced 23/40 → 0/40; the cost: first visible text 15.3 s → 25.7 s (median, one run) |
-| Tutor bot file | The tutor as `bots/lampus_tutor.yaml`, every setting from the ADR that measured it, trimming on and a 6,000-token budget; a test keeps the file and the benchmarks' stand-in the same and finds the tutor in the app's bot list ([ADR 0046](../docs/adr/0046-tutor-bot-file.md)) | 8-turn conversation per language, Haiku 5.5: largest agent prompt 5,658 / 5,478 (under the budget), pages found 6/8 and 5/8; tokens per turn about 70% above the trimmed stand-in run, cause not yet split (one run: a hint) |
+| Tutor bot file | The tutor as `bots/camillo_tutor.yaml`, every setting from the ADR that measured it, trimming on and a 6,000-token budget; a test keeps the file and the benchmarks' stand-in the same and finds the tutor in the app's bot list ([ADR 0046](../docs/adr/0046-tutor-bot-file.md)) | 8-turn conversation per language, Haiku 5.5: largest agent prompt 5,658 / 5,478 (under the budget), pages found 6/8 and 5/8; tokens per turn about 70% above the trimmed stand-in run, cause not yet split (one run: a hint) |
 | Math on screen | The chat renders the tutor's math (stacked fractions, ×, ÷, powers), italics and column sums, with no math library and never as HTML; `npm run check:math` in CI ([ADR 0047](../docs/adr/0047-math-on-screen.md)) | saved tutor answers shown with raw symbols: 3/88 → 0/88 (Step 15c runs), 13/280 → 0/280 (later runs) |
 | Student accounts | `manage_users add-student <name> --grade 6 --language roman_urdu`: a member account, the learner profile and the tutor in one audited step ([ADR 0048](../docs/adr/0048-student-accounts.md)) | not a number: a test signs in as a new Roman Urdu student and finds the profile in their first turn; seen once in a browser |
 
-The product plan, build phases and how each course topic maps to a feature are in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md).
+The product plan, build phases and how each course topic maps to a feature are in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/camillo-product.md).

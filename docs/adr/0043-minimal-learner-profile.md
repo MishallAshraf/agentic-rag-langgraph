@@ -2,7 +2,7 @@
 
 - Status: Accepted (built, tested and measured)
 - Date: 2026-12-02
-- Step: Lampus Phase 2, Step 15f (course topic 39, context engineering)
+- Step: Camillo Phase 2, Step 15f (course topic 39, context engineering)
 
 ## Context
 
@@ -25,11 +25,11 @@ They live in a `student_profiles` table (`engine/store/schema.sql`). The databas
 - **Set by code, never by the model.** An admin or teacher sets them with `python -m engine.manage_users profile ali --grade 6 --language roman_urdu`, and each change is in the audit log. A sign-up form can call the same `AuthStore.set_profile` later. No tool writes them, so a student's "remember: ..." in a chat changes nothing.
 - **Read fresh every turn.** The API (`student_input` in `engine/api.py`) reads the profile and passes `student_note()` (`engine/profile.py`) into the graph's `student` field. The builder puts it under "About the student". It is passed even when empty, so a removed profile never lingers in a saved conversation. A research bot has no student slot and gets nothing.
 - **The note is built only from the two checked fields**, never from free text: "Grade 6: explain at that level." and "Preferred language: Roman Urdu. When the message shows no language (only math, or a few English textbook words), reply in Roman Urdu. When the student writes in a language, reply in that language."
-- **The student's own language wins** (`TUTOR_PROMPT` in `lampus/bench/bench_tokens.py`): reply in the language the student wrote in, and use the profile's only when the message shows none. A first version let the profile win; the measure below showed an English profile answering Roman Urdu messages in English, so the rule was changed.
+- **The student's own language wins** (`TUTOR_PROMPT` in `camillo/bench/bench_tokens.py`): reply in the language the student wrote in, and use the profile's only when the message shows none. A first version let the profile win; the measure below showed an English profile answering Roman Urdu messages in English, so the rule was changed.
 
 ## Measured
 
-`python -m lampus.bench.bench_profile live <label>`, on `lampus/evals/first_turns.jsonl`: 20 first messages from a student who prefers Roman Urdu, **synthetic**, written for this step.
+`python -m camillo.bench.bench_profile live <label>`, on `camillo/evals/first_turns.jsonl`: 20 first messages from a student who prefers Roman Urdu, **synthetic**, written for this step.
 - 8 are bare exercises and 8 are English textbook words: they show no language.
 - 4 are in Roman Urdu, as a control.
 
@@ -38,7 +38,7 @@ Each message is the first turn of a new conversation, through the guarded tutor 
 - a Roman Urdu profile (grade 6);
 - an English profile (grade 6), to check that the profile isn't simply pushing Roman Urdu.
 
-Two runs, results in `results/profile.json` ("live") and the answers in `lampus/bench/cache/profile_live_<label>.json`:
+Two runs, results in `results/profile.json` ("live") and the answers in `camillo/bench/cache/profile_live_<label>.json`:
 - `profile-wins`: the first rule (the profile's language over the student's), the tutor without `check_math`;
 - `message-wins`: the rule as decided, the tutor with `check_math` (ADR 0040). Two things changed between the runs; the language columns are what this step measures.
 

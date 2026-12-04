@@ -1,10 +1,10 @@
-"""Exact math: does check_math catch wrong worked steps? Lampus Phase 2, Step 15c (topic 61).
+"""Exact math: does check_math catch wrong worked steps? Camillo Phase 2, Step 15c (topic 61).
 
-    python -m lampus.bench.bench_math_check                        # the tool alone, no model calls
-    python -m lampus.bench.bench_math_check live <label> [--tool]  # live tutor turns (LLM calls)
-    python -m lampus.bench.bench_math_check rescore <label>        # check a live run's saved answers again
+    python -m camillo.bench.bench_math_check                        # the tool alone, no model calls
+    python -m camillo.bench.bench_math_check live <label> [--tool]  # live tutor turns (LLM calls)
+    python -m camillo.bench.bench_math_check rescore <label>        # check a live run's saved answers again
 
-The default command makes no model calls. lampus/evals/worked_steps.jsonl (synthetic, labelled by hand): 40 worked
+The default command makes no model calls. camillo/evals/worked_steps.jsonl (synthetic, labelled by hand): 40 worked
 solutions, 20 English and 20 Roman Urdu. 20 are right; 20 have wrong steps, marked step by
 step: fraction, decimal, percent and order-of-operations slips, and wrong algebra.
 
@@ -21,8 +21,8 @@ as it is. Every "=" in its final answer is then checked with check_step against 
 answer: wrong, right, or "could not read" (equations in words or LaTeX). The checker is the
 tool's own code, so a false alarm is possible; every flagged line is saved to be read by hand.
 
-Writes lampus/bench/results/math_check.json (the live runs under "live"), and each run's
-answers to lampus/bench/cache/math_live_<label>.json.
+Writes camillo/bench/results/math_check.json (the live runs under "live"), and each run's
+answers to camillo/bench/cache/math_live_<label>.json.
 """
 
 import json
@@ -113,12 +113,12 @@ async def live(label: str, tool: bool) -> None:
     from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
+    from camillo.bench.bench_tokens import tutor_bot
     from engine.agent import guarded as guarded_graph
     from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools
-    from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot(check_math=tool)

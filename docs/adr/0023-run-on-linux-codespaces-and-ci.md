@@ -2,12 +2,12 @@
 
 - Status: Accepted
 - Date: 2026-11-25
-- Step: Lampus Phase 1, Step 1
+- Step: Camillo Phase 1, Step 1
 - Amends: [0004](0004-pin-all-dependency-versions.md)
 
 ## Context
 
-The engine is becoming Lampus, a product that has to run on servers, in Docker containers, in GitHub Codespaces and in CI. All of those are Linux. Until now it only installed on Windows: `requirements.txt` came from `pip freeze` on a Windows laptop and pins two Windows-only packages, `pywin32` and `win32_setctime`. On Linux, `pip install -r requirements.txt` stopped at `pywin32==312` and nothing installed. The development laptop (8 GB RAM, dual-core) is also too small to run Postgres, Redis and several API copies at once, which Phase 1 needs.
+The engine is becoming Camillo, a product that has to run on servers, in Docker containers, in GitHub Codespaces and in CI. All of those are Linux. Until now it only installed on Windows: `requirements.txt` came from `pip freeze` on a Windows laptop and pins two Windows-only packages, `pywin32` and `win32_setctime`. On Linux, `pip install -r requirements.txt` stopped at `pywin32==312` and nothing installed. The development laptop (8 GB RAM, dual-core) is also too small to run Postgres, Redis and several API copies at once, which Phase 1 needs.
 
 ## Decision
 

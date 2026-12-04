@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-29
-- Step: Lampus Phase 2, between Steps 12 and 13
+- Step: Camillo Phase 2, between Steps 12 and 13
 
 ## Context
 
@@ -16,7 +16,7 @@ Third-party skill and agent packs were considered (Superpowers, Everything Claud
 ## Decision
 
 - **ruff in CI and after every edit.** `ruff.toml` lists the rules explicitly: syntax, pyflakes, bugbear and import order. A new ruff version can't change what is checked. FastAPI's `Depends()` defaults (B008) are allowed.
-- **Coverage in CI.** `coverage run` wraps the test suite. `.coveragerc` counts `engine/` and `lampus/`, but not the hand-run benchmarks. The build fails below 60%.
+- **Coverage in CI.** `coverage run` wraps the test suite. `.coveragerc` counts `engine/` and `camillo/`, but not the hand-run benchmarks. The build fails below 60%.
 - **Two Claude Code hooks, committed in `.claude/settings.json`:**
   - after each Edit or Write of a `.py` file, ruff checks it. Problems go back to Claude (exit code 2) to fix in the same turn;
   - before Claude ends a turn that changed Python files, the suites that need no database run. Failures keep it working. `stop_hook_active` lets it stop on the second try, so a test it can't fix never traps it in a loop.

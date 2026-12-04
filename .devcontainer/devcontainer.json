@@ -1,7 +1,7 @@
 {
   // GitHub Codespaces (or VS Code Dev Containers): a Linux machine with everything installed.
   // Open the repository on GitHub -> Code -> Codespaces -> Create codespace on this branch.
-  "name": "Lampus engine",
+  "name": "Camillo engine",
   // Base image in Dockerfile: Python 3.11 on Debian bookworm. On the newer trixie base,
   // the Docker-in-Docker feature fails to install (its moby packages are not built for trixie).
   "build": { "dockerfile": "Dockerfile" },

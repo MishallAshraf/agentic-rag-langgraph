@@ -3,7 +3,7 @@
     REDIS_URL      redis://host:6379/0   (default: the redis service in docker-compose.yml)
     REDIS_PREFIX   prefix for every key  (default "lampus:"; tests use their own)
 
-Until Lampus Phase 1, Step 7 these lived in each process's memory. That is fine
+Until Camillo Phase 1, Step 7 these lived in each process's memory. That is fine
 for one process, but with several API copies behind a load balancer (Step 9)
 each copy kept its own count and its own locks: a student limited to 10
 messages a minute could send 10 to each copy, and two copies could run turns

@@ -1,6 +1,6 @@
 # The restructure: what changed, why, and how it was checked
 
-Between Lampus Phase 2 and Phase 3 (December 2026), the repository was rearranged. Before, it followed the order the code was learned in. Now it follows what each piece does. No feature was meant to change. This log has one section per commit on the `restructure` branch: what changed, why, what it improved, and the check that showed nothing broke.
+Between Camillo Phase 2 and Phase 3 (December 2026), the repository was rearranged. Before, it followed the order the code was learned in. Now it follows what each piece does. No feature was meant to change. This log has one section per commit on the `restructure` branch: what changed, why, what it improved, and the check that showed nothing broke.
 
 The decision itself is [ADR 0049](adr/0049-layout-by-role.md). The plan made before starting is [restructure-plan.md](restructure-plan.md). The old → new name for every moved file is in [history.md](history.md).
 
@@ -21,7 +21,7 @@ The baseline at `pre-restructure`:
 - ruff clean;
 - 220 tests, OK, coverage 69%;
 - 21 routes under `/v1` and the same 21 without the prefix;
-- 106 checkpoints and 263 writes scanned, with no `engine.` or `lampus.` module path stored. Moving modules therefore cannot break a saved conversation.
+- 106 checkpoints and 263 writes scanned, with no `engine.` or `camillo.` module path stored. Moving modules therefore cannot break a saved conversation.
 
 ## Stage 1: engine folders by role (`69c8bb5`)
 
@@ -55,7 +55,7 @@ Other moves:
 **What.**
 - One `pyproject.toml` replaces `ruff.toml` and `.coveragerc`. It declares the package, reads the pinned dependencies from `requirements*.txt` (pins stay in one place, ADR 0004), and holds the ruff and coverage settings, with coverage required to stay at or above 60%.
 - `tests/test_boundaries.py` turns the layout rules into tests:
-  - `engine` may not import `lampus`;
+  - `engine` may not import `camillo`;
   - nothing shipped may import `dev`, `bench`, `evals`, `tests` or `scripts`;
   - no file may be named `step…`;
   - nothing new may be added at the engine's top level.
@@ -63,7 +63,7 @@ Other moves:
 **Why.** A rule in a README is forgotten. A rule in a test fails the build. Karpathy's repositories keep the library apart from what you run and what you measure; this test is how that stays true.
 
 **How it improved the system.**
-- `pip install -e .[dev]` installs the project (checked in the Codespace: `import engine, lampus` works afterwards).
+- `pip install -e .[dev]` installs the project (checked in the Codespace: `import engine, camillo` works afterwards).
 - One config file instead of three.
 - The layout can't quietly decay. The test that plants a bad import shows the check really catches one.
 
@@ -91,7 +91,7 @@ Code moved by line range, not retyped.
 
 ## Stage 4: tests mirror the code (`a6d0a86`)
 
-**What.** The 27 test files moved from one flat `tests/` folder to `tests/engine/<area>/` and `tests/lampus/`. The Stop hook now finds suites by searching folders, not by a fixed list.
+**What.** The 27 test files moved from one flat `tests/` folder to `tests/engine/<area>/` and `tests/camillo/`. The Stop hook now finds suites by searching folders, not by a fixed list.
 
 **Why.** "Where are the tests for `search/graded.py`?" now has one answer: `tests/engine/search/`.
 
@@ -106,7 +106,7 @@ Code moved by line range, not retyped.
 
 **What.**
 - The 424-line README was a build diary. It moved to [history.md](history.md), with a table mapping old names to new ones.
-- The new [README](../README.md) is 87 lines: what Lampus is, a diagram, how to run it, the measured results, and where things are.
+- The new [README](../README.md) is 87 lines: what Camillo is, a diagram, how to run it, the measured results, and where things are.
 - [architecture.md](architecture.md) describes the layers and how a turn flows.
 - [ADR 0049](adr/0049-layout-by-role.md) records the decision and the alternatives.
 - The roadmap points to the single product plan.
@@ -114,10 +114,10 @@ Code moved by line range, not retyped.
 
 **Why.** A reader gets about a minute. The diary was valuable history but the wrong front page.
 
-**How it improved the system.** Someone can now go from the README to a running tutor without reading the history. Every result in the README is a number that was measured earlier (`lampus/README.md` and the ADRs name the results files).
+**How it improved the system.** Someone can now go from the README to a running tutor without reading the history. Every result in the README is a number that was measured earlier (`camillo/README.md` and the ADRs name the results files).
 
 **Checked** in the Codespace:
-- `pip install -e .[dev]`, then `import engine, lampus`;
+- `pip install -e .[dev]`, then `import engine, camillo`;
 - every module the README runs resolves at its new path;
 - `manage_users --help` lists its commands;
 - `python -m engine.api.app` starts in about 6 s, with `/health` reporting 5 bots, the bot list asking for sign-in (401, as before) and `/docs` loading.
@@ -196,7 +196,7 @@ All of these were deleted in transactions. Afterwards, `manage_users audit --ver
 - **The archive was kept, not deleted.** It moved to `dev/early_steps/` and still runs, because "no feature destroyed" includes the learning steps.
 - **The migrations were kept** in `scripts/migrations/`, because an old database may still need one.
 - **`quality/analysis.py` (723 lines) and `quality/improve.py` (638 lines) were not split.** Each is one pipeline that reads top to bottom. The reason is in ADR 0049.
-- **The tutoring features stay in `engine/tutoring/`**, not `lampus/`. Each is switched on per bot, and moving them would need a plug-in registry with only one user. The trigger for revisiting is in ADR 0049.
+- **The tutoring features stay in `engine/tutoring/`**, not `camillo/`. Each is switched on per bot, and moving them would need a plug-in registry with only one user. The trigger for revisiting is in ADR 0049.
 - **Stage 7 was not planned.** It fixes a bug that Stage 4 introduced and the per-stage checks missed.
 
 ## What this does not cover

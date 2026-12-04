@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 15c - exact math with SymPy (course topic 61).
+"""Camillo Phase 2, Step 15c - exact math with SymPy (course topic 61).
 
     python -m unittest tests.engine.tutoring.test_math_check -v
 
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from engine.tutoring.math_check import Problem, check_math, check_step  # noqa: E402
 
-SET = Path(__file__).resolve().parents[3] / "lampus" / "evals" / "worked_steps.jsonl"
+SET = Path(__file__).resolve().parents[3] / "camillo" / "evals" / "worked_steps.jsonl"
 
 
 class ProblemTest(unittest.TestCase):
@@ -96,7 +96,7 @@ class SafetyTest(unittest.TestCase):
 
 class LabelledSetTest(unittest.TestCase):
     def test_the_labelled_set(self):
-        """lampus/evals/worked_steps.jsonl: every wrong step flagged, no right step flagged."""
+        """camillo/evals/worked_steps.jsonl: every wrong step flagged, no right step flagged."""
         for line in SET.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             problem = Problem(row["problem"])

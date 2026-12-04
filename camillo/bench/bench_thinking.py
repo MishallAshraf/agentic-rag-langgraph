@@ -1,9 +1,9 @@
-"""Should the tutor think before every answer? Lampus Phase 2, Step 14 (topics 14 and 40).
+"""Should the tutor think before every answer? Camillo Phase 2, Step 14 (topics 14 and 40).
 
-    python -m lampus.bench.bench_thinking turns always      # 60 tutor turns with one setting
-    python -m lampus.bench.bench_thinking turns hard_only   # (the three can run at the same time)
-    python -m lampus.bench.bench_thinking turns never
-    python -m lampus.bench.bench_thinking judge             # Sonnet 5.5 judges every final answer
+    python -m camillo.bench.bench_thinking turns always      # 60 tutor turns with one setting
+    python -m camillo.bench.bench_thinking turns hard_only   # (the three can run at the same time)
+    python -m camillo.bench.bench_thinking turns never
+    python -m camillo.bench.bench_thinking judge             # Sonnet 5.5 judges every final answer
 
 The 30 questions in English and in Roman Urdu, one turn each, through the guarded tutor graph
 with the bot's thinking setting: always (the model's default), hard_only (a small check
@@ -13,7 +13,7 @@ seconds per agent, the difficulty the check chose, and the final answer with its
 judge: a stronger model reads each final answer with the passages the tutor found. It answers
 two questions: is every claim in the passages, and is the math right? Step 14a showed that
 settings must be judged on real answers, not on tokens alone. Writes
-lampus/bench/results/thinking.json.
+camillo/bench/results/thinking.json.
 """
 
 import asyncio
@@ -27,8 +27,8 @@ from pathlib import Path
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from pydantic import BaseModel, Field
 
-from lampus.bench.bench_retrieval import load
-from lampus.bench.bench_tokens import FILES, tutor_bot
+from camillo.bench.bench_retrieval import load
+from camillo.bench.bench_tokens import FILES, tutor_bot
 
 HERE = Path(__file__).parent
 RUNS = HERE / "cache"  # raw turns with answers; the summary goes to results/thinking.json

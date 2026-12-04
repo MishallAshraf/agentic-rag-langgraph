@@ -28,9 +28,9 @@ evals/results/
 !.claude/skills/
 !.claude/agents/
 
-# Lampus textbooks: downloaded by lampus/textbooks/fetch.py, never committed
-lampus/textbooks/*/
+# Camillo textbooks: downloaded by camillo/textbooks/fetch.py, never committed
+camillo/textbooks/*/
 
 # Coverage data from local runs (CI makes its own)
 .coverage
-lampus/bench/cache/
+camillo/bench/cache/

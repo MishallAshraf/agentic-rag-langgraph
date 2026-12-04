@@ -1,9 +1,9 @@
-# The Lampus tutor (Lampus Phase 2, "Tutor bot file"). Every setting here was measured on the
-# benchmarks' stand-in (lampus/bench/bench_tokens.tutor_bot); the ADR for each is named beside it.
-# tests/lampus/test_tutor_bot.py checks that this file and the measured settings stay the same.
+# The Camillo tutor (Camillo Phase 2, "Tutor bot file"). Every setting here was measured on the
+# benchmarks' stand-in (camillo/bench/bench_tokens.tutor_bot); the ADR for each is named beside it.
+# tests/camillo/test_tutor_bot.py checks that this file and the measured settings stay the same.
 
-id: lampus_tutor
-name: Lampus Math Tutor
+id: camillo_tutor
+name: Camillo Math Tutor
 description: A math tutor for school students, from the textbook Prealgebra 2e (fractions, decimals, percents), in English or Roman Urdu.
 welcome: "Hi! Ask me about fractions, decimals or percents, in English or Roman Urdu. I'll help you work it out step by step."
 suggested_questions:
@@ -16,7 +16,7 @@ theme:
   avatar: book
 
 knowledge:
-  folder: lampus
+  folder: camillo
   collection: prealgebra
   language: English   # Step 12 (ADR 0034): Roman Urdu questions are searched in English
   subject: the textbook Prealgebra 2e (fractions, decimals, percents)
@@ -36,7 +36,7 @@ trim_old_passages: true     # Step 15e (ADR 0042): earlier turns keep only their
 context_budget_tokens: 6000 # Step 15d (ADR 0041), chosen with trimming on: see ADR 0046
 hints_not_answers: true     # Step 16 (ADR 0044): a reply that gives away the exercise's answer is rewritten as a hint
 
-# TUTOR_PROMPT, CHECK_MATH_RULE and HINT_RULE from lampus/bench/bench_tokens.py, as measured.
+# TUTOR_PROMPT, CHECK_MATH_RULE and HINT_RULE from camillo/bench/bench_tokens.py, as measured.
 system_prompt: |-
   You are a math tutor for school students in Pakistan, teaching from the textbook Prealgebra 2e.
   - For any math question, call search_knowledge with the student's question and a short search query before answering.

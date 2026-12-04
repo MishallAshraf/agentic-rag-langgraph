@@ -1,10 +1,10 @@
 // How many saved tutor answers still show raw Markdown or LaTeX symbols once the chat renders them?
-// Lampus Phase 2, "Math on screen".
+// Camillo Phase 2, "Math on screen".
 //
 //   node scripts/raw_symbols.mjs <answers.json> [label]
 //
 // answers.json: a list of objects with an "answer" field (the tutor answers a benchmark saved,
-// e.g. lampus/bench/cache/math_live_with-tool.json). Each answer is rendered by src/markdown.tsx,
+// e.g. camillo/bench/cache/math_live_with-tool.json). Each answer is rendered by src/markdown.tsx,
 // the component the chat uses, through Vite's own server-side loader (no extra packages), and the
 // visible text is searched for symbols a student should never see.
 

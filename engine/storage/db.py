@@ -47,7 +47,7 @@ async def open_pool(url: str = DATABASE_URL) -> AsyncConnectionPool:
     async with pool.connection() as conn:
         # Two processes starting at once must not both create the tables: serialise on a lock.
         async with conn.transaction():
-            await conn.execute("SELECT pg_advisory_xact_lock(hashtext('lampus.schema'))")
+            await conn.execute("SELECT pg_advisory_xact_lock(hashtext('camillo.schema'))")
             await conn.execute(SCHEMA_FILE.read_text(encoding="utf-8"))
     return pool
 
@@ -73,12 +73,12 @@ async def postgres_checkpointer(url: str = DATABASE_URL):
         # other forever (found starting two API copies at once, Phase 1 Step 7).
         async with pool.connection() as lock_conn:
             while not (await (await lock_conn.execute(
-                    "SELECT pg_try_advisory_lock(hashtext('lampus.checkpoints')) AS ok")).fetchone())["ok"]:
+                    "SELECT pg_try_advisory_lock(hashtext('camillo.checkpoints')) AS ok")).fetchone())["ok"]:
                 await asyncio.sleep(0.2)
             try:
                 await saver.setup()
             finally:
-                await lock_conn.execute("SELECT pg_advisory_unlock(hashtext('lampus.checkpoints'))")
+                await lock_conn.execute("SELECT pg_advisory_unlock(hashtext('camillo.checkpoints'))")
         yield saver
     finally:
         await pool.close()

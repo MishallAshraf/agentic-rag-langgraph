@@ -1,6 +1,6 @@
 """Download the tutor's textbook: the PDF and the web pages of the chapters used.
 
-    python -m lampus.textbooks.fetch
+    python -m camillo.textbooks.fetch
 
 OpenStax Prealgebra 2e (CC BY-NC-SA 4.0, see README.md). Two copies of the
 same book, because each has what the other lacks:
@@ -10,7 +10,7 @@ same book, because each has what the other lacks:
   - the web pages have the math as text (MathML) and mark examples, "Try It"
     boxes and exercises, but have no page numbers.
 
-Files go to lampus/textbooks/prealgebra-2e/ (not committed). Pages are fetched
+Files go to camillo/textbooks/prealgebra-2e/ (not committed). Pages are fetched
 one at a time with a pause, and skipped if already there.
 """
 
@@ -56,7 +56,7 @@ def pages() -> list[str]:
 def get(url: str, dest: Path) -> str:
     if dest.exists():
         return "kept"
-    request = urllib.request.Request(url, headers={"User-Agent": "lampus-textbook-fetch/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "camillo-textbook-fetch/1.0"})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:
             dest.write_bytes(response.read())

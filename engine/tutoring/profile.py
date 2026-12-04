@@ -1,4 +1,4 @@
-"""The minimal learner profile: grade and preferred language (Lampus Phase 2, Step 15f; topic 39).
+"""The minimal learner profile: grade and preferred language (Camillo Phase 2, Step 15f; topic 39).
 
 A student who prefers Roman Urdu often types an exercise ("3/4 + 1/6") or a textbook term
 ("what is a mixed number?") with nothing that shows their language. The tutor replies in the

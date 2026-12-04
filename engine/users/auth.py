@@ -19,7 +19,7 @@ previous row, so editing or deleting a past row breaks the chain, and
 `python -m engine.users.manage_users audit --verify` finds where. Message text is never
 logged: only who, what, when and how much.
 
-Storage: Postgres through the shared connection pool in engine/storage/db.py (Lampus
+Storage: Postgres through the shared connection pool in engine/storage/db.py (Camillo
 Phase 1, Step 3; before that, one SQLite connection shared by every request).
 Each method borrows a connection for one unit of work; writes that must happen
 together run in one transaction. Two rules keep concurrent requests consistent
@@ -58,7 +58,7 @@ QUOTA_TOKENS = int(os.getenv("QUOTA_TOKENS_PER_DAY", "300000"))
 _DUMMY_HASH = bcrypt.hashpw(b"no such user", bcrypt.gensalt(rounds=12))
 
 GENESIS = "0" * 64
-AUDIT_LOCK = "hashtext('lampus.audit')"  # one writer at a time extends the chain
+AUDIT_LOCK = "hashtext('camillo.audit')"  # one writer at a time extends the chain
 
 
 def now_iso() -> str:

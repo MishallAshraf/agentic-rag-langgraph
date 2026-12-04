@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 15f - the minimal learner profile (course topic 39).
+"""Camillo Phase 2, Step 15f - the minimal learner profile (course topic 39).
 
     python -m unittest tests.engine.tutoring.test_profile -v
 

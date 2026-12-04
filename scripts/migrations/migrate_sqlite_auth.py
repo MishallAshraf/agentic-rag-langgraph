@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 3 - Copy users, grants, conversations, usage and the audit log from SQLite to Postgres.
+"""Camillo Phase 1, Step 3 - Copy users, grants, conversations, usage and the audit log from SQLite to Postgres.
 
     python -m scripts.migrations.migrate_sqlite_auth                       # data/auth.sqlite -> DATABASE_URL
     python -m scripts.migrations.migrate_sqlite_auth --sqlite other.sqlite

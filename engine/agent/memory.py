@@ -46,14 +46,14 @@ from engine.search.tool_registry import load_tools
 from engine.storage.db import postgres_checkpointer
 
 DEFAULT_BOT = "bots/study_assistant.yaml"
-# The SQLite file conversations were saved in before Lampus Phase 1, Step 4 (now Postgres);
+# The SQLite file conversations were saved in before Camillo Phase 1, Step 4 (now Postgres);
 # kept as the default source for python -m scripts.migrations.migrate_sqlite_checkpoints.
 CHECKPOINT_DB = Path(os.getenv("CHECKPOINT_DB", str(ROOT / "data" / "checkpoints.sqlite")))
 RECURSION_LIMIT = 12
 
 # Compaction policy. Summarise when the agent's next prompt (system prompt, summary, tool
 # schemas and history) would be bigger than this many real tokens; a bot can set its own
-# (summarise_above_tokens in its yaml). Lampus Phase 2, Step 13.
+# (summarise_above_tokens in its yaml). Camillo Phase 2, Step 13.
 SUMMARISE_ABOVE_TOKENS = 6000  # a round number above the largest English tutor prompt before (4,324); not tuned
 KEEP_LAST_TURNS = 2  # the current question plus the previous turn stay verbatim
 
@@ -73,7 +73,7 @@ def make_compact(llm, above_tokens: int | None = None):
     """Build the compaction node. Shared with later steps.
 
     above_tokens: summarise when the agent's next prompt would be bigger than this, in the
-    model's real tokens. Before Lampus Phase 2, Step 13 the history alone was estimated as
+    model's real tokens. Before Camillo Phase 2, Step 13 the history alone was estimated as
     characters / 4, which counted Roman Urdu 41% low, so its conversations grew bigger
     before being summarised."""
     limit = above_tokens or SUMMARISE_ABOVE_TOKENS

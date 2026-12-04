@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-25
-- Step: Lampus Phase 1, Step 9
+- Step: Camillo Phase 1, Step 9
 
 ## Context
 

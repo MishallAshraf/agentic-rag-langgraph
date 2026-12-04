@@ -95,7 +95,7 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, tool_node=None, 
     checker = checker_llm.with_structured_output(Verdict, method=STRUCTURED_METHOD) if checker_llm else None
     compact = make_compact(llm, bot.summarise_above_tokens)
     needs_approval = set(bot.approval_required)
-    # Lampus Phase 2, Step 15: code searches before the agent's first call (engine/tutoring/search_first.py).
+    # Camillo Phase 2, Step 15: code searches before the agent's first call (engine/tutoring/search_first.py).
     first_search_tool = search_tool_name(tools) if bot.search_first else None
     write_query = make_query_writer(checker_llm, bot.knowledge)
 

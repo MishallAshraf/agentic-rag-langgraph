@@ -288,7 +288,7 @@ a.button { display: inline-block; text-decoration: none; border-radius: 10px; pa
   .trace-list { position: static; max-height: 240px; }
 }
 
-/* Lampus Phase 2, "Math on screen": fractions stacked, math in a serif face, column sums kept aligned. */
+/* Camillo Phase 2, "Math on screen": fractions stacked, math in a serif face, column sums kept aligned. */
 .math { font-family: "Cambria Math", "STIX Two Math", Cambria, Georgia, serif; white-space: nowrap; }
 .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
   font-size: 0.9em; line-height: 1.15; margin: 0 0.12em; }

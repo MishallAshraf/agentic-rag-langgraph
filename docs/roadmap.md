@@ -1,8 +1,8 @@
 # Roadmap
 
-**Where the plan lives.** The engine's Steps 1–17 below are finished history (how each was built: [history.md](history.md)). Lampus's build phases, and which course topic each feature uses, are planned in one place: [lampus-product.md](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/lampus-product.md) in the course repo. This repo records what was built and measured: [lampus/README.md](../lampus/README.md) and the ADRs.
+**Where the plan lives.** The engine's Steps 1–17 below are finished history (how each was built: [history.md](history.md)). Camillo's build phases, and which course topic each feature uses, are planned in one place: [camillo-product.md](https://github.com/MishallAshraf/ai-system-design-lab/blob/main/docs/camillo-product.md) in the course repo. This repo records what was built and measured: [camillo/README.md](../camillo/README.md) and the ADRs.
 
-| Lampus phase | Status |
+| Camillo phase | Status |
 | --- | --- |
 | 1. Solid foundations (Linux, Postgres, Redis, queue, scale-out, /v1) | Done (ADRs 0023–0032) |
 | 2. Tutor MVP (textbook, Roman Urdu, exact math, hints, a student can sign in and use it) | Done (ADRs 0033–0048) |

@@ -2,7 +2,7 @@
 
 - Status: Accepted (built, tested and measured)
 - Date: 2026-12-01
-- Step: Lampus Phase 2, Step 15d (course topic 39, context engineering)
+- Step: Camillo Phase 2, Step 15d (course topic 39, context engineering)
 
 ## Context
 
@@ -37,11 +37,11 @@ Two changes came from moving the benchmarks to Gemini's free tier (OpenRouter cr
 
 ## Measured
 
-The 8-turn conversation in each language, on Haiku 5.5 through OpenRouter, run on 2026-12-02 (`lampus/bench/results/tokens_conversation.json`, runs `before-15d` and `budget-3000`):
+The 8-turn conversation in each language, on Haiku 5.5 through OpenRouter, run on 2026-12-02 (`camillo/bench/results/tokens_conversation.json`, runs `before-15d` and `budget-3000`):
 
 ```
-python -m lampus.bench.bench_tokens conversation before-15d
-python -m lampus.bench.bench_tokens conversation budget-3000 --budget 3000
+python -m camillo.bench.bench_tokens conversation before-15d
+python -m camillo.bench.bench_tokens conversation budget-3000 --budget 3000
 ```
 
 The 3,000 is a starting point below the largest prompt, not a tuned value.
@@ -80,5 +80,5 @@ Before credit came back, the runs were tried on Gemini's free tier. They failed 
 - **The prompt is built in one place.** Adding the student's profile in Phase 4, or trimming old passages in Step 15e, is a change to one function.
 - **Until a budget is set, nothing changes for any bot.**
 - **The risk not measured:** a budget too small leaves out turns a follow-up question needs ("and the second one?"). They reach the summary one turn later, as prose without the passages. At 3,000 that happens on almost every turn. The 8 benchmark questions are independent, so the run shows the token saving and that pages are still found, but not this. A follow-up test belongs in the Phase 3 golden set.
-- **For the tutor:** the budget works as a cap on the agent's prompt, but 3,000 is too tight to keep earlier turns. With Step 15e's trimming, an earlier turn is a few hundred tokens instead of about 3,000, so a budget can keep several of them. The budget for the Lampus tutor is chosen with trimming on, when the tutor's bot file is written; the combination isn't measured here.
+- **For the tutor:** the budget works as a cap on the agent's prompt, but 3,000 is too tight to keep earlier turns. With Step 15e's trimming, an earlier turn is a few hundred tokens instead of about 3,000, so a budget can keep several of them. The budget for the Camillo tutor is chosen with trimming on, when the tutor's bot file is written; the combination isn't measured here.
 - **Gemini's free tier** is too small for these benchmarks (20 requests a day on gemini-3.6-flash). `GeminiChat` stays useful for a paid key. A streamed reply keeps no signature and is sent back with the documented value, which Google says may make tool use worse. The benchmarks don't stream.

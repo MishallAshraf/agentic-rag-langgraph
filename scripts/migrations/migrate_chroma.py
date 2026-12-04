@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 5 - Copy document chunks from Chroma to Postgres (pgvector).
+"""Camillo Phase 1, Step 5 - Copy document chunks from Chroma to Postgres (pgvector).
 
     python -m scripts.migrations.migrate_chroma                    # every collection in chroma_db/ -> DATABASE_URL
     python -m scripts.migrations.migrate_chroma --only bot_customer_handbook

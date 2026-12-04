@@ -15,5 +15,5 @@ argument-hint: "<the decision in a few words>"
    - **Alternatives:** what else was considered and why not;
    - **Consequences:** costs, what is not checked yet, the trigger to revisit.
 3. **Index:** add a row to `docs/adr/README.md` after the last one: link, one-line decision with the headline number, status.
-4. If the change is a Lampus step, add its row to the results table in `lampus/README.md` too.
+4. If the change is a Camillo step, add its row to the results table in `camillo/README.md` too.
 5. Earlier ADRs are history: don't edit them, except their status line when superseded.

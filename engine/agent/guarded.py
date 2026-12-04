@@ -66,7 +66,7 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
     """make_assistant(hardened_bot) builds the graph inside the guardrails (Step 14 passes the
     research team); by default it is the Step 7 agent.
 
-    agent_llm: the tutor's own model, when it differs from the one the checks use (Lampus Phase 2,
+    agent_llm: the tutor's own model, when it differs from the one the checks use (Camillo Phase 2,
     Step 14c). The fact check, input check and summary stay on llm."""
     canary = new_canary()
     # Step 16: learned rules go before the canary, so they are part of the prompt it protects.
@@ -98,7 +98,7 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
                                              "messages": [AIMessage(refusal)]})
         return Command(goto="assistant", update={"guard": "ok", "difficulty": difficulty})
 
-    # Lampus Phase 2, Step 16: hints, not answers (engine/tutoring/hints.py).
+    # Camillo Phase 2, Step 16: hints, not answers (engine/tutoring/hints.py).
     check_hint = make_hint_check(without_thinking(llm)) if llm is not None and bot.hints_not_answers else None
 
     async def guard_output(state: State):
@@ -117,7 +117,7 @@ def build_graph(bot: BotConfig, tools: list, llm, checkpointer, guard_llm=None, 
         return {}
 
     # Summarise long conversations here, not inside the assistant: only the outer graph's
-    # removals reach the saved conversation (Lampus Phase 2, Step 13 found that the inner
+    # removals reach the saved conversation (Camillo Phase 2, Step 13 found that the inner
     # summary was redone on every turn while the saved history kept growing).
     summarise = make_compact(llm, bot.summarise_above_tokens) if llm is not None else (lambda state: {})
 

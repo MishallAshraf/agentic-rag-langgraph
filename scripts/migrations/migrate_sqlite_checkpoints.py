@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 4 - Copy saved conversations (LangGraph checkpoints) from SQLite to Postgres.
+"""Camillo Phase 1, Step 4 - Copy saved conversations (LangGraph checkpoints) from SQLite to Postgres.
 
     python -m scripts.migrations.migrate_sqlite_checkpoints                        # data/checkpoints.sqlite -> DATABASE_URL
     python -m scripts.migrations.migrate_sqlite_checkpoints --sqlite other.sqlite

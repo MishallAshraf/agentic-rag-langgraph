@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 10 - Idempotency keys: a resent request runs once (course topic 9).
+"""Camillo Phase 1, Step 10 - Idempotency keys: a resent request runs once (course topic 9).
 
 A phone sends a message, the connection drops before the answer arrives, and
 the app sends it again. Without help the server can't tell a resend from a new

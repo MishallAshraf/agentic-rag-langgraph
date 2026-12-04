@@ -1,4 +1,4 @@
-"""Can a school's server tell Lampus's webhooks from fakes? (Lampus Phase 1, Step 10)
+"""Can a school's server tell Camillo's webhooks from fakes? (Camillo Phase 1, Step 10)
 
     WEBHOOK_URL=http://127.0.0.1:8950/hook WEBHOOK_SECRET=whsec_... WORKERS=1 bash bench/start_copies.sh 1
     python bench/bench_webhooks.py          # same WEBHOOK_URL and WEBHOOK_SECRET in its environment
@@ -7,7 +7,7 @@ A stand-in for a school's server listens on port 8950 and records every
 request. It is "down" (503) for its first 3 seconds, so deliveries must retry.
 Then:
 
-  - Lampus sends 50 genuine events the real way: queued in Redis, signed and
+  - Camillo sends 50 genuine events the real way: queued in Redis, signed and
     delivered by the worker (engine/api/webhooks.py);
   - an attacker who knows the URL but not the secret sends 50 forged messages,
     50 genuine ones with the body changed, 50 genuine ones sent again (replays)

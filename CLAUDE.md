@@ -1,12 +1,12 @@
 # agentic-rag-langgraph
 
-A bot-builder engine (`engine/`) and Lampus, the tutoring product built on it (`lampus/`). The course record and product plan live in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab). Recruiters read this repo, so keep it clean, honest and well documented.
+A bot-builder engine (`engine/`) and Camillo, the tutoring product built on it (`camillo/`). The course record and product plan live in [ai-system-design-lab](https://github.com/MishallAshraf/ai-system-design-lab). Recruiters read this repo, so keep it clean, honest and well documented.
 
 ## Layout
 
 The code is arranged by role (ADR 0049, `docs/architecture.md`):
-- **Library:** `engine/` (agent, search, ingest, storage, api, users, builder, quality, tutoring) and `lampus/`. `lampus` imports `engine`, never the reverse.
-- **Measuring:** `evals/` and `bench/` for the engine; `lampus/evals/` and `lampus/bench/` for the tutor.
+- **Library:** `engine/` (agent, search, ingest, storage, api, users, builder, quality, tutoring) and `camillo/`. `camillo` imports `engine`, never the reverse.
+- **Measuring:** `evals/` and `bench/` for the engine; `camillo/evals/` and `camillo/bench/` for the tutor.
 - **Run by hand:** `scripts/`.
 - **Lab bench:** `dev/`, which nothing imports.
 

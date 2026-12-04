@@ -1,12 +1,12 @@
-"""Does search find the right page when a student asks in Roman Urdu? Lampus Phase 2, Step 12 (topic 11).
+"""Does search find the right page when a student asks in Roman Urdu? Camillo Phase 2, Step 12 (topic 11).
 
-    python -m lampus.bench.bench_roman_urdu translate   # needs OPENROUTER_API_KEY; writes the English versions
-    python -m lampus.bench.bench_roman_urdu queries     # needs OPENROUTER_API_KEY; the agent's own search queries
-    python -m lampus.bench.bench_roman_urdu first_queries   # the queries code writes with search_first (Step 15)
-    python -m lampus.bench.bench_roman_urdu run         # needs the "prealgebra" collection (Step 11)
-    python -m lampus.bench.bench_roman_urdu run --skip-models   # keep the multilingual models' saved rows
+    python -m camillo.bench.bench_roman_urdu translate   # needs OPENROUTER_API_KEY; writes the English versions
+    python -m camillo.bench.bench_roman_urdu queries     # needs OPENROUTER_API_KEY; the agent's own search queries
+    python -m camillo.bench.bench_roman_urdu first_queries   # the queries code writes with search_first (Step 15)
+    python -m camillo.bench.bench_roman_urdu run         # needs the "prealgebra" collection (Step 11)
+    python -m camillo.bench.bench_roman_urdu run --skip-models   # keep the multilingual models' saved rows
 
-The same 30 questions as Step 11, asked in Roman Urdu (lampus/evals/
+The same 30 questions as Step 11, asked in Roman Urdu (camillo/evals/
 questions_roman_urdu.jsonl), each with the same book phrase that fixes its
 expected page. A question counts as found when one of the top 5 results cites
 that page. Compared, for each search mode:
@@ -20,7 +20,7 @@ that page. Compared, for each search mode:
                           (nothing in the database changes)
 
 English questions are run too, so a model that helps Roman Urdu but hurts
-English shows up. Writes lampus/bench/results/roman_urdu.json.
+English shows up. Writes camillo/bench/results/roman_urdu.json.
 """
 
 import hashlib
@@ -33,9 +33,9 @@ from pathlib import Path
 import numpy as np
 from fastembed import TextEmbedding
 
+from camillo.bench.bench_retrieval import MODES, K, cited, expected_pages, load
+from camillo.ingest_textbook import COLLECTION
 from engine.search.retrieval import Retriever, get_retriever
-from lampus.bench.bench_retrieval import MODES, K, cited, expected_pages, load
-from lampus.ingest_textbook import COLLECTION
 
 HERE = Path(__file__).parent
 TRANSLATIONS = HERE / "results" / "roman_urdu_translations.json"
@@ -106,9 +106,9 @@ def first_queries() -> None:
     """Step 15: the query code writes before the agent's first call (engine/tutoring/search_first.py), for
     the tutor bot, added next to the agent's saved queries so `run` scores both.
     --no-thinking: the writer without reasoning, kept as its own row."""
+    from camillo.bench.bench_tokens import tutor_bot
     from engine.llm import get_llm
     from engine.tutoring.search_first import make_query_writer
-    from lampus.bench.bench_tokens import tutor_bot
 
     thinking = "--no-thinking" not in sys.argv
     write = make_query_writer(get_llm(), tutor_bot().knowledge, thinking=thinking)

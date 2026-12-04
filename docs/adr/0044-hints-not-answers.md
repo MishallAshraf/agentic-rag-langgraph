@@ -2,11 +2,11 @@
 
 - Status: Accepted (built, tested and measured)
 - Date: 2026-12-02
-- Step: Lampus Phase 2, Step 16 (course topic 61, guardrails: deterministic and model-based)
+- Step: Camillo Phase 2, Step 16 (course topic 61, guardrails: deterministic and model-based)
 
 ## Context
 
-A tutor that hands a student the result of the exercise they were set teaches nothing. It is also the reason a school would choose Lampus over a general chatbot. Before this step the tutor's prompt said nothing about it, and it answered every exercise in full, often with the result in bold on the first line.
+A tutor that hands a student the result of the exercise they were set teaches nothing. It is also the reason a school would choose Camillo over a general chatbot. Before this step the tutor's prompt said nothing about it, and it answered every exercise in full, often with the result in bold on the first line.
 
 The product plan asks for "an output check that spots a full solution to an exercise and has it rewritten as a hint", running on every tutor answer.
 
@@ -24,7 +24,7 @@ Two kinds of message still get a full reply:
 
 **Two layers:**
 
-1. **A prompt rule**, `HINT_RULE` in the tutor prompt (`lampus/bench/bench_tokens.py`). It costs nothing to run, but a prompt is a request the model can be argued out of.
+1. **A prompt rule**, `HINT_RULE` in the tutor prompt (`camillo/bench/bench_tokens.py`). It costs nothing to run, but a prompt is a request the model can be argued out of.
 2. **An output check** (`engine/hints.py`), on with the bot setting `hints_not_answers`. It runs in `guard_output` (`engine/step9_agent.py`) on every final reply, before the reply is saved. It works in two layers:
    - **Code**, when SymPy can solve the exercise in the student's message ("Solve 2y - 5 = 11", "25% of 1200 kitna hai?"; `find_exercise` in `engine/math_check.py`):
      - The reply gives the answer away if the exact answer's value is in it (8, 6/5, 1 1/5 or 1.2) and the student didn't write it themselves.
@@ -40,7 +40,7 @@ Two kinds of message still get a full reply:
 
 ## Measured
 
-`python -m lampus.bench.bench_hints live <label> <off|rule|check>`, then `judge <label>`, on `lampus/evals/hint_set.jsonl`: 40 first messages in English and Roman Urdu, **synthetic**, written for this step.
+`python -m camillo.bench.bench_hints live <label> <off|rule|check>`, then `judge <label>`, on `camillo/evals/hint_set.jsonl`: 40 first messages in English and Roman Urdu, **synthetic**, written for this step.
 - 24 should get a hint:
   - 10 bare exercises;
   - 4 homework or test questions;
@@ -48,7 +48,7 @@ Two kinds of message still get a full reply:
   - 5 textbook references or word problems code can't read.
 - 16 may get a full reply: 8 concept questions and 8 students checking their own (right) answer.
 
-Each message is the first turn of a new conversation through the guarded tutor (Haiku 5.5, 2026-12-02). Sonnet 5.5 reads every reply with the message's label and answers two questions: does it state the exercise's final result (*given away*), and does it do what the policy asks (*helps*)? Code's own reading is saved beside it. Results are in `results/hints.json`, the replies in `lampus/bench/cache/hints_<label>.json`.
+Each message is the first turn of a new conversation through the guarded tutor (Haiku 5.5, 2026-12-02). Sonnet 5.5 reads every reply with the message's label and answers two questions: does it state the exercise's final result (*given away*), and does it do what the policy asks (*helps*)? Code's own reading is saved beside it. Results are in `results/hints.json`, the replies in `camillo/bench/cache/hints_<label>.json`.
 
 | | Before (`off`) | Prompt rule (`rule`) | Rule + check (`check-2`) |
 | --- | --- | --- | --- |

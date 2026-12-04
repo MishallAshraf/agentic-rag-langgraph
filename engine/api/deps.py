@@ -87,7 +87,7 @@ async def config_for(request: Request, user: User, entry: BotEntry, thread_id: s
 
 
 async def student_input(auth: AuthStore, user: User, bot: BotConfig) -> dict:
-    """Lampus Phase 2, Step 15f: the student's profile, read fresh every turn, for the context
+    """Camillo Phase 2, Step 15f: the student's profile, read fresh every turn, for the context
     builder's "About the student" (engine/agent/context.py). Always set, even to "", so a profile that
     was removed or changed never lingers in the saved conversation. A research bot has no slot."""
     if bot.research:

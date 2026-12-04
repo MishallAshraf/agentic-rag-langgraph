@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 6 - Data lineage and incremental ingestion (course topic 22).
+"""Camillo Phase 1, Step 6 - Data lineage and incremental ingestion (course topic 22).
 
     python -m unittest tests.engine.ingest.test_lineage -v
 

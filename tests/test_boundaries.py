@@ -2,9 +2,9 @@
 
     python -m unittest tests.test_boundaries -v
 
-- Arrows point one way: lampus/ may import engine/, never the other way round, and nothing
+- Arrows point one way: camillo/ may import engine/, never the other way round, and nothing
   shipped imports the lab bench (dev/), the benchmarks (bench/), the evals or the tests.
-- Files are named by role: no build-order names like step7_agent.py inside engine/ or lampus/.
+- Files are named by role: no build-order names like step7_agent.py inside engine/ or camillo/.
 - The engine's top level holds only its config and model setup; everything else lives in a folder.
 
 Reads the source with ast, so no module is imported and no database is needed.
@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # folder -> top-level packages it must never import
 FORBIDDEN = {
-    "engine": {"lampus", "dev", "bench", "evals", "tests", "scripts"},
-    "lampus": {"dev", "tests", "scripts"},
+    "engine": {"camillo", "dev", "bench", "evals", "tests", "scripts"},
+    "camillo": {"dev", "tests", "scripts"},
 }
 ENGINE_TOP_LEVEL = {"__init__.py", "bot_config.py", "llm.py"}
 
@@ -51,13 +51,13 @@ class Boundaries(unittest.TestCase):
         planted = ROOT / "data" / "test_boundaries_planted.py"
         planted.parent.mkdir(exist_ok=True)
         try:
-            planted.write_text("from lampus.textbook import Block\nimport engine.llm\n", encoding="utf-8")
-            self.assertEqual(imports(planted), {"lampus", "engine"})
+            planted.write_text("from camillo.textbook import Block\nimport engine.llm\n", encoding="utf-8")
+            self.assertEqual(imports(planted), {"camillo", "engine"})
         finally:
             planted.unlink()
 
     def test_no_build_order_file_names(self):
-        for folder in ("engine", "lampus"):
+        for folder in ("engine", "camillo"):
             for path in python_files(folder):
                 with self.subTest(file=str(path.relative_to(ROOT))):
                     self.assertFalse(path.stem.startswith("step"), "name files by role, not by the step that built them")

@@ -1,7 +1,7 @@
-"""Does the arithmetic check catch slips without failing good answers? Lampus Phase 2, Step 15a (topic 61).
+"""Does the arithmetic check catch slips without failing good answers? Camillo Phase 2, Step 15a (topic 61).
 
-    python -m lampus.bench.bench_arithmetic              # saved answers, no model calls
-    python -m lampus.bench.bench_arithmetic live <name>  # 60 new turns with the check on (LLM calls)
+    python -m camillo.bench.bench_arithmetic              # saved answers, no model calls
+    python -m camillo.bench.bench_arithmetic live <name>  # 60 new turns with the check on (LLM calls)
 
 The rules were written while reading the saved answers, so those can't show its false alarms
 on answers it hasn't seen. `live` runs 60 new tutor turns (the tutor on <name>, a key of
@@ -10,14 +10,14 @@ and records every draft it sent back, with the sum it named, and the final answe
 
 The default command uses engine/tutoring/arithmetic.py on answers already written:
 
-- planted: the 34 answers of the Step 14a set (lampus/evals/fact_check_set.jsonl, synthetic).
+- planted: the 34 answers of the Step 14a set (camillo/evals/fact_check_set.jsonl, synthetic).
   The model fact check missed both planted arithmetic slips there, with thinking on or off.
-- real: every final answer saved by the Step 14b and 14c runs (lampus/bench/cache, 6 runs of 60
-  turns), plus the 60 first drafts of Step 14a (lampus/evals/fact_check_drafts.jsonl). Each
+- real: every final answer saved by the Step 14b and 14c runs (camillo/bench/cache, 6 runs of 60
+  turns), plus the 60 first drafts of Step 14a (camillo/evals/fact_check_drafts.jsonl). Each
   flagged answer is listed with the sum, so it can be read and marked a real slip or a false
   alarm. Where Sonnet 5.5 judged the answer (Step 14c, saved reviews), its math verdict is shown.
 
-Writes lampus/bench/results/arithmetic.json.
+Writes camillo/bench/results/arithmetic.json.
 """
 
 import json
@@ -101,14 +101,14 @@ async def live(name: str) -> None:
     from langchain_core.messages import AIMessage, HumanMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
+    from camillo.bench.bench_models import CANDIDATES, only
+    from camillo.bench.bench_retrieval import load
+    from camillo.bench.bench_tokens import FILES, tutor_bot
     from engine.agent import guarded as guarded_graph
     from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools
-    from lampus.bench.bench_models import CANDIDATES, only
-    from lampus.bench.bench_retrieval import load
-    from lampus.bench.bench_tokens import FILES, tutor_bot
 
     class SentBack(AsyncCallbackHandler):
         """The feedback the agent is shown after a failed check, from its prompt."""

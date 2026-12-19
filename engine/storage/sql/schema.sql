@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS audit (
     hash      TEXT NOT NULL UNIQUE
 );
 
--- Bot builds (Lampus Phase 1, Step 8). Until then a build lived in the memory of
+-- Bot builds (Camillo Phase 1, Step 8). Until then a build lived in the memory of
 -- the API copy that started it: invisible to other copies, lost if that copy
 -- stopped. Now the build and its progress events are rows; the work itself runs
 -- in a worker process (engine/worker.py), handed over through a Redis queue.
@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS build_events (
     PRIMARY KEY (build_id, n)
 );
 
--- Lampus Phase 1, Step 10: idempotency keys (engine/idempotency.py). The first
+-- Camillo Phase 1, Step 10: idempotency keys (engine/idempotency.py). The first
 -- request with a key inserts the row; a resend finds it and gets the stored response.
 CREATE TABLE IF NOT EXISTS idempotency_keys (
     username     TEXT NOT NULL,
@@ -102,7 +102,7 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 );
 CREATE INDEX IF NOT EXISTS idempotency_keys_created ON idempotency_keys (created);
 
--- Lampus Phase 2, Step 15f: the minimal learner profile (engine/profile.py). Set by code
+-- Camillo Phase 2, Step 15f: the minimal learner profile (engine/profile.py). Set by code
 -- (an admin or teacher with engine/manage_users.py), never by the model; the agent only reads it.
 CREATE TABLE IF NOT EXISTS student_profiles (
     username   TEXT PRIMARY KEY REFERENCES users (username) ON DELETE CASCADE,

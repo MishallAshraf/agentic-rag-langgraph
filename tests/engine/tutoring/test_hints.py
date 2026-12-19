@@ -1,6 +1,6 @@
 """Tests for Step 16, hints not answers: the code layer, the check's paths, and the wiring.
 
-The model's judgement and the rewrite are measured live by lampus/bench/bench_hints.py.
+The model's judgement and the rewrite are measured live by camillo/bench/bench_hints.py.
 
     python -m unittest tests.engine.tutoring.test_hints -v
 """
@@ -129,7 +129,7 @@ class HintCheck(unittest.TestCase):
 
 class Wiring(unittest.TestCase):
     def test_the_tutor_bench_bot_turns_it_on(self):
-        from lampus.bench.bench_tokens import HINT_RULE, tutor_bot
+        from camillo.bench.bench_tokens import HINT_RULE, tutor_bot
 
         self.assertFalse(tutor_bot().hints_not_answers)
         self.assertNotIn(HINT_RULE, tutor_bot().system_prompt)

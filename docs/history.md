@@ -1,6 +1,6 @@
-# History: how the engine and Lampus were built
+# History: how the engine and Camillo were built
 
-This was the README until the restructure of 2026-12-03 ([ADR 0049](adr/0049-layout-by-role.md), [restructure log](restructure.md)). It is kept as the build diary: Steps 1–17 of the engine, then Lampus Phase 1. Lampus Phase 2 is in [lampus/README.md](../lampus/README.md). The commands below use the names from before the restructure in some places; the table maps them. The code before the restructure is at the git tag `pre-restructure`.
+This was the README until the restructure of 2026-12-03 ([ADR 0049](adr/0049-layout-by-role.md), [restructure log](restructure.md)). It is kept as the build diary: Steps 1–17 of the engine, then Camillo Phase 1. Camillo Phase 2 is in [camillo/README.md](../camillo/README.md). The commands below use the names from before the restructure in some places; the table maps them. The code before the restructure is at the git tag `pre-restructure`.
 
 ## Old file names → new
 
@@ -38,7 +38,7 @@ The ADRs are history and keep the old names.
 | `README.md (this diary)` | `docs/history.md` |
 | `docs/ROADMAP.md` | `docs/roadmap.md` |
 | `ruff.toml, .coveragerc` | `pyproject.toml` |
-| `tests/test_*.py` | `tests/engine/<area>/ and tests/lampus/ (same file names)` |
+| `tests/test_*.py` | `tests/engine/<area>/ and tests/camillo/ (same file names)` |
 
 Commands: `python -m engine.step9_agent` is now `python -m engine.agent.guarded`, `python -m engine.api` is `python -m engine.api.app`, `python -m engine.worker` is `python -m engine.builder.worker`, `python loadtest/run.py` is `python bench/run.py`.
 
@@ -88,14 +88,14 @@ Step 16 is done: an improvement loop. A red-team agent attacks a bot with realis
 
 Step 17 is in progress: error analysis. Instead of generic test sets, a bot's evaluation set is built from its own conversations: synthetic messages spread over how its users differ, labelled by a domain expert on a review page, grouped into the bot's own failure modes, with one judge per mode checked against the expert's labels. The café bot's 50 conversations are ready for labelling.
 
-Lampus Phase 1 is done: the engine was made production-ready for [Lampus](../lampus/README.md), a tutoring product built on it. Done so far: a load-test harness with a fake model ([bench](../bench/README.md)), Linux support with CI, the `engine/` and `lampus/` folders ([ADR 0024](adr/0024-engine-and-lampus-folders.md)), Postgres for users, quotas and the audit log, which took sign-in failures at 10 students at once from 90% to 0% ([ADR 0025](adr/0025-postgres-for-users-quotas-and-audit.md)), conversations in Postgres too ([ADR 0026](adr/0026-conversations-in-postgres.md)), document chunks moved from Chroma to Postgres with pgvector ([ADR 0027](adr/0027-pgvector-as-vector-store.md)), and data lineage, which also makes re-indexing incremental: after one file is edited, 1 chunk is embedded instead of 225 ([ADR 0028](adr/0028-data-lineage-and-incremental-ingestion.md)), and Redis for the rate limits, conversation locks and search cache, so they hold across several API copies: with two copies, a student limited to 10 messages a minute got 20 through before and 10 after ([ADR 0029](adr/0029-redis-for-shared-limits-locks-and-cache.md)), and bot builds through a queue to a separate worker, so a build survives the API copy that started it and the worker running it: before, killing the copy lost the build; now it finishes, and a dead worker's build is taken over by another ([ADR 0030](adr/0030-build-queue-and-worker.md)), and three API copies behind nginx with a read replica for searches: when one copy is killed under load, every student is answered again within 20 s, where with one copy none was. Measuring it also found and fixed a hang: one copy under 50 students had stopped for good ([ADR 0031](adr/0031-scale-out-nginx-and-read-replica.md)), and the API under `/v1` with idempotency keys and signed webhooks: a resent message is played back instead of running again (10 duplicate turns of 10 resends before, 0 after), and a school's server that checks the signatures accepted 0 of 200 forged, changed, replayed or stale messages ([ADR 0032](adr/0032-api-v1-idempotency-and-signed-webhooks.md)).
+Camillo Phase 1 is done: the engine was made production-ready for [Camillo](../camillo/README.md), a tutoring product built on it. Done so far: a load-test harness with a fake model ([bench](../bench/README.md)), Linux support with CI, the `engine/` and `camillo/` folders ([ADR 0024](adr/0024-engine-and-camillo-folders.md)), Postgres for users, quotas and the audit log, which took sign-in failures at 10 students at once from 90% to 0% ([ADR 0025](adr/0025-postgres-for-users-quotas-and-audit.md)), conversations in Postgres too ([ADR 0026](adr/0026-conversations-in-postgres.md)), document chunks moved from Chroma to Postgres with pgvector ([ADR 0027](adr/0027-pgvector-as-vector-store.md)), and data lineage, which also makes re-indexing incremental: after one file is edited, 1 chunk is embedded instead of 225 ([ADR 0028](adr/0028-data-lineage-and-incremental-ingestion.md)), and Redis for the rate limits, conversation locks and search cache, so they hold across several API copies: with two copies, a student limited to 10 messages a minute got 20 through before and 10 after ([ADR 0029](adr/0029-redis-for-shared-limits-locks-and-cache.md)), and bot builds through a queue to a separate worker, so a build survives the API copy that started it and the worker running it: before, killing the copy lost the build; now it finishes, and a dead worker's build is taken over by another ([ADR 0030](adr/0030-build-queue-and-worker.md)), and three API copies behind nginx with a read replica for searches: when one copy is killed under load, every student is answered again within 20 s, where with one copy none was. Measuring it also found and fixed a hang: one copy under 50 students had stopped for good ([ADR 0031](adr/0031-scale-out-nginx-and-read-replica.md)), and the API under `/v1` with idempotency keys and signed webhooks: a resent message is played back instead of running again (10 duplicate turns of 10 resends before, 0 after), and a school's server that checks the signatures accepted 0 of 200 forged, changed, replayed or stale messages ([ADR 0032](adr/0032-api-v1-idempotency-and-signed-webhooks.md)).
 
-Lampus Phase 2, the tutor MVP, is in progress. First, the tutor's textbook (OpenStax *Prealgebra 2e*): text and math come from its web pages and printed page numbers from its PDF, and the chunks follow the book's own structure. Questions finding the right printed page in the top 5 went from 0 to 24 of 30, and the answer key no longer reaches search ([ADR 0033](adr/0033-textbook-ingestion-printed-pages-and-structure.md), [lampus/README.md](../lampus/README.md)).
+Camillo Phase 2, the tutor MVP, is in progress. First, the tutor's textbook (OpenStax *Prealgebra 2e*): text and math come from its web pages and printed page numbers from its PDF, and the chunks follow the book's own structure. Questions finding the right printed page in the top 5 went from 0 to 24 of 30, and the answer key no longer reaches search ([ADR 0033](adr/0033-textbook-ingestion-printed-pages-and-structure.md), [camillo/README.md](../camillo/README.md)).
 
 ## Repository layout
 
 - `engine/`: the bot builder: agents, retrieval, guardrails, sign-in, the API and the builder. Run its commands from the repository root as modules, for example `python -m engine.api.app`.
-- `lampus/`: the tutoring product built on the engine (Phase 2: the tutor MVP).
+- `camillo/`: the tutoring product built on the engine (Phase 2: the tutor MVP).
 - `dev/early_steps/`: early learning steps (1–3 and the Step 6 comparison) that nothing imports any more, kept runnable for history.
 - `bots/`, `evals/`, `frontend/`, `engine/mcp_servers/`, `tests/`, `bench/`, `deploy/`: bot configurations, evaluation, the web app, the MCP notes server, tests, load tests, and the nginx and replica settings.
 - `docs/`: roadmap and architecture decision records.
@@ -462,7 +462,7 @@ Generating and running 50 conversations costs about USD 0.10; building the judge
 | `notes/` | Generated: notes saved by the agent, per bot and per user |
 | `.env.example` | Template for `.env` (API key and model) |
 | `chunks/` | Generated: every chunk as a text file, for inspection |
-| `chroma_db/` | Generated before Lampus Phase 1, Step 5: the old Chroma store, read once by `scripts/migrations/migrate_chroma.py` |
+| `chroma_db/` | Generated before Camillo Phase 1, Step 5: the old Chroma store, read once by `scripts/migrations/migrate_chroma.py` |
 | `docs/` | Roadmap, course notes and ADRs |
 
 ## Licence

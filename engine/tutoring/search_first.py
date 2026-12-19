@@ -1,4 +1,4 @@
-"""Search as a workflow step (Lampus Phase 2, Step 15; course topic 39, context engineering).
+"""Search as a workflow step (Camillo Phase 2, Step 15; course topic 39, context engineering).
 
 A tutor searches its textbook for every question, so the model doesn't need to decide to.
 Before Step 15 the agent's first call did only that: read the whole prompt, think, and ask for

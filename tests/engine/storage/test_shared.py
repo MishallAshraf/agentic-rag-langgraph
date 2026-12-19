@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 7 - Shared state in Redis (course topics 8 and 3).
+"""Camillo Phase 1, Step 7 - Shared state in Redis (course topics 8 and 3).
 
     python -m unittest tests.engine.storage.test_shared -v        # needs Redis (REDIS_URL)
 

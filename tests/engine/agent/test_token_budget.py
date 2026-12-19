@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 13 - tokens per agent (course topics 13 and 10).
+"""Camillo Phase 2, Step 13 - tokens per agent (course topics 13 and 10).
 
     python -m unittest tests.engine.agent.test_token_budget -v
 

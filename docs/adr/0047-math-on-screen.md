@@ -2,7 +2,7 @@
 
 - Status: Accepted (built, tested and measured)
 - Date: 2026-12-02
-- Step: Lampus Phase 2, "Math on screen"
+- Step: Camillo Phase 2, "Math on screen"
 
 ## Context
 

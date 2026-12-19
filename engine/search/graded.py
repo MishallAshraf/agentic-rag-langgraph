@@ -15,7 +15,7 @@ called a subgraph.
 Step 10: the tool is made per bot (make_search_tool), bound to that bot's
 collection and subject, so a bot can only ever search its own documents.
 
-Lampus Phase 2, Step 12: a bot can name its documents' language. The tool then
+Camillo Phase 2, Step 12: a bot can name its documents' language. The tool then
 asks for search queries in that language, so a student who writes in Roman Urdu
 still searches the English textbook: the agent translates while writing the
 query, with no extra model call.
@@ -46,7 +46,7 @@ VERBOSE = True  # print each attempt; the eval runner turns this off
 # similarity, but "does the relationship matter more than technique?" and its
 # reverse scored 0.99. No threshold separates right hits from wrong ones.
 # Step 10: the key starts with the collection, so bots never share entries.
-# Lampus Phase 1, Step 7: the cache lives in Redis (engine/storage/shared.py), so every API
+# Camillo Phase 1, Step 7: the cache lives in Redis (engine/storage/shared.py), so every API
 # copy shares it, and re-ingesting a bot's documents invalidates its entries.
 # The eval runner turns this off, so cases stay independent; SEARCH_CACHE=0 turns it off
 # for a load test that must reach the database on every search (Phase 1, Step 9).
@@ -140,7 +140,7 @@ def build_search_graph(llm, collection: str = CLEAN_COLLECTION, subject: str = S
     # Never checkpoint this graph. Without this it inherited the conversation's Postgres
     # checkpointer when an agent called it as a tool: from the tool's thread, each step's
     # save was handed to the API's event loop and the thread blocked until it was done.
-    # With 50 students on one copy (Lampus Phase 1, Step 9) every tool thread ended up
+    # With 50 students on one copy (Camillo Phase 1, Step 9) every tool thread ended up
     # blocked that way and the copy hung for good. A search is never paused or resumed,
     # so its steps don't need saving.
     return builder.compile(checkpointer=False)

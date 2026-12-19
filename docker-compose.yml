@@ -1,4 +1,4 @@
-# Local services for the engine (Lampus Phase 1). Run in a Codespace or anywhere with Docker:
+# Local services for the engine (Camillo Phase 1). Run in a Codespace or anywhere with Docker:
 #
 #   docker compose up -d db redis  # Postgres on localhost:5432, Redis on localhost:6379
 #   python -m engine.api.app           # the API, using DATABASE_URL from .env (or the default below)
@@ -17,12 +17,12 @@ services:
       POSTGRES_PASSWORD: lampus      # local development only; never a real password
       POSTGRES_DB: lampus
     # Our own access rules: the image's, plus replication connections for the read replica.
-    command: ["postgres", "-c", "hba_file=/etc/lampus/pg_hba.conf"]
+    command: ["postgres", "-c", "hba_file=/etc/camillo/pg_hba.conf"]
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./deploy/pg_hba.conf:/etc/lampus/pg_hba.conf:ro
+      - ./deploy/pg_hba.conf:/etc/camillo/pg_hba.conf:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U lampus -d lampus"]
       interval: 2s

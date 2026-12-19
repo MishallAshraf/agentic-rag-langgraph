@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start a Postgres read replica of the db service (Lampus Phase 1, Step 9; course topic 7).
+# Start a Postgres read replica of the db service (Camillo Phase 1, Step 9; course topic 7).
 #
 # On first start the data folder is empty: copy the primary's data with pg_basebackup.
 # -R writes the settings that make this server a standby: it connects to the primary,

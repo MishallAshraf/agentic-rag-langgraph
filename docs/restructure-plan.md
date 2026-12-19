@@ -26,7 +26,7 @@ A reader (a recruiter, a new contributor, or Claude) can't answer "where is the 
 | Lines in `engine/` | 8,520 | same |
 | README length | 424 lines | `wc -l README.md` |
 | Engine modules nothing imports | `api_client`, `migrate_chroma`, `migrate_sqlite_auth`, `migrate_sqlite_checkpoints` (entry points or one-off scripts) | AST import scan |
-| `engine/` importing `lampus/` | none | same scan |
+| `engine/` importing `camillo/` | none | same scan |
 | Tutoring code inside the engine | `arithmetic`, `context`, `difficulty`, `hints`, `math_check`, `profile`, `search_first`, imported by `step7_agent`, `step9_agent`, `api`, `auth`, `manage_users`, `tool_registry` | `grep` of engine imports |
 
 The **test count, coverage and ruff findings** are recorded in PR 0, from a run. They're not listed here because they haven't been measured on this commit.
@@ -39,7 +39,7 @@ RAG/
 ├── CLAUDE.md                commands, rules, and a map of this layout
 ├── pyproject.toml           package, dependencies, ruff, coverage (replaces ruff.toml, .coveragerc)
 ├── bots/                    bot files (unchanged)
-├── engine/                  the bot builder: never imports lampus
+├── engine/                  the bot builder: never imports camillo
 │   ├── agent/               the live agent graph
 │   │   ├── graph.py           answer → fact check → revise           (was step7_agent)
 │   │   ├── guarded.py         input/output checks around it           (was step9_agent)
@@ -61,12 +61,12 @@ RAG/
 │   ├── bench/               the Phase 1 benchmarks (was top-level loadtest/)
 │   ├── bot_config.py, llm.py
 │   └── mcp_servers/         (was top-level mcp_servers/)
-├── lampus/                  the tutoring product (unchanged inside: bench/, evals/, textbooks/, textbook.py, ingest_textbook.py)
+├── camillo/                  the tutoring product (unchanged inside: bench/, evals/, textbooks/, textbook.py, ingest_textbook.py)
 ├── frontend/                (unchanged)
 ├── tests/
 │   ├── engine/              mirrors engine/ (tests/engine/agent/, tests/engine/search/ …)
-│   ├── lampus/
-│   └── test_boundaries.py   engine never imports lampus; nothing imports a deleted path
+│   ├── camillo/
+│   └── test_boundaries.py   engine never imports camillo; nothing imports a deleted path
 ├── scripts/                 api_client.py, run_api.sh, start_copies.sh
 ├── deploy/                  docker-compose.yml, nginx, pg_hba, replica, devcontainer notes
 └── docs/
@@ -80,9 +80,9 @@ RAG/
 
 ## Tutoring code: a decision to record (ADR 0039)
 
-The tutoring modules are switched on per bot by yaml fields that already exist: `search_first`, `thinking`, `hints_not_answers`, `verify_answers`. So the engine's design is already "features turned on by config". Moving them into `lampus/` would make the engine import `lampus`, or would need a plug-in registry that nothing else uses yet.
+The tutoring modules are switched on per bot by yaml fields that already exist: `search_first`, `thinking`, `hints_not_answers`, `verify_answers`. So the engine's design is already "features turned on by config". Moving them into `camillo/` would make the engine import `camillo`, or would need a plug-in registry that nothing else uses yet.
 
-**Recommendation:** gather them into `engine/tutoring/` now. Their docstrings would say they're switched on per bot, and a test would make sure they're only reached through those yaml fields. A plug-in registry would move them to `lampus/` later, once a second product needs the engine without them. Record this in ADR 0039, with the revisit trigger.
+**Recommendation:** gather them into `engine/tutoring/` now. Their docstrings would say they're switched on per bot, and a test would make sure they're only reached through those yaml fields. A plug-in registry would move them to `camillo/` later, once a second product needs the engine without them. Record this in ADR 0039, with the revisit trigger.
 
 `profile.py`'s `student_profiles` table lives in `engine/store/schema.sql`. It stays there and moves with the module.
 
@@ -98,13 +98,13 @@ Each PR branches from the previous one's merge. "Checks" means:
 ### PR 0: prepare
 
 - Merge `phase-1` (PR #1) into `main`, then `phase-2`, so the restructure starts from one branch.
-- Commit or drop the stray Docling files (`lampus/bench/bench_docling.py`, `results/docling.json`).
+- Commit or drop the stray Docling files (`camillo/bench/bench_docling.py`, `results/docling.json`).
 - Tag `pre-restructure`.
 - **Baseline, from runs in the Codespace, saved to `docs/restructure-baseline.md`:**
   - number of tests passing;
   - coverage %;
   - ruff findings;
-  - `python -m lampus.bench.bench_retrieval` (24 of 30 at Step 11);
+  - `python -m camillo.bench.bench_retrieval` (24 of 30 at Step 11);
   - one live tutor turn through the API;
   - loading an existing saved conversation.
 - **Checkpoint check:** LangGraph saves conversation state in Postgres. If any saved object carries its class's module path (for example `engine.step7_agent.…`), renaming the module would break old conversations. Before PR 2, list the module paths stored in the `checkpoints` tables. If any are found, add an alias for them or migrate them.
@@ -114,7 +114,7 @@ Each PR branches from the previous one's merge. "Checks" means:
 
 ### PR 1: guard rails before moving anything
 
-- `tests/test_boundaries.py`: fails if any `engine/` file imports `lampus`, or if anything imports `archive`.
+- `tests/test_boundaries.py`: fails if any `engine/` file imports `camillo`, or if anything imports `archive`.
 - `pyproject.toml` replaces `ruff.toml`, `.coveragerc` and `requirements-dev.txt`. CI and the devcontainer read it. Keep `requirements.txt` pinned (ADR 0004).
 
 **Done when:** checks green. The boundary test fails on a planted bad import, and passes without it.
@@ -151,7 +151,7 @@ Each PR branches from the previous one's merge. "Checks" means:
 
 ### PR 5: one home for tests
 
-- `tests/` becomes `tests/engine/<area>/` and `tests/lampus/`, each folder with `__init__.py` so `unittest discover` finds them.
+- `tests/` becomes `tests/engine/<area>/` and `tests/camillo/`, each folder with `__init__.py` so `unittest discover` finds them.
 - Update the Stop hook's suite discovery to `rglob`.
 
 **Done when:** the PR 0 test count, the same tests by name, and the hook still runs the no-database suites.
@@ -161,23 +161,23 @@ Each PR branches from the previous one's merge. "Checks" means:
 - Delete `archive/` (it's in the tag).
 - Delete `migrate_chroma.py` and `migrate_sqlite_*.py`: one-off migrations already run (ADRs 0026 and 0027 describe them, and git keeps the code).
 - The README becomes one screen:
-  - what Lampus and the engine are;
+  - what Camillo and the engine are;
   - the layer diagram;
   - how to run it;
   - the results table;
   - links.
 - The step diary moves to `docs/history.md`, with an old → new file-name table.
 - Add `docs/architecture.md`.
-- Reconcile `docs/ROADMAP.md` with the course repo's `docs/lampus-product.md`: one is the source and the other links to it.
+- Reconcile `docs/ROADMAP.md` with the course repo's `docs/camillo-product.md`: one is the source and the other links to it.
 
 **Done when:** README under 120 lines; every old file name in an ADR appears in the history table.
 
 ### PR 7: Claude Code setup
 
-- `CLAUDE.md`: add the layout map and the rule "engine never imports lampus". Keep it under 200 lines.
+- `CLAUDE.md`: add the layout map and the rule "engine never imports camillo". Keep it under 200 lines.
 - `.claude/rules/`, each with `paths:`:
   - `frontend.md` (`frontend/**`);
-  - `bench.md` (`lampus/bench/**`, `engine/bench/**`: every number from a results file, the model checked against the fallback);
+  - `bench.md` (`camillo/bench/**`, `engine/bench/**`: every number from a results file, the model checked against the fallback);
   - `engine.md` (`engine/**`: no tutoring words outside `engine/tutoring/`).
 - `.claude/skills/`:
   - `codespace-bench` (copy, run with the key decoded inline, fetch results; `disable-model-invocation: true`);

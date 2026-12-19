@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 6 - Data lineage and incremental ingestion (course topic 22).
+"""Camillo Phase 1, Step 6 - Data lineage and incremental ingestion (course topic 22).
 
 Lineage answers "where did this chunk come from?": the file (and its exact
 content, by SHA-256 hash), the ingestion run that made the chunk, and that
@@ -76,7 +76,7 @@ def sync(collection: str, folder: Path, files: list[Path], chunk_file: Callable[
 
     with store.pool.connection() as conn:
         # One ingest per collection at a time (e.g. two admins pressing "rebuild").
-        conn.execute("SELECT pg_advisory_lock(hashtext(%s))", (f"lampus.ingest.{collection}",))
+        conn.execute("SELECT pg_advisory_lock(hashtext(%s))", (f"camillo.ingest.{collection}",))
         try:
             run_id = conn.execute(
                 "INSERT INTO ingest_runs (collection, folder, git_commit, settings) VALUES (%s, %s, %s, %s) "
@@ -143,7 +143,7 @@ def sync(collection: str, folder: Path, files: list[Path], chunk_file: Callable[
                 "chunks_embedded = %(chunks_embedded)s, chunks_reused = %(chunks_reused)s WHERE id = %(id)s",
                 {**stats, "id": run_id})
         finally:
-            conn.execute("SELECT pg_advisory_unlock(hashtext(%s))", (f"lampus.ingest.{collection}",))
+            conn.execute("SELECT pg_advisory_unlock(hashtext(%s))", (f"camillo.ingest.{collection}",))
     if stats["files_changed"] or stats["files_removed"]:
         shared.invalidate(collection)  # cached search results may quote old text (Step 7)
     return {**stats, "run": run_id, "chunks": store.count()}

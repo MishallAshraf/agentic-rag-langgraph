@@ -1,4 +1,4 @@
-"""What do students see when an API copy dies under load? (Lampus Phase 1, Step 9)
+"""What do students see when an API copy dies under load? (Camillo Phase 1, Step 9)
 
     python bench/bench_failover.py --url http://127.0.0.1:8001   # one copy, no load balancer
     python bench/bench_failover.py --url http://127.0.0.1:8000   # nginx in front of 3 copies

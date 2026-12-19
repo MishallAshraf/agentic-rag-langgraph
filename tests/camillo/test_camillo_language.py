@@ -1,6 +1,6 @@
-"""Lampus Phase 2, Step 12 - searching an English textbook from a Roman Urdu question (course topic 11).
+"""Camillo Phase 2, Step 12 - searching an English textbook from a Roman Urdu question (course topic 11).
 
-    python -m unittest tests.lampus.test_lampus_language -v
+    python -m unittest tests.camillo.test_camillo_language -v
 
 The search tool can be told the language its documents are in. It then asks the
 agent for search queries in that language, so the agent translates while writing
@@ -54,8 +54,8 @@ class LanguageHintTest(unittest.TestCase):
         self.assertEqual([a[3] for a in built], [None, "English"])
 
     def test_bot_config_language_is_optional(self):
-        self.assertIsNone(Knowledge(folder="lampus", collection="prealgebra", subject="the textbook").language)
-        knowledge = Knowledge(folder="lampus", collection="prealgebra", subject="the textbook", language="English")
+        self.assertIsNone(Knowledge(folder="camillo", collection="prealgebra", subject="the textbook").language)
+        knowledge = Knowledge(folder="camillo", collection="prealgebra", subject="the textbook", language="English")
         self.assertEqual(knowledge.language, "English")
 
 

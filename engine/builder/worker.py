@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 8 - The build worker: runs bot builds taken from the Redis queue.
+"""Camillo Phase 1, Step 8 - The build worker: runs bot builds taken from the Redis queue.
 
     python -m engine.builder.worker          # uses DATABASE_URL, REDIS_URL and the model settings in .env
 

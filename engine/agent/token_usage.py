@@ -1,4 +1,4 @@
-"""Tokens per agent: which part of a turn spends them. Lampus Phase 2, Step 13 (topics 13 and 10).
+"""Tokens per agent: which part of a turn spends them. Camillo Phase 2, Step 13 (topics 13 and 10).
 
 A turn is several model calls: the input check (guard_input), the agent answering
 (agent), the search grader inside the search tool (grade), the fact check
@@ -22,7 +22,7 @@ from langchain_core.messages import AIMessage
 from langchain_core.messages.utils import count_tokens_approximately
 from langchain_core.outputs import LLMResult
 
-# For text the model hasn't counted yet. Measured (lampus/bench/results/tokens.json): English
+# For text the model hasn't counted yet. Measured (camillo/bench/results/tokens.json): English
 # 2.99 characters per token, Roman Urdu 2.11. The usual 4 undercounts both; 2 errs on the high side.
 CHARS_PER_TOKEN_UNCOUNTED = 2.0
 

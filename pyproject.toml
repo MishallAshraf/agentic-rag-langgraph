@@ -7,9 +7,9 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lampus"
+name = "camillo"
 version = "0.2.0"
-description = "A bot-builder engine (agents, RAG, guardrails, API) and Lampus, a math tutor built on it."
+description = "A bot-builder engine (agents, RAG, guardrails, API) and Camillo, a math tutor built on it."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
@@ -20,7 +20,7 @@ dependencies = { file = ["requirements.txt"] }
 optional-dependencies = { dev = { file = ["requirements-dev.txt"] } }
 
 [tool.setuptools.packages.find]
-include = ["engine*", "lampus*"]
+include = ["engine*", "camillo*"]
 
 # ---------------------------------------------------------------------------------------------------
 # Lint (ruff). Run in CI on every push and by a Claude Code hook after every edit (.claude/settings.json).
@@ -45,9 +45,9 @@ ignore = [
 # ---------------------------------------------------------------------------------------------------
 # Coverage, for CI (.github/workflows/ci.yml): which code counts, and the floor.
 [tool.coverage.run]
-source = ["engine", "lampus"]
+source = ["engine", "camillo"]
 # Benchmarks and the textbook download are run by hand, not by tests. Everything else counts.
-omit = ["lampus/bench/*", "lampus/textbooks/*"]
+omit = ["camillo/bench/*", "camillo/textbooks/*"]
 
 [tool.coverage.report]
 show_missing = true

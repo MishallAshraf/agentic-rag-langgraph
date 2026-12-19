@@ -1,16 +1,16 @@
 """How many tokens does a student's question really cost, in English and in Roman Urdu?
-Lampus Phase 2, Step 13 (topics 13 and 10).
+Camillo Phase 2, Step 13 (topics 13 and 10).
 
-    python -m lampus.bench.bench_tokens count   # needs OPENROUTER_API_KEY; about 60 short calls
-    python -m lampus.bench.bench_tokens turns   # also needs the "prealgebra" collection; 60 tutor turns
-    python -m lampus.bench.bench_tokens turns before-search-first --agent-searches   # the agent decides (before Step 15)
-    python -m lampus.bench.bench_tokens conversation before   # an 8-turn conversation per language
-    python -m lampus.bench.bench_tokens conversation after --budget 3000   # the context builder's budget (Step 15d)
-    python -m lampus.bench.bench_tokens conversation trimmed --trim       # earlier turns' passages trimmed (Step 15e)
-    python -m lampus.bench.bench_tokens conversation tutor-file --bot lampus_tutor   # the tutor's bot file
+    python -m camillo.bench.bench_tokens count   # needs OPENROUTER_API_KEY; about 60 short calls
+    python -m camillo.bench.bench_tokens turns   # also needs the "prealgebra" collection; 60 tutor turns
+    python -m camillo.bench.bench_tokens turns before-search-first --agent-searches   # the agent decides (before Step 15)
+    python -m camillo.bench.bench_tokens conversation before   # an 8-turn conversation per language
+    python -m camillo.bench.bench_tokens conversation after --budget 3000   # the context builder's budget (Step 15d)
+    python -m camillo.bench.bench_tokens conversation trimmed --trim       # earlier turns' passages trimmed (Step 15e)
+    python -m camillo.bench.bench_tokens conversation tutor-file --bot camillo_tutor   # the tutor's bot file
 
 count: what one question costs. turns: where a whole tutor turn's tokens go, per agent
-(writes lampus/bench/results/tokens_per_node.json).
+(writes camillo/bench/results/tokens_per_node.json).
 
 The engine estimates tokens as characters / 4 (LangChain's count_tokens_approximately).
 It uses that estimate to decide when to summarise a conversation (engine/agent/memory.py).
@@ -22,7 +22,7 @@ Overhead: the same call with the one-letter message "x", counted as 1 token.
 Every reply must come from the configured model, not the fallback: a row answered
 by another model is reported and left out.
 
-Writes lampus/bench/results/tokens.json.
+Writes camillo/bench/results/tokens.json.
 """
 
 import json
@@ -36,7 +36,7 @@ from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import HumanMessage
 from langchain_core.messages.utils import count_tokens_approximately
 
-from lampus.bench.bench_retrieval import expected_pages, load
+from camillo.bench.bench_retrieval import expected_pages, load
 
 HERE = Path(__file__).parent
 FILES = {"english": "questions.jsonl", "roman_urdu": "questions_roman_urdu.jsonl"}
@@ -135,7 +135,7 @@ HINT_RULE = (
 
 
 def tutor_bot(check_math: bool = True, hints: str = "off"):
-    """A stand-in for the Lampus tutor bot: the textbook, the search tool with the language hint
+    """A stand-in for the Camillo tutor bot: the textbook, the search tool with the language hint
     (Step 12), the fact check on answers, and code searching first (Step 15). The Step 13, 14
     and 15a results were measured before search_first; rerun those with it set to False to
     compare like with like. check_math: the Step 15c tool and its prompt line, on since ADR 0040's
@@ -145,8 +145,8 @@ def tutor_bot(check_math: bool = True, hints: str = "off"):
     from engine.bot_config import BotConfig
 
     return BotConfig(
-        id="lampus_tutor_bench", name="Lampus tutor (benchmark)", description="Step 13 token benchmark",
-        knowledge={"folder": "lampus", "collection": "prealgebra", "language": "English",
+        id="camillo_tutor_bench", name="Camillo tutor (benchmark)", description="Step 13 token benchmark",
+        knowledge={"folder": "camillo", "collection": "prealgebra", "language": "English",
                    "subject": "the textbook Prealgebra 2e (fractions, decimals, percents)"},
         system_prompt=TUTOR_PROMPT + ("\n" + CHECK_MATH_RULE if check_math else "")
         + ("\n" + HINT_RULE if hints != "off" else ""),
@@ -245,7 +245,7 @@ async def conversation(label: str, budget: int | None = None, trim: bool = False
     whether the history was summarised first. Shows when summarising starts, and how big the
     prompt gets, in each language. label names the run (before/after) in
     results/tokens_conversation.json. budget: the tutor's context_budget_tokens (Step 15d); trim: trim_old_passages (Step 15e);
-    bot_file: a bot in bots/ (--bot lampus_tutor), run with its own settings instead of the stand-in."""
+    bot_file: a bot in bots/ (--bot camillo_tutor), run with its own settings instead of the stand-in."""
     import os
     import uuid
 
@@ -260,7 +260,7 @@ async def conversation(label: str, budget: int | None = None, trim: bool = False
     from engine.search.tool_registry import load_tools
 
     search_graph.CACHE_ENABLED = False
-    if bot_file:  # the bot file itself, as the app runs it (Lampus Phase 2, "Tutor bot file")
+    if bot_file:  # the bot file itself, as the app runs it (Camillo Phase 2, "Tutor bot file")
         from engine.bot_config import load_bot
 
         bot = load_bot(HERE.parent.parent / "bots" / f"{bot_file}.yaml")

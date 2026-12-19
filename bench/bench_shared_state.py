@@ -1,4 +1,4 @@
-"""Does the API keep its promises when it runs as several copies? (Lampus Phase 1, Step 7)
+"""Does the API keep its promises when it runs as several copies? (Camillo Phase 1, Step 7)
 
     python bench/bench_shared_state.py --copies http://127.0.0.1:8001,http://127.0.0.1:8002
 

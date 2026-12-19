@@ -7,7 +7,7 @@ How the code is arranged, what calls what, and the rules that keep it that way. 
 Arrows point one way. Each layer may use the ones below it, never the ones above. `tests/test_boundaries.py` checks the rules marked ✓ on every run.
 
 ```
- lampus/               the product: textbook loader, benchmarks, eval sets        imports engine ✓ (never the reverse)
+ camillo/               the product: textbook loader, benchmarks, eval sets        imports engine ✓ (never the reverse)
  ─────────────────────────────────────────────────────────────────────────────
  engine/api/           HTTP: one router per area; sign-in, limits, locks; streaming a turn
  engine/builder/       documents + a use case → a reviewed bot (a queued job, a worker)
@@ -28,7 +28,7 @@ Not imported by anything shipped ✓: `dev/` (lab bench), `bench/` and `evals/` 
 ## A tutor turn
 
 ```
- POST /v1/bots/lampus_tutor/threads/{id}/messages                       engine/api/routes/chat.py
+ POST /v1/bots/camillo_tutor/threads/{id}/messages                       engine/api/routes/chat.py
    sign-in, access, rate limit, quota, conversation lock                engine/api/deps.py
    the student's profile (grade, language) into the input               engine/tutoring/profile.py
    graph: guard_input → assistant → guard_output                        engine/agent/guarded.py
@@ -42,7 +42,7 @@ Not imported by anything shipped ✓: `dev/` (lab bench), `bench/` and `evals/` 
 
 | Rule | Why | Checked by |
 | --- | --- | --- |
-| `engine/` never imports `lampus/` | the engine stays a general bot builder; a second product must be able to use it | `test_boundaries.py` |
+| `engine/` never imports `camillo/` | the engine stays a general bot builder; a second product must be able to use it | `test_boundaries.py` |
 | Files are named by role, not by the step that built them | a reader finds "where is the fact check?" by name | `test_boundaries.py` |
 | `engine/` top level holds only `bot_config.py` and `llm.py` | everything else has a folder with one job | `test_boundaries.py` |
 | A bot is configuration, not code (`bots/*.yaml`) | a new bot needs no deploy; settings are validated on load (ADR 0007) | `bot_config.py` |
@@ -58,7 +58,7 @@ Not imported by anything shipped ✓: `dev/` (lab bench), `bench/` and `evals/` 
 | A tool a bot can call | `engine/search/tool_registry.py`, or an MCP server in `engine/mcp_servers/` |
 | A tutoring feature | `engine/tutoring/`, switched on by a field in the bot file |
 | An API route | the router for its area in `engine/api/routes/` |
-| A Lampus benchmark or eval set | `lampus/bench/`, `lampus/evals/` |
+| A Camillo benchmark or eval set | `camillo/bench/`, `camillo/evals/` |
 | An engine benchmark | `bench/` |
 | A test | the folder in `tests/` that mirrors the code it tests |
 | A decision | `docs/adr/NNNN-title.md` and a row in its README |

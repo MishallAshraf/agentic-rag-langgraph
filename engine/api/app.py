@@ -1,7 +1,7 @@
 """The HTTP API: the agent behind sign-in, streaming its replies over Server-Sent Events.
 
 History: Step 11 (API and SSE), Step 13 (users, access, quotas, audit log), Step 15 (the bot
-builder), Lampus Phase 1, Step 10 (/v1, idempotency keys, signed webhooks; course topic 9).
+builder), Camillo Phase 1, Step 10 (/v1, idempotency keys, signed webhooks; course topic 9).
 
 Where things are:
     app.py          startup, the app, CORS, the /v1 prefix, /health (this file)
@@ -78,7 +78,7 @@ log = logging.getLogger("api")
 
 # Threads for the agents' synchronous tools (the document search). Python's default is
 # min(32, CPU cores + 4): 6 on a 2-core machine, so one copy ran only 6 searches at once
-# and the rest queued (measured in Lampus Phase 1, Step 9). 0 keeps Python's default.
+# and the rest queued (measured in Camillo Phase 1, Step 9). 0 keeps Python's default.
 TOOL_THREADS = int(os.getenv("API_TOOL_THREADS", "0"))
 # Run queued bot builds inside this process too (Step 8). On by default so one command
 # works on a laptop; off when separate workers run (python -m engine.builder.worker).
@@ -96,10 +96,10 @@ async def lifespan(app: FastAPI):
         asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(TOOL_THREADS, thread_name_prefix="tool"))
     app.state.auth = await AuthStore().open()
     try:
-        async with postgres_checkpointer() as checkpointer:  # conversations (Lampus Phase 1, Step 4)
+        async with postgres_checkpointer() as checkpointer:  # conversations (Camillo Phase 1, Step 4)
             app.state.platform = Platform(checkpointer, get_llm())
             app.state.platform.load_bots()
-            # Shared by every API copy through Redis (Lampus Phase 1, Step 7).
+            # Shared by every API copy through Redis (Camillo Phase 1, Step 7).
             app.state.limiter = shared.RateLimiter()
             app.state.login_limiter = shared.FailureCounter(LOGIN_LIMIT, 60)
             app.state.builds = await make_build_manager(app.state.platform, app.state.auth.pool)
@@ -137,7 +137,7 @@ async def make_build_manager(platform: Platform, pool) -> BuildManager:
         return bot_id in platform.bots
 
     # The builder pauses for review in the shared Postgres checkpointer, so this copy
-    # can resume a graph a worker started (Lampus Phase 1, Step 8).
+    # can resume a graph a worker started (Camillo Phase 1, Step 8).
     manager = BuildManager(BuildStore(pool),
                            lambda: build_builder(get_llm(model=BUILDER_MODEL), platform.checkpointer),
                            bot_exists, platform.add_bot)

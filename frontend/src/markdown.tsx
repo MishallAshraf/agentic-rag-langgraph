@@ -1,6 +1,6 @@
 // Model text as React elements: paragraphs, headings, lists, **bold**, *italics*, `code`, code
 // blocks and math. Moved here from Chat.tsx (Step 12) so it can be measured on its own; math and
-// italics added for Lampus Phase 2, "Math on screen" (scripts/raw_symbols.mjs measures it).
+// italics added for Camillo Phase 2, "Math on screen" (scripts/raw_symbols.mjs measures it).
 //
 // Never interpreted as HTML: everything becomes React text and elements, so a model (or a document
 // it quotes) cannot inject markup. Math is the small part of LaTeX a prealgebra tutor writes

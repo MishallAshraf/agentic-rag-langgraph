@@ -43,12 +43,12 @@ def known_bots() -> set[str]:
     return {load_bot(p).id for p in BOTS_DIR.glob("*.yaml")}
 
 
-TUTOR = "lampus_tutor"
+TUTOR = "camillo_tutor"
 
 
 async def add_student(store: AuthStore, username: str, password: str, grade: int, language: str,
                       bots: tuple[str, ...] = (TUTOR,), by: str = "cli") -> None:
-    """A student account in one step (Lampus Phase 2, "Student accounts"): a member, their grade and
+    """A student account in one step (Camillo Phase 2, "Student accounts"): a member, their grade and
     preferred language (Step 15f's profile, read on every turn), and the tutor. Each part is audited.
     Self sign-up waits for Phase 3: the users are children, so it needs parental consent first."""
     profile = Profile(grade, language)  # checked before anything is written

@@ -54,7 +54,7 @@ def main():
     get_vectorstore(COLLECTION).reset_collection()
     rows = [run(knowledge, "first ingest"), run(knowledge, "no change")]
     with (SCRATCH / EDITED).open("a", encoding="utf-8") as f:
-        f.write("\n\nRevisited in Lampus Phase 1: the store moved to Postgres with pgvector, "
+        f.write("\n\nRevisited in Camillo Phase 1: the store moved to Postgres with pgvector, "
                 "and hybrid retrieval with reranking is unchanged.\n")
     rows.append(run(knowledge, "one file edited"))
     get_vectorstore(COLLECTION).reset_collection()

@@ -1,4 +1,4 @@
-"""A deterministic arithmetic check for answers (Lampus Phase 2, Step 15a; course topic 61).
+"""A deterministic arithmetic check for answers (Camillo Phase 2, Step 15a; course topic 61).
 
 Step 14 found that the model fact check compares claims with the passages but doesn't redo
 sums: "3 + 1 = 5" and "800 - 200 = 700" both passed it, with thinking on or off. This finds

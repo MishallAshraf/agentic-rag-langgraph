@@ -2,18 +2,18 @@
 
 - Status: Accepted
 - Date: 2026-11-29
-- Step: Lampus Phase 2, Step 12
+- Step: Camillo Phase 2, Step 12
 
 ## Context
 
-Lampus's students will often ask in Roman Urdu: Urdu written in English letters, usually with the English math words kept and texting spellings ("10/15 jesi fraction ko simplify kesy krty hn"), sometimes with Urdu math words ("daire ka raqba kesy nikalty hn", *raqba* = area). The textbook is English, and the engine's embedding model, `bge-small-en-v1.5`, was trained on English only (topic 11: an embedding model can only place text near its meaning if it learned that language).
+Camillo's students will often ask in Roman Urdu: Urdu written in English letters, usually with the English math words kept and texting spellings ("10/15 jesi fraction ko simplify kesy krty hn"), sometimes with Urdu math words ("daire ka raqba kesy nikalty hn", *raqba* = area). The textbook is English, and the engine's embedding model, `bge-small-en-v1.5`, was trained on English only (topic 11: an embedding model can only place text near its meaning if it learned that language).
 
 Asked as written, the 30 Step 11 questions in Roman Urdu found their page far less often than in English: with plain vector search, 9 of 30 against 27.
 
 ## Options measured
 
 **The test set:**
-- The 30 Step 11 questions, rewritten in Roman Urdu the way students text (`lampus/evals/questions_roman_urdu.jsonl`): lower case, no question marks, texting spellings (*kesy* for *kaise*, *krty hn* for *karte hain*, *kia*, *h*, *btao*).
+- The 30 Step 11 questions, rewritten in Roman Urdu the way students text (`camillo/evals/questions_roman_urdu.jsonl`): lower case, no question marks, texting spellings (*kesy* for *kaise*, *krty hn* for *karte hain*, *kia*, *h*, *btao*).
 - 8 of them use Urdu math words (*kasr* = fraction, *ausat* = average, *fisad* = percent, *sood* = interest). The rest keep the English terms.
 - Each question keeps its book phrase, so the expected page is the same as in English.
 - The questions are synthetic, drafted with Claude, for Mishal to review. A first draft in standard spelling ("kaise karte hain?") was replaced at Mishal's review, because students don't text that way. On it the hint went 21 → 24 of 30; the numbers below are all on the texting version.
@@ -25,7 +25,7 @@ Asked as written, the 30 Step 11 questions in Roman Urdu found their page far le
 2. **Translate the question first:** one extra LLM call turns it into English, then today's search runs.
 3. **The query the agent already writes.** The agent never searches the student's raw message: it calls the search tool with a short query it writes itself. Measured as the tool was, and with a hint in the tool's schema asking for the query in the documents' language.
 
-GitHub Codespace (2 cores), `prealgebra` collection (1,065 searchable chunks), Claude Haiku 5.5 through OpenRouter for the LLM calls, 2026-11-29, `lampus/bench/bench_roman_urdu.py`:
+GitHub Codespace (2 cores), `prealgebra` collection (1,065 searchable chunks), Claude Haiku 5.5 through OpenRouter for the LLM calls, 2026-11-29, `camillo/bench/bench_roman_urdu.py`:
 
 | Questions whose page is in the top 5 (of 30), Roman Urdu / English | vector | keyword | hybrid | rerank (default) |
 | --- | --- | --- | --- | --- |
@@ -61,10 +61,10 @@ Thirty questions per language is small: a difference of 1–3 is a hint, not pro
 ## Decision
 
 - **The search tool takes the documents' language** (`engine/search_graph.py`). When a bot sets `knowledge.language` (`engine/bot_config.py`), the tool's `query` argument says: "written in English, the language of the documents, even when the user wrote in another language." The grader's follow-up queries are asked for in the same language.
-- **Bots without it are unchanged:** same schema, same prompt. The Lampus tutor bot (Step 15) sets `language: English`.
+- **Bots without it are unchanged:** same schema, same prompt. The Camillo tutor bot (Step 15) sets `language: English`.
 - **No new embedding model, no translation step.** The embedding model stays `bge-small-en-v1.5`, and the default mode stays `rerank`.
 
-5 new tests (`tests/test_lampus_language.py`): the tool's schema with and without a language, the config field, and a new search graph (with the language in its grader prompt) when a bot is rebuilt with a language.
+5 new tests (`tests/test_camillo_language.py`): the tool's schema with and without a language, the config field, and a new search graph (with the language in its grader prompt) when a bot is rebuilt with a language.
 
 ## Alternatives considered
 

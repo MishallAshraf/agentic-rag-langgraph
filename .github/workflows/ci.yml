@@ -48,14 +48,14 @@ jobs:
       # (rules in pyproject.toml) before the slower tests start.
       - name: Lint
         run: ruff check --output-format github .
-      # Coverage measures which lines of engine/ and lampus/ the tests run. The report shows
+      # Coverage measures which lines of engine/ and camillo/ the tests run. The report shows
       # the untested lines; it fails the build only if coverage drops below the floor in pyproject.toml.
       - name: Run tests with coverage
         run: coverage run -m unittest discover -s tests -t . -v
       - name: Coverage report
         run: coverage report
 
-  # The web app: types, lint, and Lampus Phase 2's "Math on screen" check (saved tutor answers
+  # The web app: types, lint, and Camillo Phase 2's "Math on screen" check (saved tutor answers
   # render without raw Markdown or LaTeX symbols: scripts/raw_symbols.mjs).
   frontend:
     runs-on: ubuntu-latest

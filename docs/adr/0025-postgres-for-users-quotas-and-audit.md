@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-25
-- Step: Lampus Phase 1, Step 3
+- Step: Camillo Phase 1, Step 3
 - Supersedes the storage part of: [0018](0018-authentication-authorization-quotas-audit.md)
 
 ## Context

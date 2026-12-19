@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 10 - Signed webhooks (course topic 9).
+"""Camillo Phase 1, Step 10 - Signed webhooks (course topic 9).
 
     python -m unittest tests.engine.api.test_webhooks -v
 

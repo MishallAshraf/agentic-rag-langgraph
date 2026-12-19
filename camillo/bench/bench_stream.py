@@ -1,8 +1,8 @@
-"""What reaches a student's screen, and when? Lampus Phase 2, Step 16, "nothing unchecked on screen".
+"""What reaches a student's screen, and when? Camillo Phase 2, Step 16, "nothing unchecked on screen".
 
-    python -m lampus.bench.bench_stream live <label>   # 40 turns (LLM calls)
+    python -m camillo.bench.bench_stream live <label>   # 40 turns (LLM calls)
 
-Each message of lampus/evals/hint_set.jsonl (synthetic, Step 16) is the first turn of a new
+Each message of camillo/evals/hint_set.jsonl (synthetic, Step 16) is the first turn of a new
 conversation through the tutor (bench_tokens.tutor_bot(hints="check"): the fact check, check_math
 and the hint check), streamed by the API's own stream_turn, every event timed from the send.
 
@@ -13,7 +13,7 @@ engine.api.streaming.for_students; the same recorded events are passed through i
   unchecked text shown  turns where a draft streamed to the screen is not the final answer
                         (the fact check revised it, or the hint check rewrote it)
 
-Writes lampus/bench/results/stream.json ("live", per label) and lampus/bench/cache/stream_<label>.json.
+Writes camillo/bench/results/stream.json ("live", per label) and camillo/bench/cache/stream_<label>.json.
 """
 
 import asyncio
@@ -65,12 +65,12 @@ async def live(label: str) -> None:
     from langchain_core.messages import HumanMessage
     from langgraph.checkpoint.memory import InMemorySaver
 
+    from camillo.bench.bench_tokens import tutor_bot
     from engine.agent import guarded
     from engine.api.streaming import stream_turn
     from engine.llm import get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools
-    from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot(hints="check")

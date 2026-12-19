@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-01
-- Step: Lampus Phase 2, Step 15 (course topic 39, context engineering)
+- Step: Camillo Phase 2, Step 15 (course topic 39, context engineering)
 
 ## Context
 
@@ -21,7 +21,7 @@ start_turn -> search_first -> tools -> agent -> ...      (instead of start_turn 
 - **The query.** For a bot whose knowledge has a language, one small structured call writes it in that language: 2 to 5 words naming the topic, like a section title. The call has no thinking and sees the student's last two messages, so a follow-up keeps its topic. If the call fails, the question itself is the query. Without a language, the question is the query and no model is called.
 - **The search** runs through the graph's tool node, so its output is marked as data and the fact check sees it as a source, as before.
 - **The agent** is told the textbook was already searched and to search again only if the results don't cover the question. It still can.
-- `search_first` is on for the Lampus tutor (`lampus/bench/bench_tokens.tutor_bot`).
+- `search_first` is on for the Camillo tutor (`camillo/bench/bench_tokens.tutor_bot`).
 
 ## Measured
 

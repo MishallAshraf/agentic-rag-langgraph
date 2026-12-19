@@ -1,6 +1,6 @@
-"""Lampus Phase 2, Step 11 - Loading a textbook (course topics 18 and 41).
+"""Camillo Phase 2, Step 11 - Loading a textbook (course topics 18 and 41).
 
-    python -m unittest tests.lampus.test_lampus_textbook -v
+    python -m unittest tests.camillo.test_camillo_textbook -v
 
 Small HTML snippets shaped like OpenStax's web pages, and a three-page PDF made
 on the fly with footers like the book's, stand in for the real book (which is
@@ -18,8 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from bs4 import BeautifulSoup  # noqa: E402
 
+from camillo.textbook import PdfPages, answer_blocks, load_page, math_text, section_blocks  # noqa: E402
 from engine.ingest.loaders import format_page  # noqa: E402
-from lampus.textbook import PdfPages, answer_blocks, load_page, math_text, section_blocks  # noqa: E402
 
 
 def mathml(inner: str) -> str:

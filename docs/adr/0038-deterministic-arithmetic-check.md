@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-30
-- Step: Lampus Phase 2, Step 15a (course topic 61, guardrails: deterministic and model-based)
+- Step: Camillo Phase 2, Step 15a (course topic 61, guardrails: deterministic and model-based)
 
 ## Context
 
@@ -35,7 +35,7 @@ In the Step 7 graph (`check_answer`):
 
 ## Measured
 
-`lampus/bench/bench_arithmetic.py`, `results/arithmetic.json`.
+`camillo/bench/bench_arithmetic.py`, `results/arithmetic.json`.
 
 **Before.** Today's engine caught 0 of the 3 known slips: the two planted ones (all fact-check settings in 14a, `results/fact_check.json`) and GLM's "800 − 200 = 700" (passed in 14c).
 
@@ -83,4 +83,4 @@ In the Step 7 graph (`check_answer`):
   - wrong reasoning with right arithmetic;
   - a slip in the revised answer, because the revision budget is one and the second answer isn't checked again. (The same is true for the model check today.)
 - **Slips are rare on these 60 questions.** Haiku made none in 412 saved answers and 60 new ones; GLM made one in its 60 saved answers. The check is a guard for the rare case, cheap enough to run on every answer. It matters more if a cheaper tutor model is adopted (ADR 0037).
-- **More cases to come:** the Lampus guard test set (Phase 3) should get arithmetic cases, including Roman Urdu number words.
+- **More cases to come:** the Camillo guard test set (Phase 3) should get arithmetic cases, including Roman Urdu number words.

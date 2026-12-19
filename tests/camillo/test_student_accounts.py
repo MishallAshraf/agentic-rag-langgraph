@@ -1,7 +1,7 @@
-"""Student accounts (Lampus Phase 2): an admin creates a student with a grade and a preferred
+"""Student accounts (Camillo Phase 2): an admin creates a student with a grade and a preferred
 language, and the profile reaches the tutor on the student's first turn.
 
-    python -m unittest tests.lampus.test_student_accounts -v
+    python -m unittest tests.camillo.test_student_accounts -v
 
 The turn is a stand-in graph that answers with the "About the student" note it was given, through
 the real API, sign-in and the tutor's bot file. No LLM is called.
@@ -62,11 +62,11 @@ class StudentAccounts(unittest.TestCase):
             users = {u["username"]: u for u in await store.list_users()}
             return users["amina"], await store.get_profile("amina")
         user, profile = asyncio.run(with_store(look))
-        self.assertEqual((user["role"], user["bots"]), ("member", ["lampus_tutor"]))
+        self.assertEqual((user["role"], user["bots"]), ("member", ["camillo_tutor"]))
         self.assertEqual(profile, Profile(6, "roman_urdu"))
 
     def test_bad_values_create_nothing(self):
-        for grade, language, bots in ((13, "english", ("lampus_tutor",)), (6, "french", ("lampus_tutor",)),
+        for grade, language, bots in ((13, "english", ("camillo_tutor",)), (6, "french", ("camillo_tutor",)),
                                       (6, "english", ("no_such_bot",))):
             with self.assertRaises(ValueError):
                 asyncio.run(with_store(lambda s, g=grade, lang=language, b=bots:
@@ -81,10 +81,10 @@ class StudentAccounts(unittest.TestCase):
             student = As(client)
             self.assertEqual(student.post("/auth/login", json={"username": "amina", "password": PASSWORD}).status_code, 200)
             bots = student.get("/v1/bots").json()
-            self.assertEqual([b["id"] for b in (bots["bots"] if isinstance(bots, dict) else bots)], ["lampus_tutor"])
-            thread = student.post("/v1/bots/lampus_tutor/threads").json()["thread_id"]
+            self.assertEqual([b["id"] for b in (bots["bots"] if isinstance(bots, dict) else bots)], ["camillo_tutor"])
+            thread = student.post("/v1/bots/camillo_tutor/threads").json()["thread_id"]
             with mock.patch.object(api.app.state.platform, "graph_for", graph_for):
-                r = student.post(f"/v1/bots/lampus_tutor/threads/{thread}/messages", json={"text": "3/4 + 1/6"})
+                r = student.post(f"/v1/bots/camillo_tutor/threads/{thread}/messages", json={"text": "3/4 + 1/6"})
         done = sse(r.text)[-1]
         self.assertEqual(done[0], "done", r.text)
         self.assertIn("Grade 6", done[1]["answer"])

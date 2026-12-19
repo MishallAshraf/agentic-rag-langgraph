@@ -5,13 +5,13 @@ SAME embedding model, otherwise the query vector and the stored vectors live in
 different spaces and similarity is meaningless. Keeping it in one place
 guarantees that.
 
-Until Lampus Phase 1, Step 5 the chunks lived in Chroma, a folder on one
+Until Camillo Phase 1, Step 5 the chunks lived in Chroma, a folder on one
 machine. Now they live in the same Postgres as users and conversations
 (engine/storage/sql/vectors.sql), so every API copy searches the same documents, and
 there is one database to back up. Each bot's chunks are rows tagged with its
 collection name; every search filters on it.
 
-Since Lampus Phase 1, Step 9 searches can go to a read replica (DATABASE_READ_URL):
+Since Camillo Phase 1, Step 9 searches can go to a read replica (DATABASE_READ_URL):
 a second Postgres that receives every change from the primary a few milliseconds
 later and serves reads, so the primary is left for writes and for reads that
 must see their own writes. Searches can wait those milliseconds; a student's
@@ -82,7 +82,7 @@ def get_pool(url: str = DATABASE_URL) -> ConnectionPool:
                                   kwargs={"row_factory": dict_row, "autocommit": True, "prepare_threshold": None})
             with pool.connection() as conn, conn.transaction():
                 # Same lock as engine/storage/db.py, so two processes never create the tables at once.
-                conn.execute("SELECT pg_advisory_xact_lock(hashtext('lampus.schema'))")
+                conn.execute("SELECT pg_advisory_xact_lock(hashtext('camillo.schema'))")
                 conn.execute(SCHEMA_FILE.read_text(encoding="utf-8"))
             _pools[url] = pool
     return _pools[url]

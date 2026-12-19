@@ -1,7 +1,7 @@
 // The Step 11 API, typed. Everything the server sends is data to display,
 // never HTML to inject: React escapes it, so a model reply cannot run script.
 
-// Forwarded to the Python server by Vite (vite.config.ts); the API's version 1 (Lampus Phase 1, Step 10).
+// Forwarded to the Python server by Vite (vite.config.ts); the API's version 1 (Camillo Phase 1, Step 10).
 const BASE = '/api/v1'
 
 /** Replay build (npm run build:demo): recorded answers instead of the server. */

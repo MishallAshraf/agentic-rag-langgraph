@@ -2,7 +2,7 @@
 
 - Status: Accepted (built, tested and measured)
 - Date: 2026-12-01
-- Step: Lampus Phase 2, Step 15e (course topic 39, context engineering)
+- Step: Camillo Phase 2, Step 15e (course topic 39, context engineering)
 
 ## Context
 
@@ -24,14 +24,14 @@ So the earlier answers' citations still point at something.
 - **Only the prompt changes.** The saved conversation keeps every passage, for the audit trail and Step 15d's summary.
 - **Only passage tools are trimmed:** `search_knowledge`, `search_course_material`, `search_documents` and `read_page`. A short result such as check_math's is kept, and so is any result the note wouldn't make shorter.
 - The Step 9 data marking (`<tool_output>`) is kept on the trimmed text.
-- A setting per bot, `trim_old_passages`, off by default. The measurement below supports turning it on for the tutor; the Lampus tutor has no bot file yet (it runs as the benchmark's stand-in), so it is turned on when that file is written, together with ADR 0041's budget.
+- A setting per bot, `trim_old_passages`, off by default. The measurement below supports turning it on for the tutor; the Camillo tutor has no bot file yet (it runs as the benchmark's stand-in), so it is turned on when that file is written, together with ADR 0041's budget.
 
 ## Measured
 
-The 8-turn conversation in each language, on Haiku 5.5 through OpenRouter, run on 2026-12-02 right after ADR 0041's "before" run (`lampus/bench/results/tokens_conversation.json`, runs `before-15d` and `trimmed`):
+The 8-turn conversation in each language, on Haiku 5.5 through OpenRouter, run on 2026-12-02 right after ADR 0041's "before" run (`camillo/bench/results/tokens_conversation.json`, runs `before-15d` and `trimmed`):
 
 ```
-python -m lampus.bench.bench_tokens conversation trimmed --trim
+python -m camillo.bench.bench_tokens conversation trimmed --trim
 ```
 
 | | English: before | English: trimmed | Roman Urdu: before | Roman Urdu: trimmed |

@@ -1,12 +1,12 @@
-# 0046. The Lampus tutor as a bot file
+# 0046. The Camillo tutor as a bot file
 
 - Status: Accepted (built, tested and measured once)
 - Date: 2026-12-02
-- Step: Lampus Phase 2, "Tutor bot file"
+- Step: Camillo Phase 2, "Tutor bot file"
 
 ## Context
 
-Steps 13–16 measured the tutor through a stand-in built in code (`tutor_bot()` in `lampus/bench/bench_tokens.py`). The app only runs bots from `bots/*.yaml`, so the tutor was not in the app at all, and a student could not use it.
+Steps 13–16 measured the tutor through a stand-in built in code (`tutor_bot()` in `camillo/bench/bench_tokens.py`). The app only runs bots from `bots/*.yaml`, so the tutor was not in the app at all, and a student could not use it.
 
 Two settings were never chosen for it:
 - ADR 0041 left the context budget to be chosen "with trimming on, when the tutor's bot file is written";
@@ -14,7 +14,7 @@ Two settings were never chosen for it:
 
 ## Decision
 
-`bots/lampus_tutor.yaml`, each setting from the decision that measured it:
+`bots/camillo_tutor.yaml`, each setting from the decision that measured it:
 
 | Setting | Value | From |
 | --- | --- | --- |
@@ -36,11 +36,11 @@ Two settings were never chosen for it:
 - the file matches the benchmarks' stand-in on every shared field, so a change to one without the other fails;
 - signed in through the real API, the tutor is in the bot list.
 
-The conversation benchmark can now run the file itself: `bench_tokens conversation <label> --bot lampus_tutor`.
+The conversation benchmark can now run the file itself: `bench_tokens conversation <label> --bot camillo_tutor`.
 
 ## Measured
 
-`python -m lampus.bench.bench_tokens conversation tutor-file --bot lampus_tutor`: the 8-turn conversation in each language (the first 8 retrieval questions, ADR 0036), through the bot file, Haiku 5.5, 2026-12-02. Results are in `results/tokens_conversation.json`, next to the earlier runs on the stand-in.
+`python -m camillo.bench.bench_tokens conversation tutor-file --bot camillo_tutor`: the 8-turn conversation in each language (the first 8 retrieval questions, ADR 0036), through the bot file, Haiku 5.5, 2026-12-02. Results are in `results/tokens_conversation.json`, next to the earlier runs on the stand-in.
 
 | 8-turn conversation | before-15d | trimmed (ADR 0042) | **bot file** |
 | --- | --- | --- | --- |
@@ -59,6 +59,6 @@ The conversation benchmark can now run the file itself: `bench_tokens conversati
 
 ## Consequences
 
-- **The tutor is in the app.** An admin grants it to a student (`manage_users grant <user> lampus_tutor`), and the student gets Step 16's checked answers only (ADR 0045).
+- **The tutor is in the app.** An admin grants it to a student (`manage_users grant <user> camillo_tutor`), and the student gets Step 16's checked answers only (ADR 0045).
 - **The prompt now lives in two places,** the bot file and the benchmark's constants. The test fails if they differ. A later step can make the benchmark load the file and drop the constants.
 - **Next to measure:** where the extra tokens per turn go, one setting at a time, before the pilot's cost estimate.

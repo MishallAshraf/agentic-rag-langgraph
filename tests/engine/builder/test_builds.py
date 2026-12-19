@@ -5,7 +5,7 @@
 A stand-in builder graph replaces Step 10's (same nodes, same review
 interrupt, no LLM and no indexing), and bots are saved to a temporary folder,
 so these tests check the upload rules, the job and the permissions for free.
-Since Lampus Phase 1, Step 8 builds go through the Redis queue to a worker; here
+Since Camillo Phase 1, Step 8 builds go through the Redis queue to a worker; here
 the worker runs inside the API process (API_RUN_WORKER=1), so Redis is needed.
 """
 

@@ -2,7 +2,7 @@
 
 - Status: Accepted (Steps 14a, 14b and 14c done)
 - Date: 2026-11-30
-- Step: Lampus Phase 2, Step 14 (course topics 14, 15 and 40)
+- Step: Camillo Phase 2, Step 14 (course topics 14, 15 and 40)
 
 ## Context
 
@@ -12,7 +12,7 @@ Claude Haiku 5.5 reasons before it answers unless told not to. Step 13 found thi
 
 ## 14a: the fact check
 
-**Planted errors** (`lampus/bench/bench_fact_check.py build` and `run`; `lampus/evals/fact_check_set.jsonl`, synthetic):
+**Planted errors** (`camillo/bench/bench_fact_check.py build` and `run`; `camillo/evals/fact_check_set.jsonl`, synthetic):
 
 - The set: 20 tutor answers, 10 English and 10 Roman Urdu. Sonnet 5.5 judged 17 of them clean. Each clean answer got a copy with exactly one planted error, rotating three kinds: a changed number, an unsupported claim, a wrong page.
 - The 3 answers Sonnet judged unclean were dropped. They were final answers that had already passed the fact check.
@@ -37,7 +37,7 @@ Claude Haiku 5.5 reasons before it answers unless told not to. Step 13 found thi
 
 The checker without thinking failed far fewer real answers, 25 → 11 in 60 turns. That gap didn't show on the planted set.
 
-**Real first drafts** (`bench_fact_check drafts`; `lampus/evals/fact_check_drafts.jsonl`):
+**Real first drafts** (`bench_fact_check drafts`; `camillo/evals/fact_check_drafts.jsonl`):
 
 - What the checker was shown on its first check in each of the 60 turns, labelled by Sonnet 5.5. Sonnet failed 15 of the 60 (English 7, Roman Urdu 8).
 - Both settings ran twice on every draft:
@@ -68,7 +68,7 @@ The pieces:
 - The input check itself is unchanged, so its safety decisions can't shift.
 - `NodeUsage` now records reasoning tokens per node.
 
-**Measured** (`lampus/bench/bench_thinking.py`, `results/thinking.json`):
+**Measured** (`camillo/bench/bench_thinking.py`, `results/thinking.json`):
 - The same 60 questions, one turn each, for every setting.
 - The three settings ran at the same time on the Codespace's 2 CPUs. Their seconds compare with each other, not with a single run.
 - Sonnet 5.5 judged every final answer: are its claims in the passages, and is its math right?
@@ -105,7 +105,7 @@ What this shows:
 **How it was run.**
 - Each candidate ran with no fallback, so a failure counts as its own. Every reply records the model that answered, and every reply came from the model asked.
 - `engine/step9_agent.build_graph(..., agent_llm=...)` puts only the tutor on a candidate. The input check, search grader and fact check stay on Haiku.
-- Both jobs ran at the same time on the Codespace (`lampus/bench/bench_models.py`, `results/models.json`).
+- Both jobs ran at the same time on the Codespace (`camillo/bench/bench_models.py`, `results/models.json`).
 
 **The fact check** (the 60 real first drafts from 14a, Sonnet 5.5's labels, twice each):
 

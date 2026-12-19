@@ -1,16 +1,16 @@
-"""Can a cheaper model do a Lampus job? Lampus Phase 2, Step 14c (topic 15).
+"""Can a cheaper model do a Camillo job? Camillo Phase 2, Step 14c (topic 15).
 
-    python -m lampus.bench.bench_models prices        # today's OpenRouter prices for the candidates
-    python -m lampus.bench.bench_models check <name>  # the fact check on the 60 real drafts
-    python -m lampus.bench.bench_models turns <name>  # 60 tutor turns, the tutor on <name>
-    python -m lampus.bench.bench_models judge [names] # Sonnet 5.5 judges the answers; the summary
+    python -m camillo.bench.bench_models prices        # today's OpenRouter prices for the candidates
+    python -m camillo.bench.bench_models check <name>  # the fact check on the 60 real drafts
+    python -m camillo.bench.bench_models turns <name>  # 60 tutor turns, the tutor on <name>
+    python -m camillo.bench.bench_models judge [names] # Sonnet 5.5 judges the answers; the summary
 
 <name> is a key of CANDIDATES. Each candidate runs alone: the fallback list is removed, so a
 failing model fails instead of being answered by another one. The model that answered is
 recorded from every reply.
 
 check: the engine's fact-check prompt and schema on the 60 real first drafts Sonnet 5.5
-labelled in Step 14a (lampus/evals/fact_check_drafts.jsonl), twice each. A reply that doesn't
+labelled in Step 14a (camillo/evals/fact_check_drafts.jsonl), twice each. A reply that doesn't
 parse counts as a failed check, which is what the engine would do with it (it asks for a
 revision).
 
@@ -20,7 +20,7 @@ Claude Haiku 5.5. judge then asks Sonnet 5.5 the Step 14b questions about every 
 are its claims in the passages, and is its math right?
 
 Cost per turn: each node's tokens times its model's price from `prices`.
-Writes lampus/bench/results/models.json.
+Writes camillo/bench/results/models.json.
 """
 
 import asyncio
@@ -36,7 +36,7 @@ from pathlib import Path
 from langchain_core.callbacks import AsyncCallbackHandler
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
-from lampus.bench.bench_retrieval import load
+from camillo.bench.bench_retrieval import load
 
 HERE = Path(__file__).parent
 RUNS = HERE / "cache"
@@ -134,12 +134,12 @@ async def turns(name: str) -> None:
     os.environ["SEARCH_CACHE"] = "0"
     from langgraph.checkpoint.memory import InMemorySaver
 
+    from camillo.bench.bench_tokens import FILES, tutor_bot
     from engine.agent import guarded as guarded_graph
     from engine.agent.token_usage import NodeUsage
     from engine.llm import get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools
-    from lampus.bench.bench_tokens import FILES, tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot()
@@ -192,8 +192,8 @@ def cost(nodes: dict, agent_model: str, price: dict) -> float:
 async def judge(names: list[str]) -> None:
     """names: the tutors to send to the judge now (default: all). Reviews are saved per model,
     so a judged model is never paid for twice; the summary covers every model with reviews."""
+    from camillo.bench.bench_thinking import JUDGE_PROMPT, Review
     from engine.llm import STRUCTURED_METHOD, get_llm
-    from lampus.bench.bench_thinking import JUDGE_PROMPT, Review
 
     price = json.loads(PRICES.read_text(encoding="utf-8"))
     per_m = price["usd_per_million_tokens"]

@@ -2,7 +2,7 @@
 
 - Status: Accepted; the conversation lock's 3-minute lifetime is superseded by [ADR 0031](0031-scale-out-nginx-and-read-replica.md) (15 s, renewed while the turn runs)
 - Date: 2026-11-25
-- Step: Lampus Phase 1, Step 7
+- Step: Camillo Phase 1, Step 7
 
 ## Context
 
@@ -21,7 +21,7 @@ That is correct for one process. Step 9 runs several API copies behind a load ba
 
 Keep this state in Redis (`engine/shared.py`), which every copy talks to:
 
-- **Rate limits (course topic 8): token buckets.** Each student has a bucket of 10 tokens that refills at 10 a minute. Each bot, which in Lampus is one school's tutor, has a bucket of 300 a minute, so one busy school can't use up capacity every school shares. A message takes a token from both buckets or from neither. One Lua script does the whole check, and Redis runs a script without interleaving other commands, so two copies can never both take the last token. The script uses Redis's clock, so copies on machines whose clocks differ still agree.
+- **Rate limits (course topic 8): token buckets.** Each student has a bucket of 10 tokens that refills at 10 a minute. Each bot, which in Camillo is one school's tutor, has a bucket of 300 a minute, so one busy school can't use up capacity every school shares. A message takes a token from both buckets or from neither. One Lua script does the whole check, and Redis runs a script without interleaving other commands, so two copies can never both take the last token. The script uses Redis's clock, so copies on machines whose clocks differ still agree.
 - **Sign-in failures:** a counter per address and username with a 60-second expiry; blocked after 5 failures.
 - **Conversation locks:** `SET key token NX PX ttl`. The lock expires after the longest a turn may take (turn timeout + 60 s), so a copy that crashes mid-turn can't lock a conversation forever. It is released only by the holder of its random token (a short Lua compare-and-delete).
 - **Search cache (course topic 3):** cache-aside. Look in Redis first; on a miss, run the search and store the result for 24 hours. Redis is capped at 256 MB and evicts the least recently used keys (`allkeys-lru`). Each bot's keys carry a generation number, which ingestion increments when a bot's files change (Step 6's lineage), so every copy stops using results that quote old text at once.

@@ -1,6 +1,6 @@
 """Loading a textbook for the tutor: text and math from the web pages, page numbers from the PDF.
 
-Course topics 18 (document ingestion) and 41 (chunking). Lampus Phase 2, Step 11.
+Course topics 18 (document ingestion) and 41 (chunking). Camillo Phase 2, Step 11.
 
 The engine's PDF loader (engine/ingest/clean.py) works for ordinary PDFs, but an
 OpenStax math book defeats it twice:
@@ -38,7 +38,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK = "Prealgebra 2e"
-FOLDER = ROOT / "lampus" / "textbooks" / "prealgebra-2e"
+FOLDER = ROOT / "camillo" / "textbooks" / "prealgebra-2e"
 PDF = FOLDER / "prealgebra-2e.pdf"
 WEB = FOLDER / "web"
 

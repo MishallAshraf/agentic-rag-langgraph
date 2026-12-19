@@ -1,4 +1,4 @@
-"""check_math: code computes, the model explains (Lampus Phase 2, Step 15c; course topic 61).
+"""check_math: code computes, the model explains (Camillo Phase 2, Step 15c; course topic 61).
 
 A tool the tutor calls with an exercise and the steps of its worked solution. SymPy solves the
 exercise and checks every step exactly, and the tool returns the answer and a verdict per step.

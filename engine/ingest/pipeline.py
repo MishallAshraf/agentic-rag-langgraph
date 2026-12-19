@@ -67,7 +67,7 @@ def ingest(knowledge: Knowledge, quiet: bool = False) -> dict:
             chunk.metadata["source"] = str(Path(chunk.metadata["source"]).relative_to(knowledge.path))
         return chunks
 
-    # Step 6 of Lampus Phase 1: only new and edited files are re-chunked, and only
+    # Step 6 of Camillo Phase 1: only new and edited files are re-chunked, and only
     # chunks whose text changed are embedded again; every chunk records its lineage.
     stats = sync(knowledge.collection, knowledge.path, files, chunk_file, chunk_id, loader="engine.ingest.pipeline")
     stats.update(files=len(files), collection=knowledge.collection)

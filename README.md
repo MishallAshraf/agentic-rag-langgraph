@@ -1,6 +1,6 @@
-# Lampus, and the bot-builder engine under it
+# Camillo, and the bot-builder engine under it
 
-**Lampus** is a math tutor for students in Pakistan, in English and Roman Urdu. It answers from one textbook with page citations, checks its own arithmetic with code, and gives hints rather than answers. It is built on a general **bot-builder engine**: agents, retrieval, guardrails, sign-in, quotas, an API, a web app and a builder that turns documents into a tested bot.
+**Camillo** is a math tutor for students in Pakistan, in English and Roman Urdu. It answers from one textbook with page citations, checks its own arithmetic with code, and gives hints rather than answers. It is built on a general **bot-builder engine**: agents, retrieval, guardrails, sign-in, quotas, an API, a web app and a builder that turns documents into a tested bot.
 
 Every number in this repo comes from a command whose results file is committed. Every significant choice has an ADR ([49 so far](docs/adr/README.md)).
 
@@ -21,8 +21,8 @@ Every number in this repo comes from a command whose results file is committed. 
                     engine/ingest/      documents ▶ chunks ▶ vectors, with lineage
                     engine/builder/     documents + a use case ▶ a reviewed bot (queue + worker)
 
- lampus/   the product: its textbook loader, benchmarks and eval sets. It imports the engine; never the reverse.
- bots/     each bot is a YAML file: prompt, tools, knowledge, settings. bots/lampus_tutor.yaml is the tutor.
+ camillo/   the product: its textbook loader, benchmarks and eval sets. It imports the engine; never the reverse.
+ bots/     each bot is a YAML file: prompt, tools, knowledge, settings. bots/camillo_tutor.yaml is the tutor.
 ```
 
 More: [docs/architecture.md](docs/architecture.md).
@@ -35,7 +35,7 @@ In a GitHub Codespace everything is installed (**Code → Codespaces → Create 
 pip install -e .[dev]                                   # pinned versions from requirements*.txt
 docker compose up -d --wait db redis                    # Postgres with pgvector, and Redis
 cp .env.example .env                                    # then add OPENROUTER_API_KEY
-python -m lampus.textbooks.fetch && python -m lampus.ingest_textbook   # the tutor's textbook
+python -m camillo.textbooks.fetch && python -m camillo.ingest_textbook   # the tutor's textbook
 python -m engine.users.manage_users add-student amina --grade 6 --language roman_urdu
 python -m engine.api.app                                # API on :8000, docs at /docs
 cd frontend && npm ci && npx vite                       # web app on :5173
@@ -52,7 +52,7 @@ cd frontend && npx tsc -b && npm run lint && npm run check:math
 
 ## Results
 
-Lampus Phase 2, the tutor MVP (details and every ADR: [lampus/README.md](lampus/README.md)):
+Camillo Phase 2, the tutor MVP (details and every ADR: [camillo/README.md](camillo/README.md)):
 
 | Change | Measured |
 | --- | --- |
@@ -63,17 +63,17 @@ Lampus Phase 2, the tutor MVP (details and every ADR: [lampus/README.md](lampus/
 | Hints, not answers: a prompt rule and an output check | answers given away: 24/24 → 0/24 (40 synthetic messages) |
 | Students see only checked answers | draft or step events reaching a student: 4,202 → 0 |
 
-Lampus Phase 1, the engine made production-ready ([docs/history.md](docs/history.md)): sign-in failures at 10 students at once 90% → 0% (Postgres), a student's limit held across two API copies (20 → 10 messages), builds survive a crashed worker, every student answered again within 20 s when one of three copies dies, duplicate turns from resends 10 → 0.
+Camillo Phase 1, the engine made production-ready ([docs/history.md](docs/history.md)): sign-in failures at 10 students at once 90% → 0% (Postgres), a student's limit held across two API copies (20 → 10 messages), builds survive a crashed worker, every student answered again within 20 s when one of three copies dies, duplicate turns from resends 10 → 0.
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
 | `engine/` | The bot builder, one folder per job: `agent/`, `search/`, `ingest/`, `storage/`, `api/`, `users/`, `builder/`, `quality/`, `tutoring/` |
-| `lampus/` | The tutor product: textbook loading, its benchmarks (`bench/`) and eval sets (`evals/`) |
+| `camillo/` | The tutor product: textbook loading, its benchmarks (`bench/`) and eval sets (`evals/`) |
 | `bots/` | Bot files. A new bot is a new YAML file, not new code |
 | `frontend/` | The web app (React, TypeScript, Vite) |
-| `tests/` | Mirrors the code: `tests/engine/<area>/`, `tests/lampus/`, and `test_boundaries.py` for the layout rules |
+| `tests/` | Mirrors the code: `tests/engine/<area>/`, `tests/camillo/`, and `test_boundaries.py` for the layout rules |
 | `evals/`, `bench/` | The engine's quality evaluations and its load and speed benchmarks |
 | `scripts/` | Things you run once or by hand: the API client, data migrations, starting several API copies |
 | `deploy/`, `docker-compose.yml`, `.devcontainer/` | nginx, the Postgres replica, the Codespace |

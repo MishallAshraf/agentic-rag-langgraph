@@ -1,4 +1,4 @@
--- Document chunks and their embeddings (Postgres + pgvector, Lampus Phase 1, Step 5).
+-- Document chunks and their embeddings (Postgres + pgvector, Camillo Phase 1, Step 5).
 -- Applied by engine/vectorstore.py on first use; every statement is safe to run again.
 --
 -- One table for every bot. The collection column says which bot a chunk belongs
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS chunks (
 -- pgvector 0.8's iterative scan (SET hnsw.iterative_scan = strict_order), which
 -- keeps walking the graph until enough rows pass the filter.
 
--- Data lineage (course topic 22, Lampus Phase 1, Step 6): for every chunk, which
+-- Data lineage (course topic 22, Camillo Phase 1, Step 6): for every chunk, which
 -- file it came from (and that file's exact content, by hash), and which ingestion
 -- run made it, with that run's settings and code version. Also lets ingestion skip
 -- files that haven't changed (engine/lineage.py).

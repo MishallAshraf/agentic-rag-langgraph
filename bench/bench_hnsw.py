@@ -3,7 +3,7 @@
     python bench/bench_hnsw.py                      # 50,000 chunks over 50 bots, uses DATABASE_URL
     python bench/bench_hnsw.py --chunks 20000 --bots 20
 
-Lampus's real bots hold a few hundred chunks, where Postgres simply compares the
+Camillo's real bots hold a few hundred chunks, where Postgres simply compares the
 question with every chunk of the bot (exact, about 2 ms). This builds a bigger
 table in its own schema (bench_hnsw) to see what the HNSW index buys and costs
 once there are many schools.
@@ -18,7 +18,7 @@ Three kinds of search, for every question:
   whole table  top 10 over all chunks: exact (read every row) vs HNSW at
                several ef_search values (how many candidates HNSW keeps).
   one bot      top 10 among one bot's chunks (2% of the table), the query
-               Lampus actually runs:
+               Camillo actually runs:
                  exact-filtered  find the bot's rows with the primary key, compare each
                  hnsw-filtered   walk the HNSW graph, then drop other bots' rows
                  hnsw-iterative  same, but keep walking until 10 rows survive

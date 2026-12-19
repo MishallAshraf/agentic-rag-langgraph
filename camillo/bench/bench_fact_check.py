@@ -1,13 +1,13 @@
-"""Does the fact check need to think? Lampus Phase 2, Step 14 (topics 14 and 40).
+"""Does the fact check need to think? Camillo Phase 2, Step 14 (topics 14 and 40).
 
-    python -m lampus.bench.bench_fact_check build   # 20 tutor turns + Sonnet labels; writes the set
-    python -m lampus.bench.bench_fact_check run     # the engine's fact check, thinking on / off / capped
-    python -m lampus.bench.bench_fact_check drafts  # 60 real first drafts, Sonnet labels, both settings
+    python -m camillo.bench.bench_fact_check build   # 20 tutor turns + Sonnet labels; writes the set
+    python -m camillo.bench.bench_fact_check run     # the engine's fact check, thinking on / off / capped
+    python -m camillo.bench.bench_fact_check drafts  # 60 real first drafts, Sonnet labels, both settings
 
 Step 13 found that most of the fact check's output is hidden reasoning: Claude Haiku 5.5
 thinks before its yes/no verdict. This measures what that thinking buys.
 
-The set (lampus/evals/fact_check_set.jsonl, synthetic): real tutor answers with the passages
+The set (camillo/evals/fact_check_set.jsonl, synthetic): real tutor answers with the passages
 the tutor found, in English and Roman Urdu. An answer counts as clean only if a stronger
 model (Sonnet 5.5) finds every claim in the passages. Each clean answer then gets a copy
 with exactly one planted error, rotating three kinds: a changed number, a claim the passages
@@ -16,7 +16,7 @@ catch of that error.
 
 run: the engine's own checker (CHECKER_PROMPT, the Verdict schema, json_schema output) on
 every item, twice per setting. Errors caught, clean answers wrongly failed, output and
-reasoning tokens, seconds. Writes lampus/bench/results/fact_check.json.
+reasoning tokens, seconds. Writes camillo/bench/results/fact_check.json.
 """
 
 import asyncio
@@ -30,7 +30,7 @@ from pathlib import Path
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from pydantic import BaseModel, Field
 
-from lampus.bench.bench_retrieval import load
+from camillo.bench.bench_retrieval import load
 
 HERE = Path(__file__).parent
 SET = HERE.parent / "evals" / "fact_check_set.jsonl"
@@ -71,12 +71,12 @@ async def build() -> None:
     os.environ["SEARCH_CACHE"] = "0"
     from langgraph.checkpoint.memory import InMemorySaver
 
+    from camillo.bench.bench_tokens import tutor_bot
     from engine.agent import guarded
     from engine.agent.fact_checked import CHECKER_PROMPT, Verdict
     from engine.llm import STRUCTURED_METHOD, get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools
-    from lampus.bench.bench_tokens import tutor_bot
 
     search_graph.CACHE_ENABLED = False
     bot = tutor_bot()
@@ -186,12 +186,12 @@ async def drafts() -> None:
     from langchain_core.callbacks import BaseCallbackHandler
     from langgraph.checkpoint.memory import InMemorySaver
 
+    from camillo.bench.bench_tokens import FILES, tutor_bot
     from engine.agent import guarded
     from engine.agent.fact_checked import CHECKER_PROMPT, Verdict
     from engine.llm import STRUCTURED_METHOD, get_llm
     from engine.search import graded as search_graph
     from engine.search.tool_registry import load_tools
-    from lampus.bench.bench_tokens import FILES, tutor_bot
 
     if not DRAFTS.exists():
         search_graph.CACHE_ENABLED = False

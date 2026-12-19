@@ -2,13 +2,13 @@
 
 - Status: Accepted
 - Date: 2026-11-29
-- Step: Lampus Phase 2, Step 13 (course topics 13 and 10)
+- Step: Camillo Phase 2, Step 13 (course topics 13 and 10)
 
 ## Context
 
-Lampus students write Roman Urdu, which tokenizers split into more pieces than English. The engine decided when to summarise a conversation (ADR 0009) by estimating the history at 4 characters per token (LangChain's `count_tokens_approximately`). Step 13 measured what things really cost on Claude Haiku 5.5, through OpenRouter.
+Camillo students write Roman Urdu, which tokenizers split into more pieces than English. The engine decided when to summarise a conversation (ADR 0009) by estimating the history at 4 characters per token (LangChain's `count_tokens_approximately`). Step 13 measured what things really cost on Claude Haiku 5.5, through OpenRouter.
 
-**One question** (`lampus/bench/bench_tokens.py count`, `results/tokens.json`):
+**One question** (`camillo/bench/bench_tokens.py count`, `results/tokens.json`):
 
 - English: 2.99 characters per token. The estimate counts 17% too few.
 - Roman Urdu: 2.11 characters per token. The estimate counts 41% too few.

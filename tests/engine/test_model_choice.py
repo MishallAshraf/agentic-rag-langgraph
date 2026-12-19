@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 14c - a model per job (course topic 15).
+"""Camillo Phase 2, Step 14c - a model per job (course topic 15).
 
     python -m unittest tests.engine.test_model_choice -v
 

@@ -1,6 +1,6 @@
 # Load tests
 
-Phase 1 of Lampus moves the engine from "one process on one machine" to "several copies behind a load balancer". These load tests measure the platform before and after each step, so every change has a number.
+Phase 1 of Camillo moves the engine from "one process on one machine" to "several copies behind a load balancer". These load tests measure the platform before and after each step, so every change has a number.
 
 The model is faked (`mock_llm.py`): it speaks the OpenAI API with a fixed delay (400 ms to the first token, 15 ms per token after that; illustrative values, roughly a small hosted model). So runs cost nothing, repeat exactly, and show the platform rather than the model's speed. The fake still exercises the real code: the input guard, the agent, retrieval with reranking over the café bot's documents, the grader and the fact check (5 model calls per turn).
 
@@ -127,7 +127,7 @@ Both stores return the same top 10 for all 43 questions.
 | One bot, exact | 1.0 | 2.3 ms |
 | One bot, HNSW then filter, ef_search 40 / 160 | 0.07 / 0.29 | 1.5 / 3.0 ms |
 
-HNSW trades recall for speed, and ef_search sets the trade. But filtered to one bot, it finds the nearest chunks of all bots first and then discards 98% of them, returning 0.7 of 10 rows on average, and the planner chose that plan by itself. Lampus's bots are small enough for exact search, so the product has no HNSW index yet.
+HNSW trades recall for speed, and ef_search sets the trade. But filtered to one bot, it finds the nearest chunks of all bots first and then discards 98% of them, returning 0.7 of 10 rows on average, and the planner chose that plan by itself. Camillo's bots are small enough for exact search, so the product has no HNSW index yet.
 
 The first run of this benchmark reported perfect recall for the filtered HNSW search. psycopg had prepared the repeated query, and Postgres kept reusing the exact plan after the planner settings changed. The benchmark now turns prepared statements off.
 

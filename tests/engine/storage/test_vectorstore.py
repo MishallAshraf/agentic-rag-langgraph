@@ -1,4 +1,4 @@
-"""Lampus Phase 1, Step 5 - The pgvector store (course topic 20).
+"""Camillo Phase 1, Step 5 - The pgvector store (course topic 20).
 
     python -m unittest tests.engine.storage.test_vectorstore -v
 

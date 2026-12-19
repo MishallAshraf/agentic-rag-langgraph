@@ -1,4 +1,4 @@
-"""Lampus Phase 2, Step 15a - a deterministic arithmetic check (course topic 61).
+"""Camillo Phase 2, Step 15a - a deterministic arithmetic check (course topic 61).
 
     python -m unittest tests.engine.tutoring.test_arithmetic -v
 

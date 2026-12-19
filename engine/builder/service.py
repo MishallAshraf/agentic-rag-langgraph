@@ -13,7 +13,7 @@ minutes. A request that long breaks on a reload or a proxy timeout, and the
 work would be lost with it. The job keeps running; any page can reconnect to
 its events, which are numbered so nothing is missed or repeated.
 
-Lampus Phase 1, Step 8 (course topic 5): the work runs in a separate worker
+Camillo Phase 1, Step 8 (course topic 5): the work runs in a separate worker
 process (engine/builder/worker.py), not in the API. The API stores the build in Postgres
 and puts a job on a Redis queue; a worker takes the job, runs the builder graph
 and writes each progress event to Postgres, then announces it on Redis pub/sub so

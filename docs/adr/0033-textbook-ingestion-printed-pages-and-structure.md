@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-27
-- Step: Lampus Phase 2, Step 11
+- Step: Camillo Phase 2, Step 11
 
 ## Context
 
@@ -16,7 +16,7 @@ The tutor MVP answers from one textbook and cites its pages: OpenStax *Prealgebr
 
 ## Decision
 
-**Two copies of the same book, each used for what it has right** (`lampus/textbook.py`):
+**Two copies of the same book, each used for what it has right** (`camillo/textbook.py`):
 
 - **Text and math from the book's web pages.**
   - Formulas there are MathML, written out as a student would type them: `10/15`, `1 5/6`, `x^2`, `√(49)`, `(x + 1)/2`.
@@ -26,7 +26,7 @@ The tutor MVP answers from one textbook and cites its pages: OpenStax *Prealgebr
   - Each passage is found in the PDF by a run of six of its words, using words only, since the PDF lost the math.
   - The search moves forward through the section's pages, as the book reads.
   - 1,080 of 1,129 chunks (96%) were found this way. The rest take the page of the passage before them.
-- **Fetching:** both copies are fetched once by `lampus/textbooks/fetch.py`, one page at a time with a pause, and never committed.
+- **Fetching:** both copies are fetched once by `camillo/textbooks/fetch.py`, one page at a time with a pause, and never committed.
 
 **Chunks cut by the book's structure:**
 
@@ -43,16 +43,16 @@ The tutor MVP answers from one textbook and cites its pages: OpenStax *Prealgebr
 
 **One engine change:** `format_page()` shows `page_label` when a loader provides it, so every citation (the search tool, the search graph's labels) shows the printed page. Loaders without it are unchanged.
 
-**Ingest:** `python -m lampus.ingest_textbook` writes the `prealgebra` collection through the Step 6 lineage sync, so re-running it embeds only what changed. `--fixed` builds the "before" collection with the engine's loader.
+**Ingest:** `python -m camillo.ingest_textbook` writes the `prealgebra` collection through the Step 6 lineage sync, so re-running it embeds only what changed. `--fixed` builds the "before" collection with the engine's loader.
 
 ## Measurements
 
 **The test set:**
-- 30 student-style questions over chapters 4–6 (`lampus/evals/questions.jsonl`). Some use the book's terms ("What is a reciprocal?"), some don't ("How do I add fractions that have the same bottom number?").
+- 30 student-style questions over chapters 4–6 (`camillo/evals/questions.jsonl`). Some use the book's terms ("What is a reciprocal?"), some don't ("How do I add fractions that have the same bottom number?").
 - Each question carries a phrase from the book. Its expected page is the printed page where that phrase appears in the PDF, found independently of both loaders.
 - A question counts as found when one of the top 5 results cites that page.
 
-GitHub Codespace (2 cores), `bge-small-en-v1.5` embeddings, 2026-11-27, `lampus/bench/bench_retrieval.py`:
+GitHub Codespace (2 cores), `bge-small-en-v1.5` embeddings, 2026-11-27, `camillo/bench/bench_retrieval.py`:
 
 | Questions whose page is in the top 5 (of 30) | vector | keyword | hybrid | rerank (engine default) |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ GitHub Codespace (2 cores), `bge-small-en-v1.5` embeddings, 2026-11-27, `lampus/
   - Thirty questions is a small set: 3 questions apart is a hint, not proof. The default stays `rerank` for now, and the mode is re-measured with the bilingual questions in Step 12.
 - **Some misses are the test's.** The expected page is where the chosen phrase appears. For "How do I find the area of a circle?" that's the section's opening on page 407, while the formula is probably on page 408, and a result there counts as a miss. Mishal will review the questions and their pages as part of the golden set (Phase 3).
 
-16 new tests (`tests/test_lampus_textbook.py`), using HTML snippets and a three-page PDF made on the fly:
+16 new tests (`tests/test_camillo_textbook.py`), using HTML snippets and a three-page PDF made on the fly:
 
 - **Math:** fractions, mixed numbers, brackets, powers and square roots are written out, and the duplicate MathML annotation is dropped.
 - **Blocks:** an example keeps its math, its solution and its "Try It"; paragraphs under a heading stay together; videos are skipped; exercises are grouped; answers are parsed.
@@ -93,7 +93,7 @@ GitHub Codespace (2 cores), `bge-small-en-v1.5` embeddings, 2026-11-27, `lampus/
 
 ## Consequences
 
-- **License:** the book is CC BY-NC-SA 4.0, non-commercial. That's fine for the portfolio and a free pilot, but it must be swapped before Lampus charges anyone (`lampus/textbooks/README.md`, `data/SOURCES.md` in the course repo).
+- **License:** the book is CC BY-NC-SA 4.0, non-commercial. That's fine for the portfolio and a free pilot, but it must be swapped before Camillo charges anyone (`camillo/textbooks/README.md`, `data/SOURCES.md` in the course repo).
 - **Re-fetching:** if OpenStax changes its web page layout, `section_blocks` needs updating. The tests pin the shapes it expects. The PDF and the web pages must be the same edition, or passages won't be found on their pages.
 - **Bigger collection:** twice as many chunks, because each example, how-to and exercise group is its own chunk. Ingesting takes about twice as long (309 s for three chapters, once).
 - **Next:** Step 12 measures questions in Urdu and Roman Urdu against these English chunks. Math-aware keyword search (keeping `3/4` and `x^2` as tokens) is left until keyword search proves worth it: it found 20 of 30 here, the fewest.

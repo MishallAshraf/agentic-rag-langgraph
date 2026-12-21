@@ -298,3 +298,36 @@ a.button { display: inline-block; text-decoration: none; border-radius: 10px; pa
 .bubble pre { margin: 0.7em 0 0; padding: 8px 10px; background: var(--primary-soft); border-radius: 6px;
   overflow-x: auto; }
 .bubble pre code { background: none; padding: 0; font-size: 0.9em; white-space: pre; }
+
+/* The replay demo on the portfolio site (main.tsx sets data-demo): dark first, like
+   mishallashraf.github.io; a visitor who picked light there gets light here. */
+:root[data-demo] {
+  --bg: #0a0e0d;
+  --surface: #111816;
+  --text: #e9eeeb;
+  --muted: #a8b4ae;
+  --border: #1e2a26;
+  --danger-bg: #3a1714;
+  --danger-text: #ffb4ab;
+  --primary-soft: color-mix(in srgb, var(--primary) 22%, var(--surface));
+  --primary-text: color-mix(in srgb, var(--primary) 45%, var(--text));
+  color-scheme: dark;
+}
+:root[data-demo][data-theme="light"] {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1b1f24;
+  --muted: #5b6470;
+  --border: #dfe3e8;
+  --danger-bg: #fdecea;
+  --danger-text: #8a1c12;
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  --primary-text: color-mix(in srgb, var(--primary) 80%, var(--text));
+  color-scheme: light;
+}
+:root[data-demo] body {
+  background: radial-gradient(900px 520px at 10% -10%, rgba(62, 224, 176, 0.07), transparent 65%), var(--bg);
+  background-attachment: fixed;
+}
+:root[data-demo][data-theme="light"] body { background: var(--bg); }
+:root[data-demo] a { color: var(--primary-text); }

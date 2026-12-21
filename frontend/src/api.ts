@@ -123,6 +123,11 @@ export async function sendMessage(botId: string, threadId: string, text: string,
                     crypto.randomUUID())
 }
 
+/** Replay build only: the recorded messages a visitor can send next in this chat. */
+export async function replayChoices(botId: string, sent: string[]): Promise<string[]> {
+  return (await replay()).nextChoices(botId, sent)
+}
+
 export async function sendApproval(botId: string, threadId: string, decision: 'approve' | 'reject',
                              onEvent: (e: TurnEvent) => void, signal?: AbortSignal) {
   if (REPLAY) return (await replay()).sendApproval()

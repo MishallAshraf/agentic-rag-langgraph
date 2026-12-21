@@ -9,7 +9,8 @@
     "build:demo": "tsc -b && vite build --mode replay --base ./ --outDir dist-demo",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check:math": "node scripts/raw_symbols.mjs scripts/fixtures/tutor_answers.json saved-tutor-answers --check"
+    "check:math": "node scripts/raw_symbols.mjs scripts/fixtures/tutor_answers.json saved-tutor-answers --check",
+    "test:replay": "node --test scripts/replay_script.test.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

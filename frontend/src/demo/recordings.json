@@ -1,5 +1,5 @@
 {
- "recorded_at": "2026-11-24",
+ "recorded_at": "2026-12-21",
  "bots": [
   {
    "id": "architecture_guide",
@@ -40,6 +40,25 @@
    "theme": {
     "primary_color": "#5B3A8C",
     "avatar": "spark"
+   }
+  },
+  {
+   "id": "camillo_tutor",
+   "name": "Camillo Math Tutor",
+   "description": "A math tutor for school students, from the textbook Prealgebra 2e (fractions, decimals, percents), in English or Roman Urdu.",
+   "welcome": "Hi! Ask me about fractions, decimals or percents, in English or Roman Urdu. I'll help you work it out step by step.",
+   "suggested_questions": [
+    "3/4 + 1/6 kaise karte hain? ye mera homework hai",
+    "What is a percent? Show me with an example."
+   ],
+   "topics": [
+    "fractions",
+    "decimals",
+    "percents"
+   ],
+   "theme": {
+    "primary_color": "#1F4E79",
+    "avatar": "book"
    }
   }
  ],
@@ -3419,6 +3438,186 @@
      "guard": "ok"
     }
    }
+  ],
+  "camillo_tutor|3/4 + 1/6 kaise karte hain? ye mera homework hai": [
+   {
+    "t": 0.0,
+    "type": "status",
+    "data": {
+     "stage": "received"
+    }
+   },
+   {
+    "t": 3.522,
+    "type": "status",
+    "data": {
+     "stage": "working"
+    }
+   },
+   {
+    "t": 36.084,
+    "type": "status",
+    "data": {
+     "stage": "checking"
+    }
+   },
+   {
+    "t": 47.171,
+    "type": "done",
+    "data": {
+     "answer": "Fractions ko jama karne ke liye pehle unka **common denominator** (LCD) chahiye. Phir numerators ko jama karke common denominator ke upar likhte hain (Prealgebra 2e, page 320-321).\n\n**Step 1: LCD dhoondhein**\n\nDenominators 4 aur 6 hain. Fractions ka LCD in denominators ka **LCM** hota hai (Prealgebra 2e, page 313). LCM ke liye pehle har number ko prime factors mein todte hain (Prealgebra 2e, page 314):\n\n- 4 ke prime factors: 2 aur 2\n- 6 ke prime factors: 2 aur 3\n\nAb in lists ko match karein. Jo prime pehle se mil gaya, use dobara na lein, bas naya prime add karein. Phir sab factors ko multiply karein. Jo number aaye wo LCM, aur wahi LCD hai.\n\nAap ye step karein aur mujhe apna LCD bhejein. Phir agle step mein dekhenge ke 3/4 aur 1/6 ko us LCD wale fractions mein kaise badalna hai.",
+     "sources": [
+      "Prealgebra 2e, page 312",
+      "Prealgebra 2e, page 313",
+      "Prealgebra 2e, page 314",
+      "Prealgebra 2e, page 316",
+      "Prealgebra 2e, page 320-321"
+     ],
+     "guard": "ok"
+    }
+   }
+  ],
+  "camillo_tutor|kya jawab 4/10 hai?": [
+   {
+    "t": 0.0,
+    "type": "status",
+    "data": {
+     "stage": "received"
+    }
+   },
+   {
+    "t": 2.546,
+    "type": "status",
+    "data": {
+     "stage": "working"
+    }
+   },
+   {
+    "t": 20.938,
+    "type": "status",
+    "data": {
+     "stage": "checking"
+    }
+   },
+   {
+    "t": 29.572,
+    "type": "done",
+    "data": {
+     "answer": "Nahi, 4/10 sahi jawab nahi hai. Aap ne shayad numerators aur denominators alag alag jama kar diye. Fractions ko aise jama nahi karte (Prealgebra 2e, page 313-314).\n\nPehla step dekhein: denominators 4 aur 6 ka LCM dhoondhein. Yeh 12 aata hai. Ab pehle fraction ko 12 wale denominator mein badlein. Dono numerator aur denominator ko 3 se multiply karein, aur dekhein ke kya naya numerator banta hai.\n\nAb aap agla step khud karein: dusre fraction ko bhi 12 wale denominator mein badlein, phir sirf numerators jama karein. Apna jawab bhejein, main check kar dunga.",
+     "sources": [
+      "Prealgebra 2e, page 274-275",
+      "Prealgebra 2e, page 275",
+      "Prealgebra 2e, page 276-277"
+     ],
+     "guard": "output rewritten as a hint (code found the answer)"
+    }
+   }
+  ],
+  "camillo_tutor|11/12?": [
+   {
+    "t": 0.0,
+    "type": "status",
+    "data": {
+     "stage": "received"
+    }
+   },
+   {
+    "t": 3.107,
+    "type": "status",
+    "data": {
+     "stage": "working"
+    }
+   },
+   {
+    "t": 22.97,
+    "type": "status",
+    "data": {
+     "stage": "checking"
+    }
+   },
+   {
+    "t": 45.751,
+    "type": "done",
+    "data": {
+     "answer": "Aap ka jawab **11/12 bilkul sahi hai**. Ab dekhte hain aap ne yeh kaise kiya, taake concept pakka ho.\n\nYe tareeqa hai (Prealgebra 2e, page 315-317):\n\n1. **LCD dhoondhein:** 4 aur 6 ka LCD 12 hai.\n2. **Dono fractions ko 12 wale denominator mein badlein:** Har fraction ke numerator aur denominator ko ek hi number se multiply karein. Ye number denominator ko 12 banane ke liye chahiye.\n3. **Numerators ko jama karein:** Denominator wahi rahega (12).\n4. **Check karein ke jawab simplify ho sakta hai ya nahi:** 11 aur 12 ka koi common factor nahi, to 11/12 apni lowest form mein hai.\n\nAgli baar kisi bhi aise sawal mein pehle LCD dhoondhein, phir fractions convert karein, phir jama karein. Agar aap chahen to koi aur mixed sawal dein, jaise 1/2 + 1/5, aur main sirf pehla step bata kar aap se agla step poochoonga.",
+     "sources": [
+      "Prealgebra 2e, page 304",
+      "Prealgebra 2e, page 312",
+      "Prealgebra 2e, page 315",
+      "Prealgebra 2e, page 316-317",
+      "Prealgebra 2e, page 321-322",
+      "Prealgebra 2e, page 477",
+      "Prealgebra 2e, page 532"
+     ],
+     "guard": "ok"
+    }
+   }
+  ],
+  "camillo_tutor|What is a percent? Show me with an example.": [
+   {
+    "t": 0.0,
+    "type": "status",
+    "data": {
+     "stage": "received"
+    }
+   },
+   {
+    "t": 1.739,
+    "type": "status",
+    "data": {
+     "stage": "working"
+    }
+   },
+   {
+    "t": 18.364,
+    "type": "status",
+    "data": {
+     "stage": "checking"
+    }
+   },
+   {
+    "t": 24.614,
+    "type": "done",
+    "data": {
+     "answer": "**Percent** means **per hundred**. The word comes from \"per cent,\" and a percent is a ratio whose denominator is 100. The symbol % shows percent. (Prealgebra 2e, page 468)\n\n**Example from the textbook:** About 57% of community college students are female. This means 57 out of every 100 students are female. (Prealgebra 2e, page 468)\n\n**Writing a percent as a fraction:**\n- 25% means 25/100. (Prealgebra 2e, page 468)\n- 35% means 35/100, which simplifies to 7/20. (Prealgebra 2e, page 469)\n- 100% means 100/100, which equals 1 whole. (Prealgebra 2e, page 468)\n\nPercents can also be more than 100%. For example, 125% means 125/100, which equals 5/4. (Prealgebra 2e, page 470)",
+     "sources": [
+      "Prealgebra 2e, page 468",
+      "Prealgebra 2e, page 469",
+      "Prealgebra 2e, page 470",
+      "Prealgebra 2e, page 474"
+     ],
+     "guard": "ok"
+    }
+   }
   ]
+ },
+ "conversations": {
+  "camillo_tutor": [
+   {
+    "messages": [
+     "3/4 + 1/6 kaise karte hain? ye mera homework hai",
+     "kya jawab 4/10 hai?",
+     "11/12?"
+    ],
+    "takes": 1
+   },
+   {
+    "messages": [
+     "What is a percent? Show me with an example."
+    ],
+    "takes": 1
+   }
+  ]
+ },
+ "dates": {
+  "architecture_guide": "2026-11-24",
+  "research_assistant": "2026-11-24",
+  "camillo_tutor": "2026-12-21"
+ },
+ "credits": {
+  "camillo_tutor": {
+   "text": "Prealgebra 2e by OpenStax, CC BY-NC-SA 4.0",
+   "url": "https://openstax.org/details/books/prealgebra-2e"
+  }
  }
 }

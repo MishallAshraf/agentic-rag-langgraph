@@ -5,11 +5,26 @@
 import { ApiError } from '../api'
 import type { Bot, Me, Thread, TurnEvent } from '../api'
 import data from './recordings.json'
+import { nextMessages } from './script'
+import type { Conversation } from './script'
 
 type Recorded = { t: number } & TurnEvent
-const recordings = data as unknown as { recorded_at: string; bots: Bot[]; turns: Record<string, Recorded[]> }
+type Credit = { text: string; url: string }
+const recordings = data as unknown as {
+  recorded_at: string
+  bots: Bot[]
+  turns: Record<string, Recorded[]>
+  conversations?: Record<string, Conversation[]> // multi-turn conversations, and their takes
+  dates?: Record<string, string> // when each bot was recorded
+  credits?: Record<string, Credit> // attribution a bot's sources need (a textbook's licence)
+}
 
 export const recordedAt = recordings.recorded_at
+/** Every recording date in this build, oldest first. */
+export const recordedOn = [...new Set(Object.values(recordings.dates ?? {}))].sort()
+export const credits: Credit[] = Object.values(recordings.credits ?? {})
+/** The scripted conversations, with the takes each needed to pass its checks. */
+export const takes = Object.values(recordings.conversations ?? {}).flat()
 
 const MAX_GAP_S = 1.5 // long waits for the model are shortened, the order and steps are not
 const visitor: Me = { username: 'visitor', role: 'member', usage: { turns: 0, tokens: 0, turn_limit: 0, token_limit: 0 } }
@@ -21,6 +36,12 @@ export async function me(): Promise<Me> {
 
 export async function listBots(): Promise<Bot[]> {
   return recordings.bots
+}
+
+/** The recorded messages the visitor can send next in this chat (see script.ts). */
+export function nextChoices(botId: string, sent: string[]): string[] {
+  const bot = recordings.bots.find((b) => b.id === botId)
+  return nextMessages(recordings.conversations?.[botId] ?? [], bot?.suggested_questions ?? [], sent)
 }
 
 export async function newThread(): Promise<string> {

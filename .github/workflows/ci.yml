@@ -74,3 +74,4 @@ jobs:
       - run: npx tsc -b
       - run: npm run lint
       - run: npm run check:math
+      - run: npm run test:replay

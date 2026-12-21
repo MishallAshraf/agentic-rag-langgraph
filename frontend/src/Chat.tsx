@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent, KeyboardEvent } from 'react'
-import { ApiError, getThread, newThread, REPLAY, sendApproval, sendMessage } from './api'
+import { ApiError, getThread, newThread, REPLAY, replayChoices, sendApproval, sendMessage } from './api'
 import type { Approval, Bot, TurnEvent } from './api'
 import { Avatar } from './Avatar'
 import { describeStep } from './steps'
@@ -61,6 +61,16 @@ export function Chat({ bot, onBack, onSignedOut, onTurnEnd }: Props) {
   const pausedSteps = useRef<string[]>([]) // steps before an approval pause, continued after it
   const endRef = useRef<HTMLDivElement>(null)
   const busy = live !== null
+  const [choices, setChoices] = useState<string[]>([]) // replay: the recorded messages that can come next
+
+  // Replay: after each answer, offer the student's next scripted message (or the other questions).
+  useEffect(() => {
+    if (!REPLAY) return
+    let ignore = false
+    const sent = messages.filter((m) => m.role === 'user').map((m) => m.text)
+    replayChoices(bot.id, sent).then((c) => { if (!ignore) setChoices(c) }).catch(() => {})
+    return () => { ignore = true }
+  }, [bot.id, messages])
 
   // Open this bot's saved conversation, or start a new one.
   useEffect(() => {
@@ -246,10 +256,10 @@ export function Chat({ bot, onBack, onSignedOut, onTurnEnd }: Props) {
 
       {REPLAY ? (
         <div className="composer replay">
-          {messages.length > 0 && bot.suggested_questions
-            .filter((q) => !messages.some((m) => m.role === 'user' && m.text === q))
+          {messages.length > 0 && choices
             .map((q) => <button key={q} className="chip" onClick={() => send(q)} disabled={busy}>{q}</button>)}
-          {messages.length > 0 && <span className="muted small">Replay demo: pick a recorded question.</span>}
+          {messages.length > 0 && choices.length > 0 &&
+            <span className="muted small">Replay demo: send the next recorded message.</span>}
         </div>
       ) : (
       <form className="composer" onSubmit={onSubmit}>
